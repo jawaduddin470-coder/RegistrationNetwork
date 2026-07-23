@@ -1,12 +1,19 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import { Building2, Sparkles, ShieldCheck, Zap } from "lucide-react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { COLORS } from "@/config/design-tokens";
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
+  // Force dark background on body while on auth pages
+  useEffect(() => {
+    const prev = document.body.style.background;
+    document.body.style.background = "#0a0f1a";
+    return () => { document.body.style.background = prev; };
+  }, []);
+
   return (
     <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12" style={{ background: "#0a0f1a" }}>
 

@@ -20,11 +20,11 @@
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #0a0f1d;
-  --card: #ffffff;
-  --card-foreground: #0a0f1d;
-  --border: #e2e8f0;
+  --background: #0a0f1a;
+  --foreground: #f8fafc;
+  --card: #111827;
+  --card-foreground: #f8fafc;
+  --border: #1f2937;
 }
 
 [data-theme="dark"] {
