@@ -117,14 +117,26 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       {/* Right Pane — Dark Theme */}
       <div
         className="lg:col-span-7 xl:col-span-8 flex flex-col justify-center items-center px-4 sm:px-8 lg:px-12 py-10 relative overflow-y-auto min-h-screen"
-        style={{ background: "#0a0f1a" }}
+        style={{ background: "#0a0f1a", backgroundColor: "#0a0f1a" }}
       >
-        {/* Subtle background glow */}
+        {/* Hard dark bg fallback — absolutely positioned behind everything */}
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: "#0a0f1a",
+            zIndex: 0,
+          }}
+        />
+        {/* Subtle emerald glow top-right */}
         <div
           className="absolute top-0 right-0 h-[400px] w-[400px] pointer-events-none"
-          style={{ background: "radial-gradient(circle at top right, rgba(16,185,129,0.06) 0%, transparent 65%)" }}
+          style={{
+            background: "radial-gradient(circle at top right, rgba(16,185,129,0.07) 0%, transparent 65%)",
+            zIndex: 1,
+          }}
         />
-        <div className="w-full max-w-lg mx-auto my-auto relative z-10">
+        <div className="w-full max-w-lg mx-auto my-auto relative" style={{ zIndex: 2 }}>
           {children}
         </div>
       </div>
