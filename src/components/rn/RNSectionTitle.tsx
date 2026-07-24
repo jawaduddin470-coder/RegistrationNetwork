@@ -26,11 +26,11 @@ export default function RNSectionTitle({
       {...props}
     >
       {subtitle && (
-        <span className="block text-xs font-bold text-emerald-500 uppercase tracking-widest">
+        <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold text-emerald-400 uppercase tracking-widest mb-1" style={{ background: "rgba(16,185,129,0.10)", border: "1px solid rgba(16,185,129,0.20)" }}>
           {subtitle}
         </span>
       )}
-      <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-navy-950 dark:text-white font-heading">
+      <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-white font-heading">
         {title}
       </h2>
       {description && (

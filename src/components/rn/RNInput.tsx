@@ -9,13 +9,13 @@ interface RNInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
 }
 
 const RNInput = forwardRef<HTMLInputElement, RNInputProps>(
-  ({ label, error, className, id, ...props }, ref) => {
+  ({ label, error, className, id, style, ...props }, ref) => {
     return (
       <div className="w-full">
         {label && (
           <label
             htmlFor={id}
-            className="mb-1.5 block text-xs font-semibold text-navy-800 dark:text-navy-200"
+            className="mb-1.5 block text-[11px] font-bold text-slate-400 uppercase tracking-widest"
           >
             {label}
           </label>
@@ -24,14 +24,33 @@ const RNInput = forwardRef<HTMLInputElement, RNInputProps>(
           id={id}
           ref={ref}
           className={cn(
-            "w-full rounded-xl border border-navy-200 bg-white px-4 py-2.5 text-sm text-navy-950 transition-premium placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-500/10 dark:border-navy-800 dark:bg-navy-950 dark:text-white dark:focus:border-emerald-500",
-            error && "border-red-500 focus:border-red-500 focus:ring-red-500/10",
+            "w-full rounded-xl px-4 py-2.5 text-sm text-white transition-all placeholder-slate-500 focus:outline-none",
+            error && "ring-1 ring-red-500",
             className
           )}
+          style={{
+            background: "rgba(255,255,255,0.05)",
+            border: error ? "1px solid rgba(239,68,68,0.5)" : "1px solid rgba(255,255,255,0.08)",
+            ...style,
+          }}
+          onFocus={(e) => {
+            if (!error) {
+              e.currentTarget.style.border = "1px solid rgba(16,185,129,0.50)";
+              e.currentTarget.style.boxShadow = "0 0 0 3px rgba(16,185,129,0.10)";
+            }
+            props.onFocus?.(e);
+          }}
+          onBlur={(e) => {
+            if (!error) {
+              e.currentTarget.style.border = "1px solid rgba(255,255,255,0.08)";
+              e.currentTarget.style.boxShadow = "none";
+            }
+            props.onBlur?.(e);
+          }}
           {...props}
         />
         {error && (
-          <p className="mt-1 text-xs text-red-500 font-medium">{error}</p>
+          <p className="mt-1 text-xs text-red-400 font-medium">{error}</p>
         )}
       </div>
     );

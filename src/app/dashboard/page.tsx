@@ -244,30 +244,32 @@ export default function DashboardPage() {
 
   if (loading || !user) {
     return (
-      <div className="fixed inset-0 flex items-center justify-center bg-slate-50 dark:bg-navy-950">
+      <div className="fixed inset-0 flex items-center justify-center" style={{ background: '#0a0f1d' }}>
         <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-emerald-500" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-navy-950 flex font-sans text-navy-950 dark:text-slate-200">
+    <div className="min-h-screen flex font-sans text-slate-200" style={{ background: '#0a0f1d' }}>
       
       {/* 1. Left Sidebar - Desktop */}
-      <aside 
-        className={`hidden lg:flex flex-col justify-between border-r border-navy-100 bg-white p-6 transition-all duration-300 dark:border-navy-900 dark:bg-navy-950 ${
+      <aside
+        className={`hidden lg:flex flex-col justify-between p-6 transition-all duration-300 ${
           sidebarCollapsed ? "w-20" : "w-64"
         }`}
+        style={{ background: '#0d1424', borderRight: '1px solid rgba(255,255,255,0.07)' }}
       >
         <div className="space-y-8">
           {/* Logo / Header */}
           <div className="flex items-center justify-between">
             {!sidebarCollapsed && <RNLogo size="sm" link={false} />}
-            <button 
+            <button
               onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-              className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-navy-950 dark:hover:bg-navy-900 cursor-pointer"
+              className="rounded-lg p-1.5 text-slate-500 hover:text-white cursor-pointer transition-colors"
+              style={{ background: 'rgba(255,255,255,0.05)' }}
             >
-              <ChevronLeft className={`h-4.5 w-4.5 transition-transform duration-300 ${sidebarCollapsed ? "rotate-180" : ""}`} />
+              <ChevronLeft className={`h-4 w-4 transition-transform duration-300 ${sidebarCollapsed ? "rotate-180" : ""}`} />
             </button>
           </div>
 
@@ -288,11 +290,14 @@ export default function DashboardPage() {
               <button
                 key={link.id}
                 onClick={() => setActiveTab(link.id as DashboardTab)}
-                className={`w-full flex items-center justify-between rounded-xl px-3 py-2.5 text-xs font-semibold uppercase tracking-wider transition-premium cursor-pointer ${
+                className={`w-full flex items-center justify-between rounded-xl px-3 py-2.5 text-xs font-semibold uppercase tracking-wider transition-all duration-200 cursor-pointer ${
                   activeTab === link.id
-                    ? "bg-emerald-500 text-navy-950 shadow-sm"
-                    : "text-slate-500 hover:bg-slate-50 hover:text-navy-950 dark:text-slate-400 dark:hover:bg-navy-900 dark:hover:text-white"
+                    ? "bg-emerald-500 text-[#0a0f1d] shadow-sm font-bold"
+                    : "text-slate-500 hover:text-white"
                 }`}
+                style={activeTab !== link.id ? { background: 'transparent' } : {}}
+                onMouseEnter={e => { if (activeTab !== link.id) e.currentTarget.style.background = 'rgba(255,255,255,0.06)'; }}
+                onMouseLeave={e => { if (activeTab !== link.id) e.currentTarget.style.background = 'transparent'; }}
               >
                 <div className="flex items-center gap-3">
                   <link.icon className="h-4.5 w-4.5" />
@@ -311,7 +316,10 @@ export default function DashboardPage() {
         {/* Logout */}
         <button
           onClick={() => logout()}
-          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-semibold uppercase tracking-wider text-red-500 hover:bg-red-50 dark:hover:bg-red-950/20 cursor-pointer transition-premium"
+          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-semibold uppercase tracking-wider text-red-400 cursor-pointer transition-all"
+          style={{ background: 'transparent' }}
+          onMouseEnter={e => { e.currentTarget.style.background = 'rgba(239,68,68,0.08)'; e.currentTarget.style.color = '#f87171'; }}
+          onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = '#f87171'; }}
         >
           <LogOut className="h-4.5 w-4.5" />
           {!sidebarCollapsed && <span>Sign Out</span>}
@@ -322,18 +330,18 @@ export default function DashboardPage() {
       <div className="flex-grow flex flex-col min-w-0">
         
         {/* 2. Top Navigation Bar */}
-        <header className="h-16 border-b border-navy-100/50 bg-white/80 backdrop-blur-md dark:border-navy-900/50 dark:bg-navy-950/80 sticky top-0 z-30 flex items-center justify-between px-4 sm:px-6 lg:px-8">
+        <header className="h-16 sticky top-0 z-30 flex items-center justify-between px-4 sm:px-6 lg:px-8" style={{ background: 'rgba(10,15,29,0.85)', backdropFilter: 'blur(12px)', borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
           <div className="flex items-center gap-4">
             {/* Mobile Hamburger menu */}
             <button 
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-navy-900 cursor-pointer"
+              className="lg:hidden rounded-lg p-2 text-slate-400 hover:text-white cursor-pointer transition-colors" style={{ background: 'rgba(255,255,255,0.05)' }}
             >
               <Menu className="h-5 w-5" />
             </button>
             <div className="hidden sm:block">
               <span className="block text-xs text-slate-400 font-bold uppercase tracking-wider">Workspace Dashboard</span>
-              <h2 className="text-sm font-bold text-navy-950 dark:text-white font-heading">
+              <h2 className="text-sm font-bold text-white font-heading">
                 Good Morning, {user.displayName}
               </h2>
             </div>
@@ -476,12 +484,12 @@ export default function DashboardPage() {
                 <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400">Filings In-Progress</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {applications.length === 0 ? (
-                    <div className="col-span-full py-12 px-4 text-center space-y-4 bg-white dark:bg-navy-950/40 rounded-2xl border border-navy-100 dark:border-navy-900 glass-effect">
-                      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-500 dark:bg-emerald-950/20">
+                    <div className="col-span-full py-12 px-4 text-center space-y-4 rounded-2xl" style={{ background: 'rgba(15,23,42,0.85)', border: '1px solid rgba(255,255,255,0.07)' }}>
+                      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full text-emerald-400" style={{ background: 'rgba(16,185,129,0.10)', border: '1px solid rgba(16,185,129,0.20)' }}>
                         <FileText className="h-5 w-5" />
                       </div>
                       <div className="space-y-1">
-                        <h4 className="font-bold text-xs text-navy-950 dark:text-white font-heading">No Applications Yet</h4>
+                        <h4 className="font-bold text-xs text-white font-heading">No Applications Yet</h4>
                         <p className="text-[10px] text-slate-400 max-w-xs mx-auto leading-relaxed">
                           You haven't initiated any corporate entity registrations. Choose a business structure to start.
                         </p>
@@ -585,8 +593,8 @@ export default function DashboardPage() {
           {activeTab === "applications" && (
             <div className="space-y-6">
               {applications.length === 0 ? (
-                <div className="py-16 px-4 text-center space-y-4 bg-white dark:bg-navy-950/40 rounded-2xl border border-navy-100 dark:border-navy-900 glass-effect">
-                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-500 dark:bg-emerald-950/20">
+                <div className="py-16 px-4 text-center space-y-4 rounded-2xl" style={{ background: 'rgba(15,23,42,0.85)', border: '1px solid rgba(255,255,255,0.07)' }}>
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full text-emerald-400" style={{ background: "rgba(16,185,129,0.10)", border: "1px solid rgba(16,185,129,0.20)" }}>
                     <FileText className="h-6 w-6" />
                   </div>
                   <div className="space-y-1">
@@ -611,11 +619,12 @@ export default function DashboardPage() {
                       <button
                         key={app.id}
                         onClick={() => setSelectedAppId(app.id === selectedAppId ? null : app.id)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-premium cursor-pointer ${
-                          selectedAppId === app.id 
-                            ? "bg-emerald-500 text-navy-950" 
-                            : "bg-white border border-navy-100 text-slate-500 hover:border-emerald-500/30"
+                        className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                          selectedAppId === app.id
+                            ? "bg-emerald-500 text-[#0a0f1d]"
+                            : "text-slate-400 hover:text-white"
                         }`}
+                        style={selectedAppId !== app.id ? { background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)' } : {}}
                       >
                         {app.name.split(" ")[0]} details
                       </button>
@@ -625,14 +634,14 @@ export default function DashboardPage() {
                   {activeApp ? (
                     <RNCard hoverEffect={false} className="p-6 md:p-8 space-y-8">
                       {/* Headline */}
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-navy-900 pb-6">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6" style={{ borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
                         <div>
                           <RNBadge variant={activeApp.status === "completed" ? "emerald" : "warning"}>{activeApp.status}</RNBadge>
-                          <h2 className="text-lg md:text-xl font-black text-navy-950 dark:text-white font-heading mt-2">{activeApp.name}</h2>
+                          <h2 className="text-lg md:text-xl font-black text-white font-heading mt-2">{activeApp.name}</h2>
                         </div>
                         <div className="text-left sm:text-right">
                           <span className="block text-[10px] text-slate-400 font-bold uppercase">Expected Approval</span>
-                          <span className="block text-sm font-bold text-navy-950 dark:text-white mt-0.5">{activeApp.expectedDate}</span>
+                          <span className="block text-sm font-bold text-white mt-0.5">{activeApp.expectedDate}</span>
                         </div>
                       </div>
 
@@ -646,10 +655,10 @@ export default function DashboardPage() {
                                 <span className={`absolute -left-[22px] top-1 h-3 w-3 rounded-full border-2 ${
                                   step.status === "completed" 
                                     ? "bg-emerald-500 border-emerald-500" 
-                                    : "bg-white border-slate-300 dark:bg-navy-950"
+                                    : "bg-slate-800 border-slate-700"
                                 }`} />
                                 <div>
-                                  <span className="block text-xs font-bold text-navy-950 dark:text-white">{step.label}</span>
+                                  <span className="block text-xs font-bold text-white">{step.label}</span>
                                   <span className="block text-[10px] text-slate-400">{step.date}</span>
                                 </div>
                               </div>
@@ -730,8 +739,8 @@ export default function DashboardPage() {
               {/* Grid of documents */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {documents.length === 0 ? (
-                  <div className="col-span-full py-12 px-4 text-center space-y-4 bg-white dark:bg-navy-950/40 rounded-2xl border border-navy-100 dark:border-navy-900 glass-effect">
-                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-500 dark:bg-emerald-950/20">
+                  <div className="col-span-full py-12 px-4 text-center space-y-4 rounded-2xl" style={{ background: 'rgba(15,23,42,0.85)', border: '1px solid rgba(255,255,255,0.07)' }}>
+                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full text-emerald-400" style={{ background: "rgba(16,185,129,0.10)", border: "1px solid rgba(16,185,129,0.20)" }}>
                       <Upload className="h-5 w-5" />
                     </div>
                     <div className="space-y-1">
@@ -792,8 +801,8 @@ export default function DashboardPage() {
               {/* Invoices list */}
               <div className="space-y-4">
                 {invoices.length === 0 ? (
-                  <div className="py-12 px-4 text-center space-y-4 bg-white dark:bg-navy-950/40 rounded-2xl border border-navy-100 dark:border-navy-900 glass-effect">
-                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-500 dark:bg-emerald-950/20">
+                  <div className="py-12 px-4 text-center space-y-4 rounded-2xl" style={{ background: 'rgba(15,23,42,0.85)', border: '1px solid rgba(255,255,255,0.07)' }}>
+                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full text-emerald-400" style={{ background: "rgba(16,185,129,0.10)", border: "1px solid rgba(16,185,129,0.20)" }}>
                       <CreditCard className="h-5 w-5" />
                     </div>
                     <div className="space-y-1">
@@ -849,8 +858,8 @@ export default function DashboardPage() {
 
                 <div className="space-y-4">
                   {appointments.length === 0 ? (
-                    <div className="py-12 px-4 text-center space-y-4 bg-white dark:bg-navy-950/40 rounded-2xl border border-navy-100 dark:border-navy-900 glass-effect">
-                      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-500 dark:bg-emerald-950/20">
+                    <div className="py-12 px-4 text-center space-y-4 rounded-2xl" style={{ background: 'rgba(15,23,42,0.85)', border: '1px solid rgba(255,255,255,0.07)' }}>
+                      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full text-emerald-400" style={{ background: "rgba(16,185,129,0.10)", border: "1px solid rgba(16,185,129,0.20)" }}>
                         <Calendar className="h-5 w-5" />
                       </div>
                       <div className="space-y-1">
@@ -959,8 +968,8 @@ export default function DashboardPage() {
 
               <div className="space-y-4">
                 {notifications.length === 0 ? (
-                  <div className="py-12 px-4 text-center space-y-4 bg-white dark:bg-navy-950/40 rounded-2xl border border-navy-100 dark:border-navy-900 glass-effect">
-                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-500 dark:bg-emerald-950/20">
+                  <div className="py-12 px-4 text-center space-y-4 rounded-2xl" style={{ background: 'rgba(15,23,42,0.85)', border: '1px solid rgba(255,255,255,0.07)' }}>
+                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full text-emerald-400" style={{ background: "rgba(16,185,129,0.10)", border: "1px solid rgba(16,185,129,0.20)" }}>
                       <Bell className="h-5 w-5" />
                     </div>
                     <div className="space-y-1">
@@ -1006,8 +1015,8 @@ export default function DashboardPage() {
 
                 <div className="space-y-4">
                   {supportTickets.length === 0 ? (
-                    <div className="py-12 px-4 text-center space-y-4 bg-white dark:bg-navy-950/40 rounded-2xl border border-navy-100 dark:border-navy-900 glass-effect">
-                      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-500 dark:bg-emerald-950/20">
+                    <div className="py-12 px-4 text-center space-y-4 rounded-2xl" style={{ background: 'rgba(15,23,42,0.85)', border: '1px solid rgba(255,255,255,0.07)' }}>
+                      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full text-emerald-400" style={{ background: "rgba(16,185,129,0.10)", border: "1px solid rgba(16,185,129,0.20)" }}>
                         <MessageSquare className="h-5 w-5" />
                       </div>
                       <div className="space-y-1">
@@ -1052,7 +1061,8 @@ export default function DashboardPage() {
                         required
                         rows={4}
                         placeholder="Explain DSC/DIN name mismatches or tax registration query logs."
-                        className="w-full rounded-xl border border-navy-200 bg-white px-4 py-2.5 text-xs text-navy-950 focus:border-emerald-500 focus:outline-none dark:border-navy-800 dark:bg-navy-950 dark:text-white"
+                        className="w-full rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none resize-none"
+                        style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)' }}
                       />
                     </div>
                     <RNButton type="submit" variant="emerald" className="w-full text-xs font-bold uppercase tracking-wider">
@@ -1189,13 +1199,15 @@ export default function DashboardPage() {
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "spring", stiffness: 350, damping: 35 }}
-              className="relative flex w-full max-w-xs flex-col bg-white p-6 dark:bg-navy-950"
+              className="relative flex w-full max-w-xs flex-col p-6"
+              style={{ background: '#0d1424', borderRight: '1px solid rgba(255,255,255,0.07)' }}
             >
-              <div className="flex items-center justify-between border-b border-slate-50 dark:border-navy-900 pb-4 mb-6">
+              <div className="flex items-center justify-between pb-4 mb-6" style={{ borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
                 <RNLogo size="sm" link={false} />
                 <button 
                   onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 cursor-pointer"
+                  className="rounded-lg p-1.5 text-slate-400 hover:text-white cursor-pointer transition-colors"
+                  style={{ background: 'rgba(255,255,255,0.05)' }}
                 >
                   <X className="h-5 w-5" />
                 </button>

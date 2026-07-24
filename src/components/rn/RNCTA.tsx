@@ -25,10 +25,8 @@ export default function RNCTA({
 }: RNCTAProps) {
   return (
     <div
-      className={cn(
-        "rounded-3xl bg-navy-950 p-8 md:p-12 text-white border border-slate-800 relative overflow-hidden shadow-xl",
-        className
-      )}
+      className={cn("rounded-3xl p-8 md:p-12 text-white relative overflow-hidden shadow-2xl", className)}
+      style={{ background: "linear-gradient(135deg, #0d1424 0%, #0a0f1d 100%)", border: "1px solid rgba(255,255,255,0.07)" }}
     >
       {/* Background glow effects */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[300px] w-[300px] rounded-full bg-emerald-500/5 blur-[80px] pointer-events-none" />

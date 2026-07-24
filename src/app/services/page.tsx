@@ -2,83 +2,118 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Search, ArrowRight, HelpCircle, Check, Sparkles, Building2, Sliders, ShieldCheck } from "lucide-react";
+import { motion } from "framer-motion";
+import {
+  Search,
+  ArrowRight,
+  HelpCircle,
+  Sparkles,
+  Building2,
+  Sliders,
+  ShieldCheck,
+  Check,
+  Clock,
+} from "lucide-react";
 import { STATIC_SERVICES, STATIC_CATEGORIES } from "@/config/services";
 import RNNavbar from "@/components/rn/RNNavbar";
 import RNFooter from "@/components/rn/RNFooter";
-import RNButton from "@/components/rn/RNButton";
-import RNCard from "@/components/rn/RNCard";
 import RNContainer from "@/components/rn/RNContainer";
 import RNSectionTitle from "@/components/rn/RNSectionTitle";
 import RNCTA from "@/components/rn/RNCTA";
+import RNFloatingQuickMenu from "@/components/rn/RNFloatingQuickMenu";
+import RNGlobalSearchModal from "@/components/rn/RNGlobalSearchModal";
 
 export default function ServicesPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [sortBy, setSortBy] = useState<"name" | "price-low" | "price-high">("name");
-  
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+
   // Popular search tags shortcut
-  const popularSearches = ["GST", "Private Limited", "Trademark", "MSME", "FSSAI", "ROC", "CFO"];
+  const popularSearches = ["GST", "Private Limited", "Trademark", "MSME", "FSSAI", "ROC", "IEC"];
 
   // Filter and Sort services list
   const filteredServices = STATIC_SERVICES.filter((service) => {
-    const matchesSearch = 
+    const matchesSearch =
       service.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       service.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
       service.slug.toLowerCase().includes(searchQuery.toLowerCase());
-      
+
     const matchesCategory = activeCategory === "all" || service.categoryId === activeCategory;
-    
+
     return matchesSearch && matchesCategory;
   }).sort((a, b) => {
-    if (sortBy === "price-low") {
-      return a.pricingPlans[0].price - b.pricingPlans[0].price;
-    }
-    if (sortBy === "price-high") {
-      return b.pricingPlans[0].price - a.pricingPlans[0].price;
-    }
+    if (sortBy === "price-low") return a.pricingPlans[0].price - b.pricingPlans[0].price;
+    if (sortBy === "price-high") return b.pricingPlans[0].price - a.pricingPlans[0].price;
     return a.title.localeCompare(b.title);
   });
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-navy-950 flex flex-col">
+    <div className="min-h-screen flex flex-col" style={{ background: "#0a0f1d" }}>
       <RNNavbar />
 
-      {/* Hero Section */}
-      <section className="py-16 md:py-24 bg-gradient-to-b from-white to-slate-50 dark:from-navy-950 dark:to-navy-950/60 px-4 border-b border-navy-100/50 dark:border-navy-900/30">
-        <RNContainer className="text-center space-y-6 max-w-3xl">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900/30 px-4 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+      {/* ── Hero Section ── */}
+      <section className="relative py-20 md:py-28 overflow-hidden" style={{ background: "#0a0f1d" }}>
+        {/* Ambient glow */}
+        <div
+          className="absolute top-1/3 left-1/2 -translate-x-1/2 pointer-events-none h-[500px] w-[700px] rounded-full"
+          style={{ background: "radial-gradient(circle, rgba(16,185,129,0.08) 0%, transparent 70%)" }}
+        />
+
+        <RNContainer className="text-center space-y-6 max-w-3xl relative z-10">
+          {/* Badge */}
+          <span
+            className="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold text-emerald-400 uppercase tracking-widest"
+            style={{ background: "rgba(16,185,129,0.10)", border: "1px solid rgba(16,185,129,0.20)" }}
+          >
             <Sparkles className="h-3.5 w-3.5" /> 100+ Startup Services Supported
           </span>
-          
-          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl lg:text-6xl text-navy-950 dark:text-white font-heading">
-            Corporate filings, <span className="text-emerald-500">demystified.</span>
+
+          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl lg:text-6xl text-white font-heading">
+            Corporate filings,{" "}
+            <span className="text-emerald-400">demystified.</span>
           </h1>
-          
+
           <p className="text-xs md:text-sm text-slate-400 max-w-xl mx-auto leading-relaxed">
             Search our dynamic registry database. Acquire company names, register GST details, file trademarks, and manage monthly accounting returns.
           </p>
 
-          {/* Interactive Search Bar */}
-          <div className="relative max-w-xl mx-auto mt-8 shadow-sm">
-            <Search className="absolute left-4 top-4 h-5 w-5 text-slate-400" />
+          {/* Search Bar */}
+          <div className="relative max-w-xl mx-auto mt-8">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4.5 w-4.5 text-slate-400 pointer-events-none" />
             <input
               type="text"
               placeholder="Search services (e.g. Private Limited, GST Return)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-2xl border border-navy-200 bg-white pl-12 pr-4 py-3.5 text-xs md:text-sm text-navy-950 focus:border-emerald-500 focus:outline-none dark:border-navy-800 dark:bg-navy-950 dark:text-white shadow-lg shadow-navy-100/10"
+              className="w-full rounded-2xl pl-12 pr-5 py-4 text-sm text-white placeholder-slate-500 focus:outline-none transition-all"
+              style={{
+                background: "rgba(255,255,255,0.05)",
+                border: "1px solid rgba(255,255,255,0.10)",
+              }}
+              onFocus={(e) => {
+                e.currentTarget.style.border = "1px solid rgba(16,185,129,0.50)";
+                e.currentTarget.style.boxShadow = "0 0 0 3px rgba(16,185,129,0.10)";
+              }}
+              onBlur={(e) => {
+                e.currentTarget.style.border = "1px solid rgba(255,255,255,0.10)";
+                e.currentTarget.style.boxShadow = "none";
+              }}
             />
           </div>
 
-          {/* Popular searches suggestions */}
-          <div className="flex flex-wrap justify-center items-center gap-2 pt-2">
-            <span className="text-[10px] text-slate-400 font-bold uppercase mr-1">Popular searches:</span>
+          {/* Popular search tags */}
+          <div className="flex flex-wrap justify-center items-center gap-2 pt-1">
+            <span className="text-[10px] text-slate-500 font-bold uppercase mr-1">Popular:</span>
             {popularSearches.map((term) => (
               <button
                 key={term}
                 onClick={() => setSearchQuery(term)}
-                className="rounded-full bg-white border border-navy-100 dark:border-navy-900 dark:bg-navy-950 px-3 py-1 text-[10px] text-slate-500 hover:border-emerald-500 hover:text-emerald-500 cursor-pointer transition-premium"
+                className="rounded-full px-3 py-1 text-[10px] font-semibold text-slate-400 hover:text-emerald-400 cursor-pointer transition-all"
+                style={{
+                  background: "rgba(255,255,255,0.04)",
+                  border: "1px solid rgba(255,255,255,0.08)",
+                }}
               >
                 {term}
               </button>
@@ -87,20 +122,29 @@ export default function ServicesPage() {
         </RNContainer>
       </section>
 
-      {/* Main Catalog View */}
-      <section className="py-16 px-4">
+      {/* ── Main Catalog View ── */}
+      <section className="pb-20 px-4">
         <RNContainer>
-          
-          {/* Controls - Categories and Sort filters */}
-          <div className="flex flex-col gap-6 mb-12 border-b border-navy-100 dark:border-navy-900 pb-8">
-            <div className="flex flex-wrap gap-2.5">
+
+          {/* Controls — Categories and Sort filters */}
+          <div
+            className="flex flex-col gap-5 mb-10 pb-8"
+            style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}
+          >
+            {/* Category pills */}
+            <div className="flex flex-wrap gap-2">
               <button
                 onClick={() => setActiveCategory("all")}
-                className={`rounded-xl px-4 py-2 text-xs font-bold transition-premium cursor-pointer ${
+                className="rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer"
+                style={
                   activeCategory === "all"
-                    ? "bg-emerald-500 text-navy-950"
-                    : "bg-white border border-navy-100 text-slate-500 hover:border-emerald-500/30"
-                }`}
+                    ? { background: "#10b981", color: "#0a0f1d" }
+                    : {
+                        background: "rgba(255,255,255,0.04)",
+                        border: "1px solid rgba(255,255,255,0.08)",
+                        color: "#94a3b8",
+                      }
+                }
               >
                 All Categories
               </button>
@@ -108,49 +152,90 @@ export default function ServicesPage() {
                 <button
                   key={cat.id}
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`rounded-xl px-4 py-2 text-xs font-bold transition-premium cursor-pointer ${
+                  className="rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer"
+                  style={
                     activeCategory === cat.id
-                      ? "bg-emerald-500 text-navy-950"
-                      : "bg-white border border-navy-100 text-slate-500 hover:border-emerald-500/30"
-                  }`}
+                      ? { background: "#10b981", color: "#0a0f1d" }
+                      : {
+                          background: "rgba(255,255,255,0.04)",
+                          border: "1px solid rgba(255,255,255,0.08)",
+                          color: "#94a3b8",
+                        }
+                  }
                 >
                   {cat.name}
                 </button>
               ))}
             </div>
 
-            <div className="flex items-center justify-between text-xs text-slate-400 px-1">
-              <span>Showing {filteredServices.length} services</span>
+            {/* Count + Sort */}
+            <div className="flex items-center justify-between text-xs text-slate-500 px-1">
+              <span>
+                Showing{" "}
+                <span className="text-emerald-400 font-bold">{filteredServices.length}</span>{" "}
+                services
+              </span>
               <div className="flex items-center gap-2">
-                <Sliders className="h-4 w-4 text-slate-400" />
+                <Sliders className="h-3.5 w-3.5 text-slate-500" />
                 <select
                   value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value as any)}
-                  className="bg-transparent border-none font-bold text-navy-950 dark:text-white focus:outline-none cursor-pointer"
+                  onChange={(e) => setSortBy(e.target.value as "name" | "price-low" | "price-high")}
+                  className="font-bold text-slate-300 focus:outline-none cursor-pointer bg-transparent border-none"
                 >
-                  <option value="name">Sort: A-Z</option>
-                  <option value="price-low">Price: Low to High</option>
-                  <option value="price-high">Price: High to Low</option>
+                  <option value="name" style={{ background: "#111827" }}>Sort: A–Z</option>
+                  <option value="price-low" style={{ background: "#111827" }}>Price: Low to High</option>
+                  <option value="price-high" style={{ background: "#111827" }}>Price: High to Low</option>
                 </select>
               </div>
             </div>
           </div>
 
-          {/* Dynamic Grid of Services */}
+          {/* Service Cards Grid */}
           {filteredServices.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredServices.map((service) => (
-                <RNCard key={service.id} className="p-6 flex flex-col justify-between min-h-[240px]">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {filteredServices.map((service, idx) => (
+                <motion.div
+                  key={service.id}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, delay: idx * 0.04 }}
+                  whileHover={{ y: -3 }}
+                  className="group rounded-2xl p-6 flex flex-col justify-between min-h-[240px] transition-all duration-300"
+                  style={{
+                    background: "rgba(15,23,42,0.85)",
+                    border: "1px solid rgba(255,255,255,0.07)",
+                    boxShadow: "0 4px 24px rgba(0,0,0,0.2)",
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.border = "1px solid rgba(16,185,129,0.30)";
+                    e.currentTarget.style.boxShadow = "0 8px 40px rgba(16,185,129,0.10)";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.border = "1px solid rgba(255,255,255,0.07)";
+                    e.currentTarget.style.boxShadow = "0 4px 24px rgba(0,0,0,0.2)";
+                  }}
+                >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between gap-4">
-                      <span className="inline-flex rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider">
+                      {/* Icon placeholder */}
+                      <span
+                        className="flex h-9 w-9 items-center justify-center rounded-xl"
+                        style={{ background: "rgba(16,185,129,0.10)", border: "1px solid rgba(16,185,129,0.20)" }}
+                      >
+                        <Building2 className="h-4.5 w-4.5 text-emerald-400" />
+                      </span>
+                      {/* Processing time badge */}
+                      <span
+                        className="text-[10px] font-bold text-emerald-400 px-2.5 py-1 rounded-full uppercase tracking-wide flex items-center gap-1"
+                        style={{ background: "rgba(16,185,129,0.10)", border: "1px solid rgba(16,185,129,0.20)" }}
+                      >
+                        <Clock className="h-3 w-3" />
                         {service.processingTime}
                       </span>
-                      <Building2 className="h-4.5 w-4.5 text-slate-300" />
                     </div>
-                    
+
                     <div>
-                      <h3 className="text-base font-black text-navy-950 dark:text-white font-heading hover:text-emerald-500 transition-premium">
+                      <h3 className="text-base font-extrabold text-white font-heading leading-snug group-hover:text-emerald-400 transition-colors">
                         <Link href={`/services/${service.slug}`}>{service.title}</Link>
                       </h3>
                       <p className="mt-2 text-xs text-slate-400 leading-relaxed line-clamp-3 font-sans">
@@ -159,25 +244,37 @@ export default function ServicesPage() {
                     </div>
                   </div>
 
-                  <div className="border-t border-slate-50 dark:border-navy-900/50 pt-4 mt-6 flex items-center justify-between">
+                  <div
+                    className="pt-4 mt-5 flex items-center justify-between"
+                    style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}
+                  >
                     <div>
-                      <span className="block text-[8px] text-slate-400 font-bold uppercase">Starting Price</span>
-                      <span className="text-sm font-extrabold text-navy-950 dark:text-white font-heading">
+                      <span className="block text-[9px] text-slate-500 font-bold uppercase tracking-widest">
+                        Starting Price
+                      </span>
+                      <span className="text-sm font-black text-emerald-400 font-heading">
                         ₹{service.pricingPlans[0].price.toLocaleString("en-IN")}
                       </span>
                     </div>
-                    <Link href={`/services/${service.slug}`} className="group text-xs font-bold text-emerald-500 hover:text-emerald-600 flex items-center gap-1">
-                      Explore Service <ArrowRight className="h-3.5 w-3.5 transition-premium group-hover:translate-x-0.5" />
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-white hover:text-emerald-400 transition-colors group/link"
+                    >
+                      Explore
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/link:translate-x-0.5" />
                     </Link>
                   </div>
-                </RNCard>
+                </motion.div>
               ))}
             </div>
           ) : (
-            <div className="text-center py-24 border border-dashed border-navy-100 rounded-2xl max-w-sm mx-auto">
-              <HelpCircle className="h-10 w-10 text-slate-300 mx-auto mb-4" />
-              <h3 className="font-bold text-navy-950 dark:text-white font-heading">No Services Found</h3>
-              <p className="text-xs text-slate-400 mt-2 max-w-xs leading-relaxed mx-auto">
+            <div
+              className="text-center py-24 rounded-3xl max-w-sm mx-auto"
+              style={{ border: "1px dashed rgba(255,255,255,0.10)" }}
+            >
+              <HelpCircle className="h-10 w-10 text-slate-600 mx-auto mb-4" />
+              <h3 className="font-bold text-white font-heading">No Services Found</h3>
+              <p className="text-xs text-slate-500 mt-2 max-w-xs leading-relaxed mx-auto">
                 No filing categories match your keywords. Please verify search term inputs or try active tags.
               </p>
             </div>
@@ -185,66 +282,97 @@ export default function ServicesPage() {
         </RNContainer>
       </section>
 
-      {/* Comparison Grid Block */}
-      <section className="py-24 bg-white dark:bg-navy-950/20 border-t border-navy-100/50 dark:border-navy-900/30 px-4">
+      {/* ── Comparison Grid ── */}
+      <section
+        className="py-20 px-4"
+        style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}
+      >
         <RNContainer>
           <RNSectionTitle
             subtitle="Side-by-side"
-            title="SaaS-Tech Advantage"
+            title="The SaaS-Tech Advantage"
             description="How we differ from traditional CA consultancies and cheap template brokers."
-            className="mb-16 text-center"
+            className="mb-12 text-center"
           />
 
-          <div className="overflow-x-auto rounded-2xl border border-navy-100 dark:border-navy-900 bg-white dark:bg-navy-950/40 glass-effect">
+          <div
+            className="overflow-x-auto rounded-2xl"
+            style={{ border: "1px solid rgba(255,255,255,0.07)", background: "rgba(15,23,42,0.85)" }}
+          >
             <table className="w-full text-xs text-left border-collapse">
               <thead>
-                <tr className="border-b border-navy-100 dark:border-navy-900 bg-slate-50 dark:bg-navy-950/60 font-bold uppercase tracking-wider text-navy-950 dark:text-white">
-                  <th className="p-4">Feature Metric</th>
-                  <th className="p-4 text-emerald-500">RegistrationNetwork</th>
-                  <th className="p-4">Traditional CA Firms</th>
-                  <th className="p-4">Generic Online Agents</th>
+                <tr style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
+                  <th className="p-4 text-slate-400 font-bold uppercase tracking-wider">Feature</th>
+                  <th className="p-4 text-emerald-400 font-bold uppercase tracking-wider">RegistrationNetwork</th>
+                  <th className="p-4 text-slate-400 font-bold uppercase tracking-wider">Traditional CA Firms</th>
+                  <th className="p-4 text-slate-400 font-bold uppercase tracking-wider">Generic Online Agents</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-navy-900 text-slate-400 font-medium">
-                <tr>
-                  <td className="p-4 font-bold text-navy-950 dark:text-slate-200">MCA Tracking Status</td>
-                  <td className="p-4 text-emerald-500 font-bold">✓ Real-time status timeline</td>
-                  <td className="p-4">✗ Manual updates via WhatsApp/Phone</td>
-                  <td className="p-4">✗ Zero visibility after payment</td>
-                </tr>
-                <tr>
-                  <td className="p-4 font-bold text-navy-950 dark:text-slate-200">Filing Fees Markup</td>
-                  <td className="p-4 text-emerald-500 font-bold">✓ Zero markup (govt rates calc)</td>
-                  <td className="p-4">✗ Variable based on size/urgency</td>
-                  <td className="p-4">✗ Hidden stamp duties added later</td>
-                </tr>
-                <tr>
-                  <td className="p-4 font-bold text-navy-950 dark:text-slate-200">DSC and Document Vault</td>
-                  <td className="p-4 text-emerald-500 font-bold">✓ Secure encrypted cloud files</td>
-                  <td className="p-4">✗ Emailed attachments / physical courier</td>
-                  <td className="p-4">✗ Non-secure database setups</td>
-                </tr>
+              <tbody className="text-slate-400 font-medium">
+                {[
+                  {
+                    feature: "MCA Tracking Status",
+                    us: "✓ Real-time status timeline",
+                    ca: "✗ Manual updates via WhatsApp",
+                    generic: "✗ Zero visibility after payment",
+                  },
+                  {
+                    feature: "Filing Fees Markup",
+                    us: "✓ Zero markup (govt rates)",
+                    ca: "✗ Variable based on urgency",
+                    generic: "✗ Hidden stamp duties added later",
+                  },
+                  {
+                    feature: "DSC & Document Vault",
+                    us: "✓ Secure encrypted cloud files",
+                    ca: "✗ Physical courier / email",
+                    generic: "✗ Non-secure database setups",
+                  },
+                  {
+                    feature: "AI Service Finder",
+                    us: "✓ NLP-powered recommendations",
+                    ca: "✗ Manual consultation only",
+                    generic: "✗ Basic keyword search",
+                  },
+                ].map((row, idx) => (
+                  <tr
+                    key={idx}
+                    style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}
+                    className="hover:bg-white/[0.02] transition-colors"
+                  >
+                    <td className="p-4 font-bold text-slate-200">{row.feature}</td>
+                    <td className="p-4 text-emerald-400 font-bold">{row.us}</td>
+                    <td className="p-4">{row.ca}</td>
+                    <td className="p-4">{row.generic}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
         </RNContainer>
       </section>
 
-      {/* Book call CTA */}
-      <section className="py-20 px-4 bg-slate-50 dark:bg-navy-950">
+      {/* ── CTA Section ── */}
+      <section className="py-16 px-4 pb-24">
         <RNContainer>
           <RNCTA
             title="Need Custom Setup Advisory?"
             description="Schedule a 15-minute consultation call with a startup corporate law specialist to discuss DIN, DSC, or MCA filings."
             actionLabel="Schedule Call"
-            actionLink="/auth/login"
-            secondaryActionLabel="Explore FAQ Desk"
-            secondaryActionLink="#faqs"
+            actionLink="/contact"
+            secondaryActionLabel="Explore FAQ"
+            secondaryActionLink="/#faq"
           />
         </RNContainer>
       </section>
 
       <RNFooter />
+
+      <RNFloatingQuickMenu
+        onOpenSearch={() => setIsSearchOpen(true)}
+        onOpenConsultation={() => {}}
+      />
+      <RNGlobalSearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
     </div>
   );
 }

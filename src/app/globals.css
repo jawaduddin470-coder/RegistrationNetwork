@@ -51,10 +51,10 @@ p, li, blockquote {
   text-wrap: pretty;
 }
 
-/* Custom scrollbar matching premium theme */
+/* Custom scrollbar matching premium dark theme */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -62,12 +62,12 @@ p, li, blockquote {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
+  background: rgba(16, 185, 129, 0.25);
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: rgba(16, 185, 129, 0.45);
 }
 
 /* Base interactive transitions */
@@ -75,15 +75,18 @@ p, li, blockquote {
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Glassmorphism utility */
+/* Dark glassmorphism utility — used across all cards, modals, dropdowns */
 .glass-effect {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(226, 232, 240, 0.5);
+  background: rgba(10, 15, 29, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
 }
 
-[data-theme="dark"] .glass-effect {
-  background: rgba(10, 15, 29, 0.7);
-  border: 1px solid rgba(31, 41, 55, 0.5);
+/* Dark card utility */
+.dark-card {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+  border-radius: 1rem;
 }
