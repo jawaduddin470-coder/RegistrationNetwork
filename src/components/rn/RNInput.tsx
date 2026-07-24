@@ -15,7 +15,7 @@ const RNInput = forwardRef<HTMLInputElement, RNInputProps>(
         {label && (
           <label
             htmlFor={id}
-            className="mb-1.5 block text-[11px] font-bold text-slate-400 uppercase tracking-widest"
+            className="mb-1.5 block text-[11px] font-bold text-slate-600 uppercase tracking-widest"
           >
             {label}
           </label>
@@ -24,33 +24,15 @@ const RNInput = forwardRef<HTMLInputElement, RNInputProps>(
           id={id}
           ref={ref}
           className={cn(
-            "w-full rounded-xl px-4 py-2.5 text-sm text-white transition-all placeholder-slate-500 focus:outline-none",
-            error && "ring-1 ring-red-500",
+            "w-full rounded-xl px-4 py-2.5 text-sm text-slate-900 bg-white border border-slate-200 transition-all placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 shadow-sm",
+            error && "border-red-500 focus:border-red-500 focus:ring-red-500/10",
             className
           )}
-          style={{
-            background: "rgba(255,255,255,0.05)",
-            border: error ? "1px solid rgba(239,68,68,0.5)" : "1px solid rgba(255,255,255,0.08)",
-            ...style,
-          }}
-          onFocus={(e) => {
-            if (!error) {
-              e.currentTarget.style.border = "1px solid rgba(16,185,129,0.50)";
-              e.currentTarget.style.boxShadow = "0 0 0 3px rgba(16,185,129,0.10)";
-            }
-            props.onFocus?.(e);
-          }}
-          onBlur={(e) => {
-            if (!error) {
-              e.currentTarget.style.border = "1px solid rgba(255,255,255,0.08)";
-              e.currentTarget.style.boxShadow = "none";
-            }
-            props.onBlur?.(e);
-          }}
+          style={style}
           {...props}
         />
         {error && (
-          <p className="mt-1 text-xs text-red-400 font-medium">{error}</p>
+          <p className="mt-1 text-xs text-red-500 font-medium">{error}</p>
         )}
       </div>
     );

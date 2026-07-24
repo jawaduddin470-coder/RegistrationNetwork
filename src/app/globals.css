@@ -20,19 +20,11 @@
 }
 
 :root {
-  --background: #0a0f1a;
-  --foreground: #f8fafc;
-  --card: #111827;
-  --card-foreground: #f8fafc;
-  --border: #1f2937;
-}
-
-[data-theme="dark"] {
-  --background: #0a0f1d;
-  --foreground: #f8fafc;
-  --card: #111827;
-  --card-foreground: #f8fafc;
-  --border: #1f2937;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --border: #e2e8f0;
 }
 
 body {
@@ -45,13 +37,14 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   text-wrap: balance;
+  color: #0f172a;
 }
 
 p, li, blockquote {
   text-wrap: pretty;
 }
 
-/* Custom scrollbar matching premium dark theme */
+/* Custom scrollbar matching premium light theme */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -62,12 +55,12 @@ p, li, blockquote {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(16, 185, 129, 0.25);
+  background: #cbd5e1;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(16, 185, 129, 0.45);
+  background: #94a3b8;
 }
 
 /* Base interactive transitions */
@@ -75,18 +68,18 @@ p, li, blockquote {
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Dark glassmorphism utility — used across all cards, modals, dropdowns */
+/* Premium Light Glassmorphism utility */
 .glass-effect {
-  background: rgba(10, 15, 29, 0.75);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(226, 232, 240, 0.8);
 }
 
-/* Dark card utility */
-.dark-card {
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
-  border-radius: 1rem;
+/* Premium Light Card utility */
+.light-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+  border-radius: 1.25rem;
 }

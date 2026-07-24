@@ -124,25 +124,24 @@ export default function CustomerLoginPage() {
     >
       <RNCard
         hoverEffect={false}
-        className="p-6 sm:p-8 shadow-2xl rounded-2xl"
-        style={{ background: "#111827", border: "1px solid rgba(255,255,255,0.08)" }}
+        className="p-6 sm:p-8 shadow-xl rounded-2xl bg-white border border-slate-200"
       >
         {/* Header */}
         <div className="space-y-2 text-center mb-6">
-          <div className="inline-flex h-12 w-12 rounded-2xl items-center justify-center mx-auto mb-2" style={{ background: "rgba(16,185,129,0.12)", border: "1px solid rgba(16,185,129,0.25)" }}>
-            <Building2 className="h-6 w-6 text-emerald-500" />
+          <div className="inline-flex h-12 w-12 rounded-2xl items-center justify-center mx-auto mb-2 bg-emerald-50 border border-emerald-200">
+            <Building2 className="h-6 w-6 text-emerald-600" />
           </div>
-          <h2 className="text-xl md:text-2xl font-extrabold tracking-tight text-white font-heading">
+          <h2 className="text-xl md:text-2xl font-extrabold tracking-tight text-slate-900 font-heading">
             Customer Login
           </h2>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-500">
             Sign in to manage your company registration, filings & document vault.
           </p>
         </div>
 
         {/* Error */}
         {errorMsg && (
-          <div className="mb-5 rounded-xl p-3 text-xs text-red-300 flex items-start gap-2.5" style={{ background: "rgba(239,68,68,0.12)", border: "1px solid rgba(239,68,68,0.25)" }}>
+          <div className="mb-5 rounded-xl p-3 text-xs text-red-700 bg-red-50 border border-red-200 flex items-start gap-2.5">
             <AlertCircle className="h-4.5 w-4.5 flex-shrink-0 mt-0.5 text-red-500" />
             <span className="leading-relaxed">{errorMsg}</span>
           </div>
@@ -151,7 +150,7 @@ export default function CustomerLoginPage() {
         <form onSubmit={handleSignIn} className="space-y-4">
           {/* Email */}
           <div className="space-y-1.5">
-            <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">
+            <label className="text-[11px] font-bold text-slate-600 uppercase tracking-widest">
               Email Address
             </label>
             <div className="relative">
@@ -162,14 +161,14 @@ export default function CustomerLoginPage() {
                 placeholder="founder@yourbusiness.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full h-11 rounded-xl pl-10 pr-4 text-sm text-white placeholder-slate-600 focus:outline-none focus:ring-1 transition-all" style={{ background: '#1a2035', border: '1px solid rgba(255,255,255,0.1)', outline: 'none' }}
+                className="w-full h-11 rounded-xl pl-10 pr-4 text-sm text-slate-900 bg-white border border-slate-200 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-xs"
               />
             </div>
           </div>
 
           {/* Password */}
           <div className="space-y-1.5">
-            <label className="text-[11px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-widest">
+            <label className="text-[11px] font-bold text-slate-600 uppercase tracking-widest">
               Password
             </label>
             <div className="relative">
@@ -180,12 +179,12 @@ export default function CustomerLoginPage() {
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full h-11 rounded-xl pl-10 pr-10 text-sm text-white placeholder-slate-600 focus:outline-none focus:ring-1 transition-all" style={{ background: '#1a2035', border: '1px solid rgba(255,255,255,0.1)', outline: 'none' }}
+                className="w-full h-11 rounded-xl pl-10 pr-10 text-sm text-slate-900 bg-white border border-slate-200 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-xs"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white cursor-pointer transition-colors"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer transition-colors"
               >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
@@ -196,7 +195,7 @@ export default function CustomerLoginPage() {
           <div className="flex justify-end pt-0.5">
             <Link
               href="/auth/forgot-password"
-              className="text-[11px] font-bold text-emerald-400 hover:underline"
+              className="text-[11px] font-bold text-emerald-600 hover:underline"
             >
               Forgot Password?
             </Link>
@@ -215,10 +214,10 @@ export default function CustomerLoginPage() {
         {/* Divider */}
         <div className="relative my-5">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t" style={{ borderColor: 'rgba(255,255,255,0.08)' }} />
+            <div className="w-full border-t border-slate-200" />
           </div>
           <div className="relative flex justify-center text-[10px] uppercase">
-            <span className="px-3 text-slate-600 font-bold tracking-wider text-[10px]" style={{ background: '#111827' }}>
+            <span className="px-3 text-slate-500 font-bold tracking-wider text-[10px] bg-white">
               Or continue with
             </span>
           </div>
@@ -229,7 +228,7 @@ export default function CustomerLoginPage() {
           onClick={handleGoogleSignIn}
           disabled={isSubmitting}
           type="button"
-          className="w-full rounded-xl text-xs font-bold text-white flex items-center justify-center gap-2.5 py-3 cursor-pointer transition-all disabled:opacity-50" style={{ background: '#1a2035', border: '1px solid rgba(255,255,255,0.1)' }}
+          className="w-full rounded-xl text-xs font-bold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 flex items-center justify-center gap-2.5 py-3 cursor-pointer transition-all disabled:opacity-50 shadow-xs"
         >
           <svg className="h-4 w-4 flex-shrink-0" viewBox="0 0 24 24">
             <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
@@ -241,18 +240,18 @@ export default function CustomerLoginPage() {
         </button>
 
         {/* Create Account callout box */}
-        <div className="mt-6 pt-5 border-t space-y-3" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
+        <div className="mt-6 pt-5 border-t border-slate-100 space-y-3">
           <div className="flex items-center justify-between text-xs">
             <Link
               href="/auth/select-role"
-              className="flex items-center gap-1.5 text-slate-500 hover:text-white transition-colors text-[11px] font-semibold"
+              className="flex items-center gap-1.5 text-slate-500 hover:text-slate-800 transition-colors text-[11px] font-semibold"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Change Role
             </Link>
             <Link
               href="/auth/register"
-              className="inline-flex items-center gap-1 font-bold text-emerald-400 hover:underline text-xs"
+              className="inline-flex items-center gap-1 font-bold text-emerald-600 hover:underline text-xs"
             >
               <UserPlus className="h-3.5 w-3.5" />
               Create Account

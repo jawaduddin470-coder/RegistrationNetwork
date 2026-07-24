@@ -17,13 +17,10 @@ export default function RNCard({
 }: RNCardProps) {
   return (
     <motion.div
-      whileHover={hoverEffect ? { y: -2, scale: 1.005 } : undefined}
+      whileHover={hoverEffect ? { y: -2, boxShadow: "0 10px 25px -5px rgba(15, 23, 42, 0.08)" } : undefined}
       transition={{ type: "spring", stiffness: 300, damping: 30 }}
-      className={cn("rounded-2xl p-6 transition-all duration-300", className)}
+      className={cn("rounded-2xl p-6 transition-all duration-300 bg-white border border-slate-200 shadow-sm shadow-slate-100", className)}
       style={{
-        background: "rgba(15, 23, 42, 0.85)",
-        border: "1px solid rgba(255,255,255,0.07)",
-        boxShadow: "0 4px 24px rgba(0,0,0,0.2)",
         ...(props.style || {}),
       }}
       {...(props as any)}

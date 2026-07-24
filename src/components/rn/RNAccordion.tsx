@@ -14,11 +14,11 @@ interface AccordionItemProps {
 
 export function AccordionItem({ title, children, isOpen, onToggle }: AccordionItemProps) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-800 bg-navy-950/80 transition-all">
+    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition-all">
       <button
         onClick={onToggle}
         type="button"
-        className="flex w-full items-center justify-between px-5 py-4 text-left font-bold text-white hover:text-emerald-400 cursor-pointer transition-colors"
+        className="flex w-full items-center justify-between px-5 py-4 text-left font-bold text-slate-900 hover:text-emerald-600 cursor-pointer transition-colors"
       >
         <span className="text-xs md:text-sm font-heading">{title}</span>
         <motion.span
@@ -38,7 +38,7 @@ export function AccordionItem({ title, children, isOpen, onToggle }: AccordionIt
             exit={{ height: 0, opacity: 0 }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
           >
-            <div className="border-t border-slate-800/80 px-5 pb-4 pt-3 text-xs md:text-sm text-slate-300 leading-relaxed font-sans">
+            <div className="border-t border-slate-100 px-5 pb-4 pt-3 text-xs md:text-sm text-slate-600 leading-relaxed font-sans">
               {children}
             </div>
           </motion.div>

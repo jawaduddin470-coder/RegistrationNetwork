@@ -25,24 +25,15 @@ export default function RNButton({
 
   const variants: Record<string, string> = {
     primary:
-      "text-white border border-white/10 hover:bg-slate-700",
+      "bg-slate-900 text-white hover:bg-slate-800 border border-transparent shadow-sm",
     secondary:
-      "text-slate-300 border border-white/8 hover:border-white/15 hover:text-white",
+      "bg-slate-100 text-slate-900 hover:bg-slate-200 border border-transparent",
     outline:
-      "bg-transparent text-slate-300 border border-white/15 hover:border-emerald-500/50 hover:text-emerald-400",
-    ghost: "bg-transparent text-slate-400 hover:text-white hover:bg-white/5",
-    dark: "text-white border border-white/8 hover:border-white/15",
+      "bg-white text-slate-800 border border-slate-200 hover:bg-slate-50 hover:text-slate-900 shadow-sm",
+    ghost: "bg-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100",
+    dark: "bg-slate-900 text-white hover:bg-slate-800 border border-transparent",
     emerald:
-      "bg-emerald-500 text-[#0a0f1d] hover:bg-emerald-400 border border-transparent shadow-lg shadow-emerald-500/20 font-extrabold",
-  };
-
-  const variantStyles: Record<string, React.CSSProperties> = {
-    primary: { background: "#1e293b" },
-    secondary: { background: "rgba(255,255,255,0.05)" },
-    outline: { background: "transparent" },
-    ghost: { background: "transparent" },
-    dark: { background: "rgba(255,255,255,0.04)" },
-    emerald: {},
+      "bg-emerald-500 text-slate-950 hover:bg-emerald-400 border border-transparent shadow-sm shadow-emerald-500/20 font-extrabold",
   };
 
   const sizes: Record<string, string> = {
@@ -57,7 +48,6 @@ export default function RNButton({
       whileTap={loading ? {} : { scale: 0.98 }}
       disabled={disabled || loading}
       className={cn(baseStyles, variants[variant], sizes[size], className)}
-      style={variantStyles[variant]}
       {...(props as any)}
     >
       {loading && (

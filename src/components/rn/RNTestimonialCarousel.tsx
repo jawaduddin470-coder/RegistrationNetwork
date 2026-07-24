@@ -61,7 +61,6 @@ export default function RNTestimonialCarousel() {
 
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  // Auto-slide every 5s
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % testimonials.length);
@@ -80,21 +79,21 @@ export default function RNTestimonialCarousel() {
   const current = testimonials[currentIndex];
 
   return (
-    <section className="py-16 md:py-24 bg-navy-950 relative overflow-hidden">
+    <section className="py-16 md:py-24 bg-slate-50 relative overflow-hidden border-t border-slate-200">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Section Header */}
         <div className="text-center space-y-3">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 px-3.5 py-1 text-xs font-bold text-emerald-400 uppercase tracking-widest">
-            <Sparkles className="h-3.5 w-3.5" /> Founder Reviews
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3.5 py-1 text-xs font-bold text-emerald-700 uppercase tracking-widest">
+            <Sparkles className="h-3.5 w-3.5 text-emerald-600" /> Founder Reviews
           </span>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-white font-heading tracking-tight">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 font-heading tracking-tight">
             Trusted by 5,000+ Indian Businesses
           </h2>
         </div>
 
         {/* Testimonial Card */}
-        <div className="relative rounded-3xl bg-slate-900/90 border border-slate-800 p-8 md:p-12 shadow-2xl overflow-hidden">
-          <Quote className="absolute top-6 right-8 h-20 w-20 text-slate-800/40 pointer-events-none" />
+        <div className="relative rounded-3xl bg-white border border-slate-200 p-8 md:p-12 shadow-lg overflow-hidden">
+          <Quote className="absolute top-6 right-8 h-20 w-20 text-slate-100 pointer-events-none" />
 
           <AnimatePresence mode="wait">
             <motion.div
@@ -113,22 +112,22 @@ export default function RNTestimonialCarousel() {
               </div>
 
               {/* Review Text */}
-              <p className="text-base md:text-xl text-slate-200 leading-relaxed font-sans font-medium">
+              <p className="text-base md:text-xl text-slate-700 leading-relaxed font-sans font-medium">
                 &ldquo;{current.review}&rdquo;
               </p>
 
               {/* Reviewer Profile */}
-              <div className="flex items-center justify-between border-t border-slate-800 pt-6">
+              <div className="flex items-center justify-between border-t border-slate-100 pt-6">
                 <div className="flex items-center gap-4">
                   <div className={`h-12 w-12 rounded-2xl bg-gradient-to-br ${current.color} flex items-center justify-center font-black text-white text-base shadow-lg`}>
                     {current.initials}
                   </div>
                   <div>
-                    <h4 className="text-base font-extrabold text-white font-heading">
+                    <h4 className="text-base font-extrabold text-slate-900 font-heading">
                       {current.name}
                     </h4>
-                    <p className="text-xs text-slate-400 font-sans">
-                      {current.business} • <span className="text-emerald-400">{current.city}</span>
+                    <p className="text-xs text-slate-600 font-sans">
+                      {current.business} • <span className="text-emerald-600">{current.city}</span>
                     </p>
                   </div>
                 </div>
@@ -137,14 +136,14 @@ export default function RNTestimonialCarousel() {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={handlePrev}
-                    className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-all cursor-pointer"
+                    className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 transition-all cursor-pointer border border-slate-200"
                     aria-label="Previous testimonial"
                   >
                     <ChevronLeft className="h-5 w-5" />
                   </button>
                   <button
                     onClick={handleNext}
-                    className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-all cursor-pointer"
+                    className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 transition-all cursor-pointer border border-slate-200"
                     aria-label="Next testimonial"
                   >
                     <ChevronRight className="h-5 w-5" />
@@ -161,7 +160,7 @@ export default function RNTestimonialCarousel() {
                 key={t.id}
                 onClick={() => setCurrentIndex(idx)}
                 className={`h-2 rounded-full transition-all cursor-pointer ${
-                  idx === currentIndex ? "w-8 bg-emerald-400" : "w-2 bg-slate-800"
+                  idx === currentIndex ? "w-8 bg-emerald-500" : "w-2 bg-slate-200"
                 }`}
                 aria-label={`Go to slide ${idx + 1}`}
               />

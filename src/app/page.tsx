@@ -121,7 +121,7 @@ export default function HomePage() {
           <motion.div
             initial={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-navy-950 text-white"
+            className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-900 text-white"
           >
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
@@ -132,10 +132,10 @@ export default function HomePage() {
             >
               <div className="flex items-center gap-3">
                 <div
-                  className="flex h-14 w-14 items-center justify-center font-bold text-navy-950 rounded-2xl shadow-lg"
+                  className="flex h-14 w-14 items-center justify-center font-bold text-slate-950 rounded-2xl shadow-lg"
                   style={{ backgroundColor: COLORS.emerald[500] }}
                 >
-                  <Building2 className="h-8 w-8" />
+                  <Building2 className="h-8 w-8 text-white" />
                 </div>
                 <span className="text-2xl font-extrabold tracking-tight font-heading text-white">
                   Registration<span style={{ color: COLORS.emerald[500] }}>Network</span>
@@ -156,30 +156,30 @@ export default function HomePage() {
       </AnimatePresence>
 
       {/* Actual Homepage content */}
-      <div className={`flex min-h-screen flex-col bg-navy-950 text-white ${isPageVisible ? "opacity-100" : "opacity-0"}`}>
+      <div className={`flex min-h-screen flex-col bg-slate-50 text-slate-900 ${isPageVisible ? "opacity-100" : "opacity-0"}`}>
         
         {/* Sticky Navbar */}
         <RNNavbar />
 
         {/* Hero Section with AI Intelligent Finder */}
-        <section className="relative pt-12 pb-20 md:pt-16 md:pb-28 overflow-hidden bg-navy-950">
+        <section className="relative pt-12 pb-20 md:pt-16 md:pb-28 overflow-hidden bg-slate-50">
           {/* Ambient Glows */}
           <div className="absolute top-1/4 left-1/2 -translate-x-1/2 h-[450px] w-[800px] rounded-full bg-emerald-500/10 blur-[130px] pointer-events-none" />
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-center relative z-10">
             {/* Badge */}
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 px-4 py-1.5 text-xs font-bold text-emerald-400">
-              <Sparkles className="h-4 w-4 animate-pulse text-emerald-400" />
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-4 py-1.5 text-xs font-bold text-emerald-700 shadow-xs">
+              <Sparkles className="h-4 w-4 animate-pulse text-emerald-600" />
               AI-Powered LegalTech Platform for Startups
             </div>
 
             {/* Title & Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white font-heading tracking-tight leading-tight max-w-4xl mx-auto">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 font-heading tracking-tight leading-tight max-w-4xl mx-auto">
               Build your business. <br />
-              <span className="text-emerald-400">We&apos;ll handle the paperwork.</span>
+              <span className="text-emerald-600">We&apos;ll handle the paperwork.</span>
             </h1>
 
-            <p className="text-sm md:text-base text-slate-300 font-sans max-w-2xl mx-auto leading-relaxed">
+            <p className="text-sm md:text-base text-slate-600 font-sans max-w-2xl mx-auto leading-relaxed">
               Ditch tedious courier visits, hidden legal costs, and directory hassles. File Private Limited, LLP, GST and Trademarks in a modern founder dashboard.
             </p>
 
@@ -199,16 +199,16 @@ export default function HomePage() {
         <RNStatsSection />
 
         {/* Popular Services Section */}
-        <section id="services" className="py-16 md:py-24 bg-navy-950">
+        <section id="services" className="py-16 md:py-24 bg-slate-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <div className="text-center space-y-3 max-w-2xl mx-auto">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 px-3.5 py-1 text-xs font-bold text-emerald-400 uppercase tracking-widest">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3.5 py-1 text-xs font-bold text-emerald-700 uppercase tracking-widest">
                 Comprehensive Offerings
               </span>
-              <h2 className="text-3xl md:text-4xl font-extrabold text-white font-heading">
+              <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 font-heading">
                 Popular Business Services
               </h2>
-              <p className="text-xs md:text-sm text-slate-400 font-sans">
+              <p className="text-xs md:text-sm text-slate-600 font-sans">
                 Everything required to launch, register statutory licenses, protect IP, and remain ROC compliant.
               </p>
             </div>
@@ -222,43 +222,43 @@ export default function HomePage() {
             <div className="text-center pt-4">
               <Link
                 href="/services"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-white font-bold text-xs uppercase tracking-wider transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-900 font-bold text-xs uppercase tracking-wider shadow-sm transition-all"
               >
-                View All 50+ Business Services <ArrowRight className="h-4 w-4 text-emerald-400" />
+                View All 50+ Business Services <ArrowRight className="h-4 w-4 text-emerald-600" />
               </Link>
             </div>
           </div>
         </section>
 
         {/* Business Structure Evaluator Tool */}
-        <section id="selector" className="py-16 bg-slate-900/60 border-y border-slate-800">
+        <section id="selector" className="py-16 bg-white border-y border-slate-200">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
             <div className="text-center space-y-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 px-3.5 py-1 text-xs font-bold text-blue-400 uppercase tracking-widest">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200 px-3.5 py-1 text-xs font-bold text-blue-700 uppercase tracking-widest">
                 Interactive Decision Engine
               </span>
-              <h2 className="text-3xl font-extrabold text-white font-heading">
+              <h2 className="text-3xl font-extrabold text-slate-900 font-heading">
                 Which Business Entity Should You Choose?
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-600">
                 Answer 3 quick questions to get an instant structural recommendation.
               </p>
             </div>
 
-            <div className="rounded-3xl bg-navy-950 border border-slate-800 p-6 md:p-8 space-y-6 shadow-2xl">
+            <div className="rounded-3xl bg-slate-50 border border-slate-200 p-6 md:p-8 space-y-6 shadow-sm">
               {selectorStep === 1 && (
                 <div className="space-y-4">
-                  <h4 className="text-base font-bold text-white">Step 1: How many co-founders/partners are involved?</h4>
+                  <h4 className="text-base font-bold text-slate-900">Step 1: How many co-founders/partners are involved?</h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <button
                       onClick={() => { setFounders("solo"); setSelectorStep(2); }}
-                      className="p-4 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-left text-xs font-bold text-slate-200 hover:text-emerald-400 transition-all"
+                      className="p-4 rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 text-left text-xs font-bold text-slate-800 hover:text-emerald-600 transition-all shadow-xs"
                     >
                       Single Founder (1 Person)
                     </button>
                     <button
                       onClick={() => { setFounders("multiple"); setSelectorStep(2); }}
-                      className="p-4 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-left text-xs font-bold text-slate-200 hover:text-emerald-400 transition-all"
+                      className="p-4 rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 text-left text-xs font-bold text-slate-800 hover:text-emerald-600 transition-all shadow-xs"
                     >
                       2 or More Co-Founders / Partners
                     </button>
@@ -268,17 +268,17 @@ export default function HomePage() {
 
               {selectorStep === 2 && (
                 <div className="space-y-4">
-                  <h4 className="text-base font-bold text-white">Step 2: Do you plan to raise Venture Capital (VC) equity funding?</h4>
+                  <h4 className="text-base font-bold text-slate-900">Step 2: Do you plan to raise Venture Capital (VC) equity funding?</h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <button
                       onClick={() => { setFunding("vc"); handleEvaluateStructure(); }}
-                      className="p-4 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-left text-xs font-bold text-slate-200 hover:text-emerald-400 transition-all"
+                      className="p-4 rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 text-left text-xs font-bold text-slate-800 hover:text-emerald-600 transition-all shadow-xs"
                     >
                       Yes, plan to raise VC / Angel funding
                     </button>
                     <button
                       onClick={() => { setFunding("bootstrapped"); setSelectorStep(3); }}
-                      className="p-4 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-left text-xs font-bold text-slate-200 hover:text-emerald-400 transition-all"
+                      className="p-4 rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 text-left text-xs font-bold text-slate-800 hover:text-emerald-600 transition-all shadow-xs"
                     >
                       No, Bootstrapped / Self-funded business
                     </button>
@@ -288,17 +288,17 @@ export default function HomePage() {
 
               {selectorStep === 3 && (
                 <div className="space-y-4">
-                  <h4 className="text-base font-bold text-white">Step 3: What is your preferred liability risk protection?</h4>
+                  <h4 className="text-base font-bold text-slate-900">Step 3: What is your preferred liability risk protection?</h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <button
                       onClick={() => { setLiability("limited"); handleEvaluateStructure(); }}
-                      className="p-4 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-left text-xs font-bold text-slate-200 hover:text-emerald-400 transition-all"
+                      className="p-4 rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 text-left text-xs font-bold text-slate-800 hover:text-emerald-600 transition-all shadow-xs"
                     >
                       Limited Liability (Personal assets protected)
                     </button>
                     <button
                       onClick={() => { setLiability("unlimited"); handleEvaluateStructure(); }}
-                      className="p-4 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-left text-xs font-bold text-slate-200 hover:text-emerald-400 transition-all"
+                      className="p-4 rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 text-left text-xs font-bold text-slate-800 hover:text-emerald-600 transition-all shadow-xs"
                     >
                       Low Initial Cost (Unlimited liability okay)
                     </button>
@@ -308,25 +308,25 @@ export default function HomePage() {
 
               {selectorStep === 4 && structureResult && (
                 <div className="space-y-4 text-center">
-                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
+                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600">
                     <Award className="h-6 w-6" />
                   </div>
-                  <h4 className="text-xl font-extrabold text-white font-heading">
+                  <h4 className="text-xl font-extrabold text-slate-900 font-heading">
                     Recommended Structure
                   </h4>
-                  <p className="text-sm font-semibold text-emerald-400 max-w-lg mx-auto leading-relaxed">
+                  <p className="text-sm font-semibold text-emerald-700 max-w-lg mx-auto leading-relaxed">
                     {structureResult}
                   </p>
                   <div className="pt-2 flex justify-center gap-3">
                     <button
                       onClick={handleResetSelector}
-                      className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs transition-colors"
+                      className="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs transition-colors"
                     >
                       Start Over
                     </button>
                     <Link
                       href="/services/pvt-ltd"
-                      className="px-5 py-2 rounded-xl bg-emerald-500 text-navy-950 font-bold text-xs hover:bg-emerald-400 transition-colors"
+                      className="px-5 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs hover:bg-emerald-400 transition-colors shadow-xs"
                     >
                       Start Registration
                     </Link>
@@ -341,16 +341,16 @@ export default function HomePage() {
         <RNTrustSection />
 
         {/* Interactive Roadmap Walkthrough */}
-        <section className="py-16 md:py-24 bg-navy-950 border-t border-slate-800/80">
+        <section className="py-16 md:py-24 bg-slate-50 border-t border-slate-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <div className="text-center space-y-3 max-w-2xl mx-auto">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 px-3.5 py-1 text-xs font-bold text-emerald-400 uppercase tracking-widest">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3.5 py-1 text-xs font-bold text-emerald-700 uppercase tracking-widest">
                 Founder Journey
               </span>
-              <h2 className="text-3xl md:text-4xl font-extrabold text-white font-heading">
+              <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 font-heading">
                 Step-by-Step Business Incorporation Roadmap
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-600">
                 Click any milestone below to see required filings and timeline milestones.
               </p>
             </div>
@@ -364,12 +364,12 @@ export default function HomePage() {
                     onClick={() => setActiveRoadmapNode(node.id)}
                     className={`w-full text-left p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
                       activeRoadmapNode === node.id
-                        ? "bg-slate-900 border-emerald-500/60 shadow-lg text-emerald-400"
-                        : "bg-navy-950/60 border-slate-800 text-slate-400 hover:border-slate-700"
+                        ? "bg-white border-emerald-500 shadow-md text-emerald-700 font-bold"
+                        : "bg-white/60 border-slate-200 text-slate-600 hover:border-slate-300"
                     }`}
                   >
                     <span className="text-xs font-bold font-heading">{node.title}</span>
-                    <span className="text-[10px] font-semibold text-slate-500 bg-slate-950 px-2 py-1 rounded-md border border-slate-800">
+                    <span className="text-[10px] font-semibold text-slate-600 bg-slate-100 px-2 py-1 rounded-md border border-slate-200">
                       {node.timeline}
                     </span>
                   </button>
@@ -377,32 +377,32 @@ export default function HomePage() {
               </div>
 
               {/* Active Node Detail Display */}
-              <div className="lg:col-span-7 rounded-3xl bg-slate-900/90 border border-slate-800 p-8 space-y-6 shadow-2xl">
-                <div className="flex items-center justify-between border-b border-slate-800 pb-4">
-                  <span className="text-xs font-bold text-emerald-400 uppercase tracking-widest">
+              <div className="lg:col-span-7 rounded-3xl bg-white border border-slate-200 p-8 space-y-6 shadow-sm">
+                <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+                  <span className="text-xs font-bold text-emerald-600 uppercase tracking-widest">
                     Selected Phase Details
                   </span>
-                  <span className="text-xs font-bold text-slate-400">
+                  <span className="text-xs font-bold text-slate-500">
                     Est. Timeline: {roadmapNodes[activeRoadmapNode].timeline}
                   </span>
                 </div>
 
                 <div className="space-y-3">
-                  <h3 className="text-2xl font-black text-white font-heading">
+                  <h3 className="text-2xl font-black text-slate-900 font-heading">
                     {roadmapNodes[activeRoadmapNode].title}
                   </h3>
-                  <p className="text-sm text-slate-300 leading-relaxed font-sans">
+                  <p className="text-sm text-slate-600 leading-relaxed font-sans">
                     {roadmapNodes[activeRoadmapNode].desc}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-slate-800/80 flex items-center justify-between">
-                  <span className="text-xs text-slate-400 font-medium">
+                <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+                  <span className="text-xs text-slate-500 font-medium">
                     Verified MCA & Statutory Guidance
                   </span>
                   <Link
                     href="/services/pvt-ltd"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 text-navy-950 font-bold text-xs hover:bg-emerald-400 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs hover:bg-emerald-400 transition-colors shadow-xs"
                   >
                     Initiate Phase <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
@@ -424,13 +424,13 @@ export default function HomePage() {
         />
 
         {/* Homepage FAQ Section */}
-        <section id="faq" className="py-16 md:py-24 bg-navy-950 border-t border-slate-800/80">
+        <section id="faq" className="py-16 md:py-24 bg-slate-50 border-t border-slate-200">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
             <div className="text-center space-y-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 px-3.5 py-1 text-xs font-bold text-purple-400 uppercase tracking-widest">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-purple-50 border border-purple-200 px-3.5 py-1 text-xs font-bold text-purple-700 uppercase tracking-widest">
                 Knowledge Base
               </span>
-              <h2 className="text-3xl font-extrabold text-white font-heading">
+              <h2 className="text-3xl font-extrabold text-slate-900 font-heading">
                 Frequently Asked Questions
               </h2>
             </div>
@@ -438,7 +438,7 @@ export default function HomePage() {
             <div className="space-y-3">
               {filteredFAQs.map((faq, idx) => (
                 <RNAccordion key={idx} title={faq.question} defaultOpen={idx === 0}>
-                  <p className="text-xs text-slate-400 leading-relaxed font-sans">
+                  <p className="text-xs text-slate-600 leading-relaxed font-sans">
                     {faq.answer}
                   </p>
                 </RNAccordion>

@@ -251,14 +251,13 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="min-h-screen flex font-sans text-slate-200" style={{ background: '#0a0f1d' }}>
+    <div className="min-h-screen flex font-sans text-slate-800 bg-slate-50">
       
       {/* 1. Left Sidebar - Desktop */}
       <aside
-        className={`hidden lg:flex flex-col justify-between p-6 transition-all duration-300 ${
+        className={`hidden lg:flex flex-col justify-between p-6 transition-all duration-300 bg-white border-r border-slate-200 ${
           sidebarCollapsed ? "w-20" : "w-64"
         }`}
-        style={{ background: '#0d1424', borderRight: '1px solid rgba(255,255,255,0.07)' }}
       >
         <div className="space-y-8">
           {/* Logo / Header */}
@@ -266,8 +265,7 @@ export default function DashboardPage() {
             {!sidebarCollapsed && <RNLogo size="sm" link={false} />}
             <button
               onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-              className="rounded-lg p-1.5 text-slate-500 hover:text-white cursor-pointer transition-colors"
-              style={{ background: 'rgba(255,255,255,0.05)' }}
+              className="rounded-lg p-1.5 text-slate-500 hover:text-slate-900 cursor-pointer transition-colors bg-slate-100"
             >
               <ChevronLeft className={`h-4 w-4 transition-transform duration-300 ${sidebarCollapsed ? "rotate-180" : ""}`} />
             </button>
@@ -292,12 +290,9 @@ export default function DashboardPage() {
                 onClick={() => setActiveTab(link.id as DashboardTab)}
                 className={`w-full flex items-center justify-between rounded-xl px-3 py-2.5 text-xs font-semibold uppercase tracking-wider transition-all duration-200 cursor-pointer ${
                   activeTab === link.id
-                    ? "bg-emerald-500 text-[#0a0f1d] shadow-sm font-bold"
-                    : "text-slate-500 hover:text-white"
+                    ? "bg-slate-900 text-white shadow-xs font-bold"
+                    : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
                 }`}
-                style={activeTab !== link.id ? { background: 'transparent' } : {}}
-                onMouseEnter={e => { if (activeTab !== link.id) e.currentTarget.style.background = 'rgba(255,255,255,0.06)'; }}
-                onMouseLeave={e => { if (activeTab !== link.id) e.currentTarget.style.background = 'transparent'; }}
               >
                 <div className="flex items-center gap-3">
                   <link.icon className="h-4.5 w-4.5" />
@@ -316,10 +311,7 @@ export default function DashboardPage() {
         {/* Logout */}
         <button
           onClick={() => logout()}
-          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-semibold uppercase tracking-wider text-red-400 cursor-pointer transition-all"
-          style={{ background: 'transparent' }}
-          onMouseEnter={e => { e.currentTarget.style.background = 'rgba(239,68,68,0.08)'; e.currentTarget.style.color = '#f87171'; }}
-          onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = '#f87171'; }}
+          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-semibold uppercase tracking-wider text-red-600 hover:bg-red-50 cursor-pointer transition-all"
         >
           <LogOut className="h-4.5 w-4.5" />
           {!sidebarCollapsed && <span>Sign Out</span>}
@@ -330,18 +322,18 @@ export default function DashboardPage() {
       <div className="flex-grow flex flex-col min-w-0">
         
         {/* 2. Top Navigation Bar */}
-        <header className="h-16 sticky top-0 z-30 flex items-center justify-between px-4 sm:px-6 lg:px-8" style={{ background: 'rgba(10,15,29,0.85)', backdropFilter: 'blur(12px)', borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
+        <header className="h-16 sticky top-0 z-30 flex items-center justify-between px-4 sm:px-6 lg:px-8 bg-white/90 backdrop-blur-md border-b border-slate-200">
           <div className="flex items-center gap-4">
             {/* Mobile Hamburger menu */}
             <button 
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden rounded-lg p-2 text-slate-400 hover:text-white cursor-pointer transition-colors" style={{ background: 'rgba(255,255,255,0.05)' }}
+              className="lg:hidden rounded-lg p-2 text-slate-600 hover:text-slate-900 cursor-pointer transition-colors bg-slate-100"
             >
               <Menu className="h-5 w-5" />
             </button>
             <div className="hidden sm:block">
-              <span className="block text-xs text-slate-400 font-bold uppercase tracking-wider">Workspace Dashboard</span>
-              <h2 className="text-sm font-bold text-white font-heading">
+              <span className="block text-xs text-slate-500 font-bold uppercase tracking-wider">Workspace Dashboard</span>
+              <h2 className="text-sm font-bold text-slate-900 font-heading">
                 Good Morning, {user.displayName}
               </h2>
             </div>
@@ -349,10 +341,10 @@ export default function DashboardPage() {
 
           <div className="flex items-center gap-4">
             {/* Business health score badge */}
-            <div className="flex items-center gap-2 border border-navy-100 dark:border-navy-900 rounded-xl px-3 py-1.5 bg-slate-50/50 dark:bg-navy-950/50">
-              <span className="text-[10px] font-bold text-slate-400 uppercase">Health score</span>
+            <div className="flex items-center gap-2 border border-slate-200 rounded-xl px-3 py-1.5 bg-slate-50">
+              <span className="text-[10px] font-bold text-slate-500 uppercase">Health score</span>
               <span className={`text-[10px] font-extrabold font-heading px-1.5 py-0.5 rounded-md ${
-                health.score >= 80 ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40" : "bg-amber-50 text-amber-600 dark:bg-amber-950/40"
+                health.score >= 80 ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-amber-50 text-amber-700 border border-amber-200"
               }`}>
                 {health.score}%
               </span>
@@ -361,7 +353,7 @@ export default function DashboardPage() {
             {/* Quick action button */}
             <button 
               onClick={() => setActiveTab("documents")}
-              className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500 text-navy-950 shadow-sm hover:bg-emerald-400 transition-premium cursor-pointer"
+              className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500 text-slate-950 shadow-xs hover:bg-emerald-400 transition-all cursor-pointer"
               aria-label="Upload document shortcut"
             >
               <Plus className="h-5 w-5" />
@@ -379,41 +371,41 @@ export default function DashboardPage() {
               <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
                 
                 {/* Welcome Card */}
-                <RNCard hoverEffect={false} className="md:col-span-8 p-6 md:p-8 bg-gradient-to-br from-navy-950 to-slate-900 text-white border border-slate-800 relative overflow-hidden">
+                <RNCard hoverEffect={false} className="md:col-span-8 p-6 md:p-8 bg-white border border-slate-200 relative overflow-hidden shadow-xs">
                   <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[200px] w-[200px] rounded-full bg-emerald-500/5 blur-[50px] pointer-events-none" />
                   
                   <div className="relative z-10 flex flex-col justify-between h-full space-y-6">
                     <div>
-                      <span className="block text-slate-400 text-xs mb-1">
-                        Welcome, <strong className="text-white">{user.founderName || user.fullName || user.displayName || "Founder"}</strong>
+                      <span className="block text-slate-500 text-xs mb-1">
+                        Welcome, <strong className="text-slate-900">{user.founderName || user.fullName || user.displayName || "Founder"}</strong>
                       </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-0.5 text-[10px] font-bold text-emerald-400 uppercase tracking-wider mb-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-0.5 text-[10px] font-bold text-emerald-700 uppercase tracking-wider mb-2">
                         {user.businessStage || "Pre-Incorporation"} Stage
                       </span>
-                      <h2 className="text-xl md:text-2xl font-black font-heading leading-tight">
+                      <h2 className="text-xl md:text-2xl font-black font-heading leading-tight text-slate-900">
                         {user.companyName || user.businessName || "Your Proposed Brand Name"}
                       </h2>
-                      <p className="text-xs text-slate-400 mt-1 max-w-md">
-                        Corporate Structure: <strong className="text-slate-300 uppercase">{user.businessType || "Pvt Ltd"}</strong>. All active MCA registry timelines are logged below.
+                      <p className="text-xs text-slate-600 mt-1 max-w-md">
+                        Corporate Structure: <strong className="text-slate-900 uppercase">{user.businessType || "Pvt Ltd"}</strong>. All active MCA registry timelines are logged below.
                       </p>
                     </div>
 
                     <div className="flex flex-wrap gap-3 pt-2">
                       <button 
                         onClick={() => setActiveTab("applications")}
-                        className="rounded-xl bg-emerald-500 text-navy-950 px-4 py-2 text-xs font-bold hover:bg-emerald-400 transition-premium cursor-pointer"
+                        className="rounded-xl bg-emerald-500 text-slate-950 px-4 py-2 text-xs font-bold hover:bg-emerald-400 transition-all cursor-pointer shadow-xs"
                       >
                         Continue Application
                       </button>
                       <button 
                         onClick={() => setActiveTab("documents")}
-                        className="rounded-xl border border-slate-800 bg-slate-900/50 hover:bg-slate-900 px-4 py-2 text-xs font-bold text-slate-200 transition-premium cursor-pointer"
+                        className="rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 px-4 py-2 text-xs font-bold text-slate-700 transition-all cursor-pointer"
                       >
                         Upload Document
                       </button>
                       <button 
                         onClick={() => setActiveTab("appointments")}
-                        className="rounded-xl border border-slate-800 bg-slate-900/50 hover:bg-slate-900 px-4 py-2 text-xs font-bold text-slate-200 transition-premium cursor-pointer"
+                        className="rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 px-4 py-2 text-xs font-bold text-slate-700 transition-all cursor-pointer"
                       >
                         Book Call
                       </button>

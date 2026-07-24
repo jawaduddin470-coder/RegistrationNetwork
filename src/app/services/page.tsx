@@ -49,32 +49,30 @@ export default function ServicesPage() {
   });
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: "#0a0f1d" }}>
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       <RNNavbar />
 
       {/* ── Hero Section ── */}
-      <section className="relative py-20 md:py-28 overflow-hidden" style={{ background: "#0a0f1d" }}>
+      <section className="relative py-20 md:py-28 overflow-hidden bg-slate-50 border-b border-slate-200">
         {/* Ambient glow */}
         <div
-          className="absolute top-1/3 left-1/2 -translate-x-1/2 pointer-events-none h-[500px] w-[700px] rounded-full"
-          style={{ background: "radial-gradient(circle, rgba(16,185,129,0.08) 0%, transparent 70%)" }}
+          className="absolute top-1/3 left-1/2 -translate-x-1/2 pointer-events-none h-[500px] w-[700px] rounded-full bg-emerald-500/10 blur-[130px]"
         />
 
         <RNContainer className="text-center space-y-6 max-w-3xl relative z-10">
           {/* Badge */}
           <span
-            className="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold text-emerald-400 uppercase tracking-widest"
-            style={{ background: "rgba(16,185,129,0.10)", border: "1px solid rgba(16,185,129,0.20)" }}
+            className="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 uppercase tracking-widest"
           >
             <Sparkles className="h-3.5 w-3.5" /> 100+ Startup Services Supported
           </span>
 
-          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl lg:text-6xl text-white font-heading">
+          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl lg:text-6xl text-slate-900 font-heading">
             Corporate filings,{" "}
-            <span className="text-emerald-400">demystified.</span>
+            <span className="text-emerald-600">demystified.</span>
           </h1>
 
-          <p className="text-xs md:text-sm text-slate-400 max-w-xl mx-auto leading-relaxed">
+          <p className="text-xs md:text-sm text-slate-600 max-w-xl mx-auto leading-relaxed">
             Search our dynamic registry database. Acquire company names, register GST details, file trademarks, and manage monthly accounting returns.
           </p>
 
@@ -86,19 +84,7 @@ export default function ServicesPage() {
               placeholder="Search services (e.g. Private Limited, GST Return)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-2xl pl-12 pr-5 py-4 text-sm text-white placeholder-slate-500 focus:outline-none transition-all"
-              style={{
-                background: "rgba(255,255,255,0.05)",
-                border: "1px solid rgba(255,255,255,0.10)",
-              }}
-              onFocus={(e) => {
-                e.currentTarget.style.border = "1px solid rgba(16,185,129,0.50)";
-                e.currentTarget.style.boxShadow = "0 0 0 3px rgba(16,185,129,0.10)";
-              }}
-              onBlur={(e) => {
-                e.currentTarget.style.border = "1px solid rgba(255,255,255,0.10)";
-                e.currentTarget.style.boxShadow = "none";
-              }}
+              className="w-full rounded-2xl pl-12 pr-5 py-4 text-sm text-slate-900 placeholder-slate-400 bg-white border border-slate-200 focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 shadow-sm transition-all"
             />
           </div>
 
@@ -109,11 +95,7 @@ export default function ServicesPage() {
               <button
                 key={term}
                 onClick={() => setSearchQuery(term)}
-                className="rounded-full px-3 py-1 text-[10px] font-semibold text-slate-400 hover:text-emerald-400 cursor-pointer transition-all"
-                style={{
-                  background: "rgba(255,255,255,0.04)",
-                  border: "1px solid rgba(255,255,255,0.08)",
-                }}
+                className="rounded-full px-3 py-1 text-[10px] font-semibold text-slate-600 hover:text-emerald-600 bg-white border border-slate-200 hover:border-emerald-300 cursor-pointer shadow-2xs transition-all"
               >
                 {term}
               </button>
@@ -123,28 +105,22 @@ export default function ServicesPage() {
       </section>
 
       {/* ── Main Catalog View ── */}
-      <section className="pb-20 px-4">
+      <section className="py-16 px-4">
         <RNContainer>
 
           {/* Controls — Categories and Sort filters */}
           <div
-            className="flex flex-col gap-5 mb-10 pb-8"
-            style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}
+            className="flex flex-col gap-5 mb-10 pb-8 border-b border-slate-200"
           >
             {/* Category pills */}
             <div className="flex flex-wrap gap-2">
               <button
                 onClick={() => setActiveCategory("all")}
-                className="rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer"
-                style={
+                className={`rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
                   activeCategory === "all"
-                    ? { background: "#10b981", color: "#0a0f1d" }
-                    : {
-                        background: "rgba(255,255,255,0.04)",
-                        border: "1px solid rgba(255,255,255,0.08)",
-                        color: "#94a3b8",
-                      }
-                }
+                    ? "bg-emerald-500 text-slate-950 shadow-xs"
+                    : "bg-white border border-slate-200 text-slate-600 hover:border-slate-300"
+                }`}
               >
                 All Categories
               </button>
@@ -152,16 +128,11 @@ export default function ServicesPage() {
                 <button
                   key={cat.id}
                   onClick={() => setActiveCategory(cat.id)}
-                  className="rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer"
-                  style={
+                  className={`rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
                     activeCategory === cat.id
-                      ? { background: "#10b981", color: "#0a0f1d" }
-                      : {
-                          background: "rgba(255,255,255,0.04)",
-                          border: "1px solid rgba(255,255,255,0.08)",
-                          color: "#94a3b8",
-                        }
-                  }
+                      ? "bg-emerald-500 text-slate-950 shadow-xs"
+                      : "bg-white border border-slate-200 text-slate-600 hover:border-slate-300"
+                  }`}
                 >
                   {cat.name}
                 </button>
@@ -169,10 +140,10 @@ export default function ServicesPage() {
             </div>
 
             {/* Count + Sort */}
-            <div className="flex items-center justify-between text-xs text-slate-500 px-1">
+            <div className="flex items-center justify-between text-xs text-slate-600 px-1">
               <span>
                 Showing{" "}
-                <span className="text-emerald-400 font-bold">{filteredServices.length}</span>{" "}
+                <span className="text-emerald-700 font-bold">{filteredServices.length}</span>{" "}
                 services
               </span>
               <div className="flex items-center gap-2">
@@ -180,11 +151,11 @@ export default function ServicesPage() {
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as "name" | "price-low" | "price-high")}
-                  className="font-bold text-slate-300 focus:outline-none cursor-pointer bg-transparent border-none"
+                  className="font-bold text-slate-800 focus:outline-none cursor-pointer bg-transparent border-none"
                 >
-                  <option value="name" style={{ background: "#111827" }}>Sort: A–Z</option>
-                  <option value="price-low" style={{ background: "#111827" }}>Price: Low to High</option>
-                  <option value="price-high" style={{ background: "#111827" }}>Price: High to Low</option>
+                  <option value="name">Sort: A–Z</option>
+                  <option value="price-low">Price: Low to High</option>
+                  <option value="price-high">Price: High to Low</option>
                 </select>
               </div>
             </div>
@@ -200,34 +171,19 @@ export default function ServicesPage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: idx * 0.04 }}
                   whileHover={{ y: -3 }}
-                  className="group rounded-2xl p-6 flex flex-col justify-between min-h-[240px] transition-all duration-300"
-                  style={{
-                    background: "rgba(15,23,42,0.85)",
-                    border: "1px solid rgba(255,255,255,0.07)",
-                    boxShadow: "0 4px 24px rgba(0,0,0,0.2)",
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.border = "1px solid rgba(16,185,129,0.30)";
-                    e.currentTarget.style.boxShadow = "0 8px 40px rgba(16,185,129,0.10)";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.border = "1px solid rgba(255,255,255,0.07)";
-                    e.currentTarget.style.boxShadow = "0 4px 24px rgba(0,0,0,0.2)";
-                  }}
+                  className="group rounded-2xl p-6 flex flex-col justify-between min-h-[240px] bg-white border border-slate-200 shadow-xs hover:shadow-md transition-all duration-300"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between gap-4">
                       {/* Icon placeholder */}
                       <span
-                        className="flex h-9 w-9 items-center justify-center rounded-xl"
-                        style={{ background: "rgba(16,185,129,0.10)", border: "1px solid rgba(16,185,129,0.20)" }}
+                        className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200"
                       >
-                        <Building2 className="h-4.5 w-4.5 text-emerald-400" />
+                        <Building2 className="h-4.5 w-4.5" />
                       </span>
                       {/* Processing time badge */}
                       <span
-                        className="text-[10px] font-bold text-emerald-400 px-2.5 py-1 rounded-full uppercase tracking-wide flex items-center gap-1"
-                        style={{ background: "rgba(16,185,129,0.10)", border: "1px solid rgba(16,185,129,0.20)" }}
+                        className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full uppercase tracking-wide flex items-center gap-1"
                       >
                         <Clock className="h-3 w-3" />
                         {service.processingTime}
@@ -235,30 +191,29 @@ export default function ServicesPage() {
                     </div>
 
                     <div>
-                      <h3 className="text-base font-extrabold text-white font-heading leading-snug group-hover:text-emerald-400 transition-colors">
+                      <h3 className="text-base font-extrabold text-slate-900 font-heading leading-snug group-hover:text-emerald-600 transition-colors">
                         <Link href={`/services/${service.slug}`}>{service.title}</Link>
                       </h3>
-                      <p className="mt-2 text-xs text-slate-400 leading-relaxed line-clamp-3 font-sans">
+                      <p className="mt-2 text-xs text-slate-600 leading-relaxed line-clamp-3 font-sans">
                         {service.description}
                       </p>
                     </div>
                   </div>
 
                   <div
-                    className="pt-4 mt-5 flex items-center justify-between"
-                    style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}
+                    className="pt-4 mt-5 flex items-center justify-between border-t border-slate-100"
                   >
                     <div>
                       <span className="block text-[9px] text-slate-500 font-bold uppercase tracking-widest">
                         Starting Price
                       </span>
-                      <span className="text-sm font-black text-emerald-400 font-heading">
+                      <span className="text-sm font-black text-slate-900 font-heading">
                         ₹{service.pricingPlans[0].price.toLocaleString("en-IN")}
                       </span>
                     </div>
                     <Link
                       href={`/services/${service.slug}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-white hover:text-emerald-400 transition-colors group/link"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 hover:text-emerald-700 transition-colors group/link"
                     >
                       Explore
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/link:translate-x-0.5" />
@@ -269,12 +224,11 @@ export default function ServicesPage() {
             </div>
           ) : (
             <div
-              className="text-center py-24 rounded-3xl max-w-sm mx-auto"
-              style={{ border: "1px dashed rgba(255,255,255,0.10)" }}
+              className="text-center py-24 rounded-3xl max-w-sm mx-auto bg-white border border-dashed border-slate-300"
             >
-              <HelpCircle className="h-10 w-10 text-slate-600 mx-auto mb-4" />
-              <h3 className="font-bold text-white font-heading">No Services Found</h3>
-              <p className="text-xs text-slate-500 mt-2 max-w-xs leading-relaxed mx-auto">
+              <HelpCircle className="h-10 w-10 text-slate-400 mx-auto mb-4" />
+              <h3 className="font-bold text-slate-900 font-heading">No Services Found</h3>
+              <p className="text-xs text-slate-600 mt-2 max-w-xs leading-relaxed mx-auto">
                 No filing categories match your keywords. Please verify search term inputs or try active tags.
               </p>
             </div>
@@ -284,8 +238,7 @@ export default function ServicesPage() {
 
       {/* ── Comparison Grid ── */}
       <section
-        className="py-20 px-4"
-        style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}
+        className="py-20 px-4 bg-white border-t border-slate-200"
       >
         <RNContainer>
           <RNSectionTitle
@@ -296,19 +249,18 @@ export default function ServicesPage() {
           />
 
           <div
-            className="overflow-x-auto rounded-2xl"
-            style={{ border: "1px solid rgba(255,255,255,0.07)", background: "rgba(15,23,42,0.85)" }}
+            className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs"
           >
             <table className="w-full text-xs text-left border-collapse">
               <thead>
-                <tr style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
-                  <th className="p-4 text-slate-400 font-bold uppercase tracking-wider">Feature</th>
-                  <th className="p-4 text-emerald-400 font-bold uppercase tracking-wider">RegistrationNetwork</th>
-                  <th className="p-4 text-slate-400 font-bold uppercase tracking-wider">Traditional CA Firms</th>
-                  <th className="p-4 text-slate-400 font-bold uppercase tracking-wider">Generic Online Agents</th>
+                <tr className="bg-slate-50 border-b border-slate-200">
+                  <th className="p-4 text-slate-700 font-bold uppercase tracking-wider">Feature</th>
+                  <th className="p-4 text-emerald-700 font-bold uppercase tracking-wider">RegistrationNetwork</th>
+                  <th className="p-4 text-slate-700 font-bold uppercase tracking-wider">Traditional CA Firms</th>
+                  <th className="p-4 text-slate-700 font-bold uppercase tracking-wider">Generic Online Agents</th>
                 </tr>
               </thead>
-              <tbody className="text-slate-400 font-medium">
+              <tbody className="text-slate-600 font-medium divide-y divide-slate-100">
                 {[
                   {
                     feature: "MCA Tracking Status",
@@ -337,11 +289,10 @@ export default function ServicesPage() {
                 ].map((row, idx) => (
                   <tr
                     key={idx}
-                    style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}
-                    className="hover:bg-white/[0.02] transition-colors"
+                    className="hover:bg-slate-50/50 transition-colors"
                   >
-                    <td className="p-4 font-bold text-slate-200">{row.feature}</td>
-                    <td className="p-4 text-emerald-400 font-bold">{row.us}</td>
+                    <td className="p-4 font-bold text-slate-900">{row.feature}</td>
+                    <td className="p-4 text-emerald-600 font-bold">{row.us}</td>
                     <td className="p-4">{row.ca}</td>
                     <td className="p-4">{row.generic}</td>
                   </tr>
@@ -353,7 +304,7 @@ export default function ServicesPage() {
       </section>
 
       {/* ── CTA Section ── */}
-      <section className="py-16 px-4 pb-24">
+      <section className="py-16 px-4 pb-24 bg-slate-50">
         <RNContainer>
           <RNCTA
             title="Need Custom Setup Advisory?"

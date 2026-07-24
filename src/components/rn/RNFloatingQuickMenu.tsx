@@ -30,7 +30,7 @@ export default function RNFloatingQuickMenu({
       id: "whatsapp",
       label: "WhatsApp Chat",
       icon: MessageSquare,
-      color: "bg-emerald-500 hover:bg-emerald-400 text-navy-950",
+      color: "bg-emerald-500 hover:bg-emerald-400 text-white",
       onClick: () => {
         setIsOpen(false);
         const text = encodeURIComponent(
@@ -103,7 +103,7 @@ export default function RNFloatingQuickMenu({
                   transition={{ delay: index * 0.05 }}
                   className="flex items-center gap-2.5"
                 >
-                  <span className="rounded-xl bg-navy-950/90 border border-slate-800 px-3 py-1.5 text-xs font-bold text-white shadow-xl backdrop-blur-md">
+                  <span className="rounded-xl bg-white border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-900 shadow-lg">
                     {action.label}
                   </span>
                   <button
@@ -125,7 +125,7 @@ export default function RNFloatingQuickMenu({
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setIsOpen(!isOpen)}
-        className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-navy-950 font-black shadow-2xl shadow-emerald-500/30 border border-emerald-400/40 cursor-pointer z-50"
+        className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500 text-white font-black shadow-2xl shadow-emerald-500/25 border border-emerald-400/40 cursor-pointer z-50"
         aria-label="Quick Actions"
       >
         <AnimatePresence mode="wait">

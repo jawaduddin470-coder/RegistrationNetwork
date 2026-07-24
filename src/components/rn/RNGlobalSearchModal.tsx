@@ -51,7 +51,7 @@ export default function RNGlobalSearchModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-navy-950/80 backdrop-blur-md"
+            className="fixed inset-0 bg-slate-900/40 backdrop-blur-md"
           />
 
           {/* Modal Container — Fullscreen on mobile, modal on desktop */}
@@ -60,32 +60,32 @@ export default function RNGlobalSearchModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 15 }}
             transition={{ duration: 0.2 }}
-            className="relative w-full h-full sm:h-auto sm:max-w-3xl rounded-none sm:rounded-3xl bg-navy-900 border-0 sm:border border-slate-800 p-5 sm:p-7 shadow-2xl z-10 flex flex-col justify-between overflow-y-auto max-h-screen sm:max-h-[90vh]"
+            className="relative w-full h-full sm:h-auto sm:max-w-3xl rounded-none sm:rounded-3xl bg-white border-0 sm:border border-slate-200 p-5 sm:p-7 shadow-2xl z-10 flex flex-col justify-between overflow-y-auto max-h-screen sm:max-h-[90vh]"
           >
             {/* Top Bar */}
             <div className="space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                 <div className="flex items-center gap-2">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-600">
                     <Sparkles className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="text-base font-extrabold text-white font-heading">
+                    <h3 className="text-base font-extrabold text-slate-900 font-heading">
                       AI LegalTech Search Assistant
                     </h3>
-                    <p className="text-[11px] text-slate-400 font-sans">
+                    <p className="text-[11px] text-slate-500 font-sans">
                       Search services, compliance requirements, or ask in natural language
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="hidden sm:inline-flex items-center gap-1 rounded-lg bg-slate-800 px-2 py-1 text-[10px] font-bold text-slate-400 border border-slate-700">
+                  <span className="hidden sm:inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-600 border border-slate-200">
                     <Command className="h-3 w-3" /> K
                   </span>
                   <button
                     onClick={onClose}
-                    className="rounded-xl p-2 text-slate-400 hover:bg-slate-800 hover:text-white transition-colors cursor-pointer"
+                    className="rounded-xl p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-800 transition-colors cursor-pointer"
                     aria-label="Close search"
                   >
                     <X className="h-5 w-5" />
@@ -104,14 +104,14 @@ export default function RNGlobalSearchModal({
             </div>
 
             {/* Footer Notice */}
-            <div className="pt-6 border-t border-slate-800/80 mt-6 flex items-center justify-between text-[11px] text-slate-400">
-              <span className="flex items-center gap-1.5">
+            <div className="pt-6 border-t border-slate-100 mt-6 flex items-center justify-between text-[11px] text-slate-500">
+              <span className="flex items-center gap-1.5 font-medium">
                 <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                 Powered by RegistrationNetwork NLP Assistant
               </span>
               <button
                 onClick={onClose}
-                className="text-emerald-400 font-bold hover:underline cursor-pointer"
+                className="text-emerald-700 font-bold hover:underline cursor-pointer"
               >
                 Press ESC to close
               </button>
