@@ -58,8 +58,12 @@ export default function AboutPage() {
               
               {/* Founder Avatar / Card Badge */}
               <div className="lg:col-span-4 flex flex-col items-center text-center p-6 bg-slate-50 border border-slate-200 rounded-2xl">
-                <div className="h-24 w-24 rounded-2xl bg-emerald-500 text-slate-950 font-black text-3xl flex items-center justify-center shadow-md mb-4 font-heading">
-                  M
+                <div className="relative h-28 w-28 rounded-2xl overflow-hidden shadow-md mb-4 border-2 border-emerald-500 bg-slate-100 flex items-center justify-center">
+                  <img
+                    src="/founder.png"
+                    alt="Mohammed Bilal Ahmed - Founder & CEO"
+                    className="h-full w-full object-cover object-top"
+                  />
                 </div>
                 <h3 className="text-xl font-black text-slate-900 font-heading">
                   Mohammed Bilal Ahmed
