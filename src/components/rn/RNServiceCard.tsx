@@ -2,17 +2,19 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, LucideIcon } from "lucide-react";
+import { ArrowRight, LucideIcon, Clock } from "lucide-react";
 import RNCard from "./RNCard";
 import RNBadge from "./RNBadge";
+import { ServiceItem } from "@/types";
 
 interface RNServiceCardProps {
-  title: string;
-  description: string;
-  slug: string;
-  price: number;
-  timeline: string;
+  title?: string;
+  description?: string;
+  slug?: string;
+  price?: number;
+  timeline?: string;
   icon?: LucideIcon;
+  service?: ServiceItem;
   className?: string;
 }
 
@@ -23,40 +25,54 @@ export default function RNServiceCard({
   price,
   timeline,
   icon: IconComponent,
+  service,
   className,
 }: RNServiceCardProps) {
+  const cardTitle = service?.title || title || "";
+  const cardDesc = service?.description || description || "";
+  const cardSlug = service?.slug || slug || "";
+  const cardPrice = service?.pricingPlans?.[0]?.price || price || 4999;
+  const cardTimeline = service?.processingTime || timeline || "3-5 Days";
+
   return (
     <RNCard className={className}>
-      <div className="flex flex-col h-full justify-between min-h-[220px]">
+      <div className="flex flex-col h-full justify-between min-h-[220px] p-1">
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-4">
             {IconComponent && (
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-500 dark:bg-emerald-950/40">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                 <IconComponent className="h-5 w-5" />
               </span>
             )}
-            <RNBadge variant="emerald">{timeline}</RNBadge>
+            <RNBadge variant="emerald">{cardTimeline}</RNBadge>
           </div>
 
-          <div>
-            <h3 className="text-base font-bold text-navy-950 dark:text-white font-heading hover:text-emerald-500 transition-premium">
-              <Link href={`/services/${slug}`}>{title}</Link>
+          <div className="space-y-2">
+            <h3 className="text-base font-extrabold text-white font-heading leading-snug">
+              {cardTitle}
             </h3>
-            <p className="mt-2 text-xs md:text-sm text-slate-400 leading-relaxed line-clamp-3">
-              {description}
+            <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed font-sans">
+              {cardDesc}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center justify-between border-t border-slate-50 dark:border-navy-900/50 pt-4 mt-6">
+        <div className="border-t border-slate-800/80 pt-4 mt-4 flex items-center justify-between">
           <div>
-            <span className="block text-[9px] text-slate-400 font-bold uppercase tracking-wider">Starting from</span>
-            <span className="text-sm font-extrabold text-navy-950 dark:text-white font-heading">
-              ₹{price.toLocaleString("en-IN")}
+            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest block">
+              Package Starts
+            </span>
+            <span className="text-sm font-black text-emerald-400 font-heading">
+              ₹{cardPrice.toLocaleString("en-IN")}
             </span>
           </div>
-          <Link href={`/services/${slug}`} className="group inline-flex items-center gap-1.5 text-xs font-bold text-emerald-500 hover:text-emerald-600">
-            Learn More <ArrowRight className="h-3.5 w-3.5 transition-premium group-hover:translate-x-1" />
+
+          <Link
+            href={`/services/${cardSlug}`}
+            className="inline-flex items-center gap-1 text-xs font-bold text-white hover:text-emerald-400 transition-colors"
+          >
+            <span>Details</span>
+            <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
       </div>

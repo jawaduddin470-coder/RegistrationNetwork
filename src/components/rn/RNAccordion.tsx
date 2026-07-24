@@ -14,12 +14,13 @@ interface AccordionItemProps {
 
 export function AccordionItem({ title, children, isOpen, onToggle }: AccordionItemProps) {
   return (
-    <div className="overflow-hidden rounded-xl border border-navy-100 bg-white transition-premium dark:border-navy-900 dark:bg-navy-950/40 glass-effect">
+    <div className="overflow-hidden rounded-2xl border border-slate-800 bg-navy-950/80 transition-all">
       <button
         onClick={onToggle}
-        className="flex w-full items-center justify-between px-5 py-4 text-left font-medium text-navy-950 dark:text-white cursor-pointer"
+        type="button"
+        className="flex w-full items-center justify-between px-5 py-4 text-left font-bold text-white hover:text-emerald-400 cursor-pointer transition-colors"
       >
-        <span className="text-xs md:text-sm">{title}</span>
+        <span className="text-xs md:text-sm font-heading">{title}</span>
         <motion.span
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={{ type: "spring", stiffness: 200, damping: 20 }}
@@ -37,7 +38,7 @@ export function AccordionItem({ title, children, isOpen, onToggle }: AccordionIt
             exit={{ height: 0, opacity: 0 }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
           >
-            <div className="border-t border-navy-50 px-5 pb-4 pt-3 text-xs md:text-sm text-slate-500 dark:border-navy-900 dark:text-slate-400 leading-relaxed">
+            <div className="border-t border-slate-800/80 px-5 pb-4 pt-3 text-xs md:text-sm text-slate-300 leading-relaxed font-sans">
               {children}
             </div>
           </motion.div>
@@ -48,21 +49,44 @@ export function AccordionItem({ title, children, isOpen, onToggle }: AccordionIt
 }
 
 interface RNAccordionProps {
-  items: {
+  items?: {
     title: string;
     content: React.ReactNode;
   }[];
+  title?: string;
+  children?: React.ReactNode;
+  defaultOpen?: boolean;
   allowMultiple?: boolean;
   className?: string;
 }
 
 export default function RNAccordion({
   items,
+  title,
+  children,
+  defaultOpen = false,
   allowMultiple = false,
   className,
 }: RNAccordionProps) {
-  const [openIndexes, setOpenIndexes] = useState<number[]>([]);
+  const [singleOpen, setSingleOpen] = useState(defaultOpen);
+  const [openIndexes, setOpenIndexes] = useState<number[]>(defaultOpen ? [0] : []);
 
+  // Single accordion usage mode
+  if (title && children) {
+    return (
+      <div className={className}>
+        <AccordionItem
+          title={title}
+          isOpen={singleOpen}
+          onToggle={() => setSingleOpen(!singleOpen)}
+        >
+          {children}
+        </AccordionItem>
+      </div>
+    );
+  }
+
+  // List accordion usage mode
   const handleToggle = (index: number) => {
     if (allowMultiple) {
       if (openIndexes.includes(index)) {
@@ -77,7 +101,7 @@ export default function RNAccordion({
 
   return (
     <div className={cn("space-y-3", className)}>
-      {items.map((item, idx) => (
+      {items?.map((item, idx) => (
         <AccordionItem
           key={idx}
           title={item.title}
