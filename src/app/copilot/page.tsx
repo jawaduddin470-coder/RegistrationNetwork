@@ -53,10 +53,10 @@ export default function CopilotWorkspacePage() {
   // Business Roadmap state
   const [roadmapBusiness, setRoadmapBusiness] = useState("SaaS Startup");
   const [roadmapSteps, setRoadmapSteps] = useState([
-    { id: "step-1", title: "Pvt Ltd Incorporation", status: "completed", desc: "Acquire name approval, DIN allocations, and SPICe+ MCA logs.", price: "₹5,999", time: "7-10 Days" },
-    { id: "step-2", title: "GST Registration", status: "active", desc: "Obtain GSTIN to claim ITC offsets and sign e-commerce nodes.", price: "₹1,499", time: "3-5 Days" },
-    { id: "step-3", title: "Trademark Protection", status: "pending", desc: "File class protection applications to secure brand logs.", price: "₹4,500", time: "2 Days" },
-    { id: "step-4", title: "ROC Commencement filing", status: "pending", desc: "Submit INC-20A bank deposit declarations within 180 days.", price: "₹1,999", time: "3 Days" }
+    { id: "step-1", title: "Pvt Ltd Incorporation", status: "completed", desc: "Acquire name approval, DIN allocations, and SPICe+ MCA logs.", price: "Quote on WhatsApp", time: "7-10 Days" },
+    { id: "step-2", title: "GST Registration", status: "active", desc: "Obtain GSTIN to claim ITC offsets and sign e-commerce nodes.", price: "Quote on WhatsApp", time: "3-5 Days" },
+    { id: "step-3", title: "Trademark Protection", status: "pending", desc: "File class protection applications to secure brand logs.", price: "Quote on WhatsApp", time: "2 Days" },
+    { id: "step-4", title: "ROC Commencement filing", status: "pending", desc: "Submit INC-20A bank deposit declarations within 180 days.", price: "Quote on WhatsApp", time: "3 Days" }
   ]);
 
   // Business Health Score parameters
@@ -90,10 +90,10 @@ export default function CopilotWorkspacePage() {
         responseData = {
           type: "service-recommendation",
           services: [
-            { title: "FSSAI Food License", desc: "Basic or state food safety license mandatory to list on Swiggy/Zomato.", price: "₹1,999", time: "5-7 Days" },
-            { title: "GST Registration", desc: "Mandatory for collecting taxes and claiming input offsets.", price: "₹1,499", time: "3-5 Days" },
-            { title: "MSME Registration", desc: "Unlocks interest subsidies and government startup benefits.", price: "₹999", time: "1-2 Days" },
-            { title: "Trademark (Brand Logo)", desc: "Secures logo artwork and brand names from copycats.", price: "₹4,500", time: "2 Days" }
+            { title: "FSSAI Food License", desc: "Basic or state food safety license mandatory to list on Swiggy/Zomato.", price: "Quote on WhatsApp", time: "5-7 Days" },
+            { title: "GST Registration", desc: "Mandatory for collecting taxes and claiming input offsets.", price: "Quote on WhatsApp", time: "3-5 Days" },
+            { title: "MSME Registration", desc: "Unlocks interest subsidies and government startup benefits.", price: "Quote on WhatsApp", time: "1-2 Days" },
+            { title: "Trademark (Brand Logo)", desc: "Secures logo artwork and brand names from copycats.", price: "Quote on WhatsApp", time: "2 Days" }
           ]
         };
       } else if (lower.includes("software") || lower.includes("saas") || lower.includes("it company") || lower.includes("startup")) {
@@ -101,9 +101,9 @@ export default function CopilotWorkspacePage() {
         responseData = {
           type: "service-recommendation",
           services: [
-            { title: "Private Limited Company", desc: "The standard equity model required by VC investors.", price: "₹5,999", time: "7-10 Days" },
-            { title: "Startup India Registration", desc: "Get DPIIT recognition to claim 3-year tax exemptions.", price: "₹5,999", time: "10-15 Days" },
-            { title: "GST Registration", desc: "Mandatory for exporting SaaS or billing domestic clients.", price: "₹1,499", time: "3-5 Days" }
+            { title: "Private Limited Company", desc: "The standard equity model required by VC investors.", price: "Quote on WhatsApp", time: "7-10 Days" },
+            { title: "Startup India Registration", desc: "Get DPIIT recognition to claim 3-year tax exemptions.", price: "Quote on WhatsApp", time: "10-15 Days" },
+            { title: "GST Registration", desc: "Mandatory for exporting SaaS or billing domestic clients.", price: "Quote on WhatsApp", time: "3-5 Days" }
           ]
         };
       } else if (lower.includes("gst") || lower.includes("tax")) {
@@ -440,17 +440,17 @@ export default function CopilotWorkspacePage() {
                           setRoadmapBusiness(e.target.value);
                           if (e.target.value === "Retail Restaurant") {
                             setRoadmapSteps([
-                              { id: "step-1", title: "FSSAI Food License Basic", status: "completed", desc: "Register basic kitchen codes to Swiggy.", price: "₹1,999", time: "5-7 Days" },
-                              { id: "step-2", title: "GST Setup", status: "active", desc: "Filing for domestic tax collection approvals.", price: "₹1,499", time: "3-5 Days" },
-                              { id: "step-3", title: "Shop & Establishment", status: "pending", desc: "Unlocks municipal clearances.", price: "₹2,499", time: "5 Days" },
-                              { id: "step-4", title: "Trademark (Brand Logo)", status: "pending", desc: "Safeguard restaurant branding classes.", price: "₹4,500", time: "2 Days" }
+                              { id: "step-1", title: "FSSAI Food License Basic", status: "completed", desc: "Register basic kitchen codes to Swiggy.", price: "Quote on WhatsApp", time: "5-7 Days" },
+                              { id: "step-2", title: "GST Setup", status: "active", desc: "Filing for domestic tax collection approvals.", price: "Quote on WhatsApp", time: "3-5 Days" },
+                              { id: "step-3", title: "Shop & Establishment", status: "pending", desc: "Unlocks municipal clearances.", price: "Quote on WhatsApp", time: "5 Days" },
+                              { id: "step-4", title: "Trademark (Brand Logo)", status: "pending", desc: "Safeguard restaurant branding classes.", price: "Quote on WhatsApp", time: "2 Days" }
                             ]);
                           } else {
                             setRoadmapSteps([
-                              { id: "step-1", title: "Pvt Ltd Incorporation", status: "completed", desc: "Acquire name approval, DIN allocations, and SPICe+ MCA logs.", price: "₹5,999", time: "7-10 Days" },
-                              { id: "step-2", title: "GST Registration", status: "active", desc: "Obtain GSTIN to claim ITC offsets and sign e-commerce nodes.", price: "₹1,499", time: "3-5 Days" },
-                              { id: "step-3", title: "Trademark Protection", status: "pending", desc: "File class protection applications to secure brand logs.", price: "₹4,500", time: "2 Days" },
-                              { id: "step-4", title: "ROC Commencement filing", status: "pending", desc: "Submit INC-20A bank deposit declarations within 180 days.", price: "₹1,999", time: "3 Days" }
+                              { id: "step-1", title: "Pvt Ltd Incorporation", status: "completed", desc: "Acquire name approval, DIN allocations, and SPICe+ MCA logs.", price: "Quote on WhatsApp", time: "7-10 Days" },
+                              { id: "step-2", title: "GST Registration", status: "active", desc: "Obtain GSTIN to claim ITC offsets and sign e-commerce nodes.", price: "Quote on WhatsApp", time: "3-5 Days" },
+                              { id: "step-3", title: "Trademark Protection", status: "pending", desc: "File class protection applications to secure brand logs.", price: "Quote on WhatsApp", time: "2 Days" },
+                              { id: "step-4", title: "ROC Commencement filing", status: "pending", desc: "Submit INC-20A bank deposit declarations within 180 days.", price: "Quote on WhatsApp", time: "3 Days" }
                             ]);
                           }
                         }}

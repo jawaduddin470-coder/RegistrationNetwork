@@ -669,9 +669,9 @@ export default function DashboardPage() {
                               </div>
                               <button
                                 onClick={() => handleSimulatePayment("inv-2", 1999)}
-                                className="rounded-lg bg-amber-500 text-navy-950 px-3.5 py-1.5 text-xs font-bold hover:bg-amber-400 transition-premium cursor-pointer"
+                                className="rounded-lg bg-emerald-500 text-slate-950 px-3.5 py-1.5 text-xs font-bold hover:bg-emerald-400 transition-all cursor-pointer shadow-xs"
                               >
-                                Pay ₹1,999 Now
+                                Pay Pending Invoice
                               </button>
                             </div>
                           )}

@@ -17,19 +17,19 @@ export default function RNDocumentChecklist({
   if (!documents || documents.length === 0) return null;
 
   return (
-    <div className="rounded-3xl bg-slate-900/90 border border-slate-800 p-6 md:p-8 space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+    <div className="rounded-3xl bg-white border border-slate-200 p-6 md:p-8 space-y-6 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
         <div>
-          <h3 className="text-xl font-extrabold text-white font-heading flex items-center gap-2">
-            <FileText className="h-5 w-5 text-emerald-400" />
+          <h3 className="text-xl font-extrabold text-slate-900 font-heading flex items-center gap-2">
+            <FileText className="h-5 w-5 text-emerald-600" />
             {title}
           </h3>
-          <p className="text-xs text-slate-400 mt-1 font-sans">
+          <p className="text-xs text-slate-600 mt-1 font-sans">
             {subtitle}
           </p>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-400 w-fit">
-          <ShieldCheck className="h-3.5 w-3.5" /> 100% Data Encryption
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-bold text-emerald-700 w-fit">
+          <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" /> 100% Data Encryption
         </span>
       </div>
 
@@ -37,13 +37,13 @@ export default function RNDocumentChecklist({
         {documents.map((doc, idx) => (
           <div
             key={idx}
-            className="flex items-start gap-3 p-4 rounded-2xl bg-navy-950/80 border border-slate-800/80 hover:border-emerald-500/40 transition-all group"
+            className="flex items-start gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:border-emerald-300 hover:bg-white transition-all group shadow-2xs"
           >
             <div className="flex-shrink-0 mt-0.5">
-              <CheckCircle className="h-5 w-5 text-emerald-400 group-hover:scale-110 transition-transform" />
+              <CheckCircle className="h-5 w-5 text-emerald-600 group-hover:scale-110 transition-transform" />
             </div>
             <div>
-              <p className="text-xs font-bold text-slate-200 group-hover:text-white transition-colors">
+              <p className="text-xs font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
                 {doc}
               </p>
               <p className="text-[10px] text-slate-500 mt-0.5">

@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   Check,
   Clock,
+  MessageSquare,
 } from "lucide-react";
 import { STATIC_SERVICES, STATIC_CATEGORIES } from "@/config/services";
 import RNNavbar from "@/components/rn/RNNavbar";
@@ -26,13 +27,12 @@ import RNGlobalSearchModal from "@/components/rn/RNGlobalSearchModal";
 export default function ServicesPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("all");
-  const [sortBy, setSortBy] = useState<"name" | "price-low" | "price-high">("name");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   // Popular search tags shortcut
-  const popularSearches = ["GST", "Private Limited", "Trademark", "MSME", "FSSAI", "ROC", "IEC"];
+  const popularSearches = ["GST", "Private Limited", "Trademark", "MSME", "FSSAI", "ROC", "IEC", "GeM"];
 
-  // Filter and Sort services list
+  // Filter services list
   const filteredServices = STATIC_SERVICES.filter((service) => {
     const matchesSearch =
       service.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -42,11 +42,14 @@ export default function ServicesPage() {
     const matchesCategory = activeCategory === "all" || service.categoryId === activeCategory;
 
     return matchesSearch && matchesCategory;
-  }).sort((a, b) => {
-    if (sortBy === "price-low") return a.pricingPlans[0].price - b.pricingPlans[0].price;
-    if (sortBy === "price-high") return b.pricingPlans[0].price - a.pricingPlans[0].price;
-    return a.title.localeCompare(b.title);
-  });
+  }).sort((a, b) => a.title.localeCompare(b.title));
+
+  const handleWhatsApp = (serviceTitle: string) => {
+    const text = encodeURIComponent(
+      `Hello RegistrationNetwork! I need custom pricing and consultation for: ${serviceTitle}`
+    );
+    window.open(`https://wa.me/919876501234?text=${text}`, "_blank");
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
@@ -64,7 +67,7 @@ export default function ServicesPage() {
           <span
             className="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 uppercase tracking-widest"
           >
-            <Sparkles className="h-3.5 w-3.5" /> 100+ Startup Services Supported
+            <Sparkles className="h-3.5 w-3.5" /> All 23 Essential Legal & Registration Offerings
           </span>
 
           <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl lg:text-6xl text-slate-900 font-heading">
@@ -72,8 +75,8 @@ export default function ServicesPage() {
             <span className="text-emerald-600">demystified.</span>
           </h1>
 
-          <p className="text-xs md:text-sm text-slate-600 max-w-xl mx-auto leading-relaxed">
-            Search our dynamic registry database. Acquire company names, register GST details, file trademarks, and manage monthly accounting returns.
+          <p className="text-xs md:text-sm text-slate-600 max-w-xl mx-auto leading-relaxed font-sans">
+            Explore our statutory service catalog. Incorporate business entities, register GST details, protect brand trademarks, and manage statutory filings.
           </p>
 
           {/* Search Bar */}
@@ -81,7 +84,7 @@ export default function ServicesPage() {
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4.5 w-4.5 text-slate-400 pointer-events-none" />
             <input
               type="text"
-              placeholder="Search services (e.g. Private Limited, GST Return)..."
+              placeholder="Search services (e.g. Private Limited, GST Return, FSSAI)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full rounded-2xl pl-12 pr-5 py-4 text-sm text-slate-900 placeholder-slate-400 bg-white border border-slate-200 focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 shadow-sm transition-all"
@@ -108,7 +111,7 @@ export default function ServicesPage() {
       <section className="py-16 px-4">
         <RNContainer>
 
-          {/* Controls — Categories and Sort filters */}
+          {/* Controls — Categories and Count */}
           <div
             className="flex flex-col gap-5 mb-10 pb-8 border-b border-slate-200"
           >
@@ -122,7 +125,7 @@ export default function ServicesPage() {
                     : "bg-white border border-slate-200 text-slate-600 hover:border-slate-300"
                 }`}
               >
-                All Categories
+                All Categories ({STATIC_SERVICES.length})
               </button>
               {STATIC_CATEGORIES.map((cat) => (
                 <button
@@ -139,25 +142,16 @@ export default function ServicesPage() {
               ))}
             </div>
 
-            {/* Count + Sort */}
+            {/* Count Indicator */}
             <div className="flex items-center justify-between text-xs text-slate-600 px-1">
               <span>
                 Showing{" "}
                 <span className="text-emerald-700 font-bold">{filteredServices.length}</span>{" "}
-                services
+                verified services
               </span>
-              <div className="flex items-center gap-2">
-                <Sliders className="h-3.5 w-3.5 text-slate-500" />
-                <select
-                  value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value as "name" | "price-low" | "price-high")}
-                  className="font-bold text-slate-800 focus:outline-none cursor-pointer bg-transparent border-none"
-                >
-                  <option value="name">Sort: A–Z</option>
-                  <option value="price-low">Price: Low to High</option>
-                  <option value="price-high">Price: High to Low</option>
-                </select>
-              </div>
+              <span className="text-[11px] text-slate-500 font-medium">
+                Click any service for details or request pricing on WhatsApp
+              </span>
             </div>
           </div>
 
@@ -169,19 +163,17 @@ export default function ServicesPage() {
                   key={service.id}
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3, delay: idx * 0.04 }}
+                  transition={{ duration: 0.3, delay: idx * 0.03 }}
                   whileHover={{ y: -3 }}
                   className="group rounded-2xl p-6 flex flex-col justify-between min-h-[240px] bg-white border border-slate-200 shadow-xs hover:shadow-md transition-all duration-300"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between gap-4">
-                      {/* Icon placeholder */}
                       <span
                         className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200"
                       >
                         <Building2 className="h-4.5 w-4.5" />
                       </span>
-                      {/* Processing time badge */}
                       <span
                         className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full uppercase tracking-wide flex items-center gap-1"
                       >
@@ -201,19 +193,19 @@ export default function ServicesPage() {
                   </div>
 
                   <div
-                    className="pt-4 mt-5 flex items-center justify-between border-t border-slate-100"
+                    className="pt-4 mt-5 flex items-center justify-between border-t border-slate-100 gap-2"
                   >
-                    <div>
-                      <span className="block text-[9px] text-slate-500 font-bold uppercase tracking-widest">
-                        Starting Price
-                      </span>
-                      <span className="text-sm font-black text-slate-900 font-heading">
-                        ₹{service.pricingPlans[0].price.toLocaleString("en-IN")}
-                      </span>
-                    </div>
+                    <button
+                      onClick={() => handleWhatsApp(service.title)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[11px] font-bold text-emerald-800 transition-colors cursor-pointer"
+                    >
+                      <MessageSquare className="h-3 w-3 text-emerald-600" />
+                      Request Pricing
+                    </button>
+
                     <Link
                       href={`/services/${service.slug}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 hover:text-emerald-700 transition-colors group/link"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800 hover:text-emerald-600 transition-colors group/link"
                     >
                       Explore
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/link:translate-x-0.5" />
@@ -229,7 +221,7 @@ export default function ServicesPage() {
               <HelpCircle className="h-10 w-10 text-slate-400 mx-auto mb-4" />
               <h3 className="font-bold text-slate-900 font-heading">No Services Found</h3>
               <p className="text-xs text-slate-600 mt-2 max-w-xs leading-relaxed mx-auto">
-                No filing categories match your keywords. Please verify search term inputs or try active tags.
+                No filing categories match your keywords. Try searching for &quot;GST&quot;, &quot;Pvt Ltd&quot;, or &quot;FSSAI&quot;.
               </p>
             </div>
           )}
@@ -244,7 +236,7 @@ export default function ServicesPage() {
           <RNSectionTitle
             subtitle="Side-by-side"
             title="The SaaS-Tech Advantage"
-            description="How we differ from traditional CA consultancies and cheap template brokers."
+            description="How we differ from traditional CA consultancies and generic template brokers."
             className="mb-12 text-center"
           />
 
@@ -269,19 +261,19 @@ export default function ServicesPage() {
                     generic: "✗ Zero visibility after payment",
                   },
                   {
-                    feature: "Filing Fees Markup",
-                    us: "✓ Zero markup (govt rates)",
-                    ca: "✗ Variable based on urgency",
-                    generic: "✗ Hidden stamp duties added later",
+                    feature: "Pricing Transparency",
+                    us: "✓ Custom quotes shared upfront via WhatsApp",
+                    ca: "✗ Variable hidden professional fees",
+                    generic: "✗ Post-checkout surprise charges",
                   },
                   {
                     feature: "DSC & Document Vault",
-                    us: "✓ Secure encrypted cloud files",
+                    us: "✓ Encrypted digital cloud storage",
                     ca: "✗ Physical courier / email",
                     generic: "✗ Non-secure database setups",
                   },
                   {
-                    feature: "AI Service Finder",
+                    feature: "AI Service Assistant",
                     us: "✓ NLP-powered recommendations",
                     ca: "✗ Manual consultation only",
                     generic: "✗ Basic keyword search",
@@ -308,7 +300,7 @@ export default function ServicesPage() {
         <RNContainer>
           <RNCTA
             title="Need Custom Setup Advisory?"
-            description="Schedule a 15-minute consultation call with a startup corporate law specialist to discuss DIN, DSC, or MCA filings."
+            description="Schedule a 15-minute consultation call with a senior corporate lawyer to discuss DIN, DSC, or MCA filings."
             actionLabel="Schedule Call"
             actionLink="/contact"
             secondaryActionLabel="Explore FAQ"

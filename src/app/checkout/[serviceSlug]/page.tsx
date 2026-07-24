@@ -3,15 +3,14 @@
 import React, { use, useState } from "react";
 import { notFound, useRouter } from "next/navigation";
 import Link from "next/link";
-import { ShieldCheck, Check, CreditCard, ArrowRight, Info, AlertCircle, Sparkles } from "lucide-react";
+import {
+  ShieldCheck, Check, ArrowRight, Lock, CreditCard, Sparkles, Building2, MessageSquare, Info
+} from "lucide-react";
 import { STATIC_SERVICES } from "@/config/services";
 import RNNavbar from "@/components/rn/RNNavbar";
 import RNFooter from "@/components/rn/RNFooter";
 import RNButton from "@/components/rn/RNButton";
 import RNCard from "@/components/rn/RNCard";
-import RNContainer from "@/components/rn/RNContainer";
-import RNInput from "@/components/rn/RNInput";
-import RNSelect from "@/components/rn/RNSelect";
 
 interface CheckoutPageProps {
   params: Promise<{ serviceSlug: string }>;
@@ -22,177 +21,83 @@ export default function CheckoutPage({ params }: CheckoutPageProps) {
   const resolvedParams = use(params);
   const serviceSlug = resolvedParams.serviceSlug;
 
-  const service = STATIC_SERVICES.find((srv) => srv.slug === serviceSlug);
+  const service = STATIC_SERVICES.find((s) => s.slug === serviceSlug);
   if (!service) {
     notFound();
   }
 
-  // Cost breakups
-  const profFee = service.pricingPlans[0].price;
-  const govtFee = service.categoryId === "business-registration" ? 2500 : 500;
-  const gstRate = 0.18; // 18% GST standard in India for professional services
-  const gstTax = Math.round(profFee * gstRate);
-  const totalAmount = profFee + govtFee + gstTax;
-
-  const [paymentMethod, setPaymentMethod] = useState("upi");
-  const [couponCode, setCouponCode] = useState("");
-  const [discountAmount, setDiscountAmount] = useState(0);
-  const [couponApplied, setCouponApplied] = useState(false);
-  const [paymentLoading, setPaymentLoading] = useState(false);
-
-  const handleApplyCoupon = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (couponCode.toUpperCase() === "FOUNDER10") {
-      setDiscountAmount(Math.round(profFee * 0.10));
-      setCouponApplied(true);
-    } else {
-      alert("Invalid coupon code. Try FOUNDER10");
-    }
-  };
-
-  const finalTotal = totalAmount - discountAmount;
-
-  const handleProceedPayment = () => {
-    setPaymentLoading(true);
-    
-    // Simulate Razorpay SDK verification flow
-    setTimeout(() => {
-      setPaymentLoading(false);
-      const transactionId = `pay_${Math.random().toString(36).substring(2, 11).toUpperCase()}`;
-      router.push(`/checkout/success?service=${service.slug}&tx=${transactionId}&amount=${finalTotal}`);
-    }, 1800);
+  const handleWhatsAppQuote = () => {
+    const text = encodeURIComponent(
+      `Hello RegistrationNetwork! I want to confirm my application order & request official quote invoice for: ${service.title}`
+    );
+    window.open(`https://wa.me/919876501234?text=${text}`, "_blank");
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-navy-950 flex flex-col">
+    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans flex flex-col justify-between">
       <RNNavbar />
 
-      <section className="py-16 px-4 flex-grow">
-        <RNContainer className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          {/* Order Details Summary */}
-          <div className="lg:col-span-7 space-y-6">
+      <main className="flex-1 py-12 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full space-y-8">
+        <div className="text-center space-y-3">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3.5 py-1 text-xs font-bold text-emerald-700 uppercase tracking-widest">
+            <Sparkles className="h-3.5 w-3.5 text-emerald-600" /> Customized Application Desk
+          </span>
+          <h1 className="text-3xl font-extrabold text-slate-900 font-heading">
+            Initiate {service.title} Application
+          </h1>
+          <p className="text-xs text-slate-600 max-w-md mx-auto leading-relaxed">
+            Our Chartered Accountant desk will review your business parameters and send your tailored quote statement directly on WhatsApp.
+          </p>
+        </div>
+
+        <RNCard hoverEffect={false} className="p-8 bg-white border border-slate-200 shadow-sm space-y-6">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-4">
             <div>
-              <h2 className="text-xl font-black text-navy-950 dark:text-white font-heading">Review Order Details</h2>
-              <p className="text-xs text-slate-400 mt-1">Review the legal service pricing plans and select a payment gateway method.</p>
+              <h3 className="text-lg font-extrabold text-slate-900 font-heading">{service.title}</h3>
+              <p className="text-xs text-slate-500 mt-0.5">Est. Timeline: {service.processingTime}</p>
             </div>
-
-            <RNCard hoverEffect={false} className="p-6 space-y-4">
-              <h3 className="text-xs font-bold uppercase tracking-widest text-slate-400">Selected Plan</h3>
-              <div className="flex justify-between items-center">
-                <div>
-                  <h4 className="text-sm font-bold text-navy-950 dark:text-white font-heading">{service.title}</h4>
-                  <span className="text-[10px] text-slate-400 block mt-0.5">Timeline: {service.processingTime}</span>
-                </div>
-                <span className="text-sm font-black text-navy-950 dark:text-white font-heading">
-                  ₹{profFee.toLocaleString("en-IN")}
-                </span>
-              </div>
-            </RNCard>
-
-            {/* Payment Method Selector */}
-            <RNCard hoverEffect={false} className="p-6 space-y-4">
-              <h3 className="text-xs font-bold uppercase tracking-widest text-slate-400 font-heading">Choose Payment Gateway</h3>
-              
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {[
-                  { id: "upi", label: "UPI (GPay / PhonePe)", desc: "Instant transfer" },
-                  { id: "card", label: "Credit / Debit Cards", desc: "Visa, MasterCard" },
-                  { id: "netbanking", label: "NetBanking", desc: "Major Indian banks" }
-                ].map((method) => (
-                  <button
-                    key={method.id}
-                    onClick={() => setPaymentMethod(method.id)}
-                    className={`text-left rounded-xl p-3 border transition-premium cursor-pointer ${
-                      paymentMethod === method.id 
-                        ? "border-emerald-500 bg-emerald-50/10 dark:bg-emerald-950/20"
-                        : "border-navy-100 hover:border-emerald-500/20 dark:border-navy-900"
-                    }`}
-                  >
-                    <span className="block text-xs font-bold text-navy-950 dark:text-white font-heading">{method.label}</span>
-                    <span className="block text-[9px] text-slate-400 mt-0.5">{method.desc}</span>
-                  </button>
-                ))}
-              </div>
-            </RNCard>
-
-            {/* Terms and Disclaimer */}
-            <div className="flex gap-2 items-start text-[10px] text-slate-400">
-              <Info className="h-4.5 w-4.5 text-emerald-500 flex-shrink-0 mt-0.5" />
-              <p className="leading-relaxed">
-                By processing payment, you agree to our Terms of Service. Government fees are submitted directly to MCA portals on your behalf.
-              </p>
-            </div>
+            <span className="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+              Custom Quote Desk
+            </span>
           </div>
 
-          {/* Pricing breakdown sidebar */}
-          <div className="lg:col-span-5 space-y-6">
-            <RNCard hoverEffect={false} className="p-6 space-y-6 bg-white dark:bg-navy-950/40 glass-effect">
-              <h3 className="text-xs font-bold uppercase tracking-widest text-slate-400 font-heading">Order Breakdown</h3>
-              
-              <div className="space-y-3 text-xs text-slate-400 border-b dark:border-navy-900 pb-4">
-                <div className="flex justify-between">
-                  <span>Professional Fee</span>
-                  <span className="font-bold text-navy-950 dark:text-white">₹{profFee.toLocaleString("en-IN")}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Government Filing Fee</span>
-                  <span className="font-bold text-navy-950 dark:text-white">₹{govtFee.toLocaleString("en-IN")}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Taxes (18% GST)</span>
-                  <span className="font-bold text-navy-950 dark:text-white">₹{gstTax.toLocaleString("en-IN")}</span>
-                </div>
-
-                {couponApplied && (
-                  <div className="flex justify-between text-emerald-500 font-bold">
-                    <span>Discount (FOUNDER10)</span>
-                    <span>- ₹{discountAmount.toLocaleString("en-IN")}</span>
-                  </div>
-                )}
-              </div>
-
-              {/* Coupon form */}
-              {!couponApplied ? (
-                <form onSubmit={handleApplyCoupon} className="flex gap-2">
-                  <input
-                    type="text"
-                    required
-                    placeholder="Coupon (e.g. FOUNDER10)"
-                    value={couponCode}
-                    onChange={(e) => setCouponCode(e.target.value)}
-                    className="flex-grow rounded-xl border border-navy-200 bg-white px-3 py-1.5 text-xs text-navy-950 focus:outline-none dark:border-navy-800 dark:bg-navy-950 dark:text-white"
-                  />
-                  <button type="submit" className="rounded-xl bg-slate-900 text-white px-4 text-xs font-bold hover:bg-slate-800 dark:bg-white dark:text-navy-950">Apply</button>
-                </form>
-              ) : (
-                <div className="text-[10px] text-emerald-500 font-bold flex items-center gap-1">
-                  <Check className="h-4 w-4" /> 10% coupon applied successfully.
-                </div>
-              )}
-
-              <div className="space-y-4">
-                <div className="flex justify-between items-baseline">
-                  <span className="text-xs font-bold text-navy-950 dark:text-white">Total Cost</span>
-                  <span className="text-2xl font-black text-navy-950 dark:text-white font-heading">
-                    ₹{finalTotal.toLocaleString("en-IN")}
-                  </span>
-                </div>
-
-                <RNButton 
-                  onClick={handleProceedPayment}
-                  loading={paymentLoading}
-                  variant="emerald" 
-                  className="w-full font-bold uppercase tracking-wider text-xs py-3"
-                >
-                  Pay via Razorpay
-                </RNButton>
-              </div>
-            </RNCard>
+          <div className="space-y-3 text-xs text-slate-600">
+            <h4 className="font-bold text-slate-900 uppercase tracking-wider text-[11px]">Included Services & Features:</h4>
+            <ul className="space-y-2">
+              {service.benefits.map((benefit, i) => (
+                <li key={i} className="flex items-start gap-2">
+                  <Check className="h-4 w-4 text-emerald-600 mt-0.5 flex-shrink-0" />
+                  <span>{benefit}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
-        </RNContainer>
-      </section>
+          <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-5 space-y-3 text-center">
+            <h4 className="text-sm font-extrabold text-slate-900 font-heading">
+              Request Your Custom Quote Statement
+            </h4>
+            <p className="text-xs text-slate-600 max-w-sm mx-auto leading-relaxed">
+              In accordance with our statutory policy, pricing is calculated transparently based on your entity type, state stamp duty, and DSC count.
+            </p>
+            <button
+              onClick={handleWhatsAppQuote}
+              className="w-full py-3.5 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-xs transition-all"
+            >
+              <MessageSquare className="h-4 w-4" /> Request Quote Invoice on WhatsApp
+            </button>
+          </div>
+
+          <div className="flex items-center justify-center gap-4 text-[11px] text-slate-500 pt-2 font-medium">
+            <span className="flex items-center gap-1">
+              <ShieldCheck className="h-4 w-4 text-emerald-600" /> 100% Confidential
+            </span>
+            <span className="flex items-center gap-1">
+              <Lock className="h-4 w-4 text-emerald-600" /> Secure Legal Handling
+            </span>
+          </div>
+        </RNCard>
+      </main>
 
       <RNFooter />
     </div>

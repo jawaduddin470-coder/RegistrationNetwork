@@ -42,7 +42,7 @@ export interface ServiceItem {
   benefits: string[];
   documentsRequired: string[];
   processingTime: string;
-  pricingPlans: {
+  pricingPlans?: {
     name: string;
     price: number;
     features: string[];

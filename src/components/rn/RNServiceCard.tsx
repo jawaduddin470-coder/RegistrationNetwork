@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, LucideIcon, Clock } from "lucide-react";
+import { ArrowRight, LucideIcon, Clock, MessageSquare } from "lucide-react";
 import RNCard from "./RNCard";
 import RNBadge from "./RNBadge";
 import { ServiceItem } from "@/types";
@@ -11,7 +11,6 @@ interface RNServiceCardProps {
   title?: string;
   description?: string;
   slug?: string;
-  price?: number;
   timeline?: string;
   icon?: LucideIcon;
   service?: ServiceItem;
@@ -22,7 +21,6 @@ export default function RNServiceCard({
   title,
   description,
   slug,
-  price,
   timeline,
   icon: IconComponent,
   service,
@@ -31,8 +29,15 @@ export default function RNServiceCard({
   const cardTitle = service?.title || title || "";
   const cardDesc = service?.description || description || "";
   const cardSlug = service?.slug || slug || "";
-  const cardPrice = service?.pricingPlans?.[0]?.price || price || 4999;
   const cardTimeline = service?.processingTime || timeline || "3-5 Days";
+
+  const handleWhatsApp = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const text = encodeURIComponent(
+      `Hello RegistrationNetwork! I would like to request custom pricing and consultation for: ${cardTitle}`
+    );
+    window.open(`https://wa.me/919876501234?text=${text}`, "_blank");
+  };
 
   return (
     <RNCard className={className}>
@@ -57,21 +62,20 @@ export default function RNServiceCard({
           </div>
         </div>
 
-        <div className="border-t border-slate-100 pt-4 mt-4 flex items-center justify-between">
-          <div>
-            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest block">
-              Package Starts
-            </span>
-            <span className="text-sm font-black text-emerald-600 font-heading">
-              ₹{cardPrice.toLocaleString("en-IN")}
-            </span>
-          </div>
+        <div className="border-t border-slate-100 pt-4 mt-4 flex items-center justify-between gap-2">
+          <button
+            onClick={handleWhatsApp}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[11px] font-bold text-emerald-800 transition-colors cursor-pointer"
+          >
+            <MessageSquare className="h-3 w-3 text-emerald-600" />
+            Request Pricing
+          </button>
 
           <Link
             href={`/services/${cardSlug}`}
             className="inline-flex items-center gap-1 text-xs font-bold text-slate-800 hover:text-emerald-600 transition-colors"
           >
-            <span>Details</span>
+            <span>Explore</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>

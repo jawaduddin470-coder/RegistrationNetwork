@@ -133,7 +133,7 @@ export default function AdminDashboardPage() {
   // CMS Edit Pricing
   const handleUpdatePrice = (id: string, newPrice: number) => {
     setCmsServices(cmsServices.map(s => {
-      if (s.id === id) {
+      if (s.id === id && s.pricingPlans && s.pricingPlans.length > 0) {
         const updatedPlans = [...s.pricingPlans];
         updatedPlans[0].price = newPrice;
         return { ...s, pricingPlans: updatedPlans };
@@ -566,7 +566,7 @@ export default function AdminDashboardPage() {
                         <span className="text-xs text-slate-400">Price:</span>
                         <input
                           type="number"
-                          value={service.pricingPlans[0].price}
+                          value={service.pricingPlans?.[0]?.price || 0}
                           onChange={(e) => handleUpdatePrice(service.id, Number(e.target.value))}
                           className="w-20 rounded-lg border border-navy-200 bg-white px-2 py-1 text-xs text-navy-950 dark:border-navy-800 dark:bg-navy-950 dark:text-white font-bold"
                         />
