@@ -30,7 +30,7 @@ export default function CheckoutPage({ params }: CheckoutPageProps) {
     const text = encodeURIComponent(
       `Hello RegistrationNetwork! I want to confirm my application order & request official quote invoice for: ${service.title}`
     );
-    window.open(`https://wa.me/919876501234?text=${text}`, "_blank");
+    window.open(`https://wa.me/919010588450?text=${text}`, "_blank");
   };
 
   return (

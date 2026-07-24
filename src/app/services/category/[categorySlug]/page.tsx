@@ -31,7 +31,7 @@ export default function CategoryDetailPage({ params }: CategoryPageProps) {
     const text = encodeURIComponent(
       `Hello RegistrationNetwork! I need custom pricing and consultation for: ${serviceTitle}`
     );
-    window.open(`https://wa.me/919876501234?text=${text}`, "_blank");
+    window.open(`https://wa.me/919010588450?text=${text}`, "_blank");
   };
 
   return (

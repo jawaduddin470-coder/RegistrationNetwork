@@ -36,7 +36,7 @@ export default function RNFloatingQuickMenu({
         const text = encodeURIComponent(
           "Hello RegistrationNetwork! I need legal & business registration guidance."
         );
-        window.open(`https://wa.me/919876501234?text=${text}`, "_blank");
+        window.open(`https://wa.me/919010588450?text=${text}`, "_blank");
       },
     },
     {
@@ -56,7 +56,7 @@ export default function RNFloatingQuickMenu({
       color: "bg-teal-600 hover:bg-teal-500 text-white",
       onClick: () => {
         setIsOpen(false);
-        window.location.href = "tel:+919876501234";
+        window.location.href = "tel:+919010588450";
       },
     },
     {
@@ -66,7 +66,7 @@ export default function RNFloatingQuickMenu({
       color: "bg-indigo-600 hover:bg-indigo-500 text-white",
       onClick: () => {
         setIsOpen(false);
-        window.location.href = "mailto:support@registrationnetwork.in";
+        window.location.href = "mailto:registrationnetwork@gmail.com";
       },
     },
     {

@@ -36,7 +36,7 @@ export default function RNServiceCard({
     const text = encodeURIComponent(
       `Hello RegistrationNetwork! I would like to request custom pricing and consultation for: ${cardTitle}`
     );
-    window.open(`https://wa.me/919876501234?text=${text}`, "_blank");
+    window.open(`https://wa.me/919010588450?text=${text}`, "_blank");
   };
 
   return (

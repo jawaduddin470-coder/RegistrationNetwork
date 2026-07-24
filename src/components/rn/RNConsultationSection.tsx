@@ -14,11 +14,11 @@ export default function RNConsultationSection({
     const text = encodeURIComponent(
       "Hello RegistrationNetwork! I need legal guidance for my business."
     );
-    window.open(`https://wa.me/919876501234?text=${text}`, "_blank");
+    window.open(`https://wa.me/919010588450?text=${text}`, "_blank");
   };
 
   const handleCall = () => {
-    window.location.href = "tel:+919876501234";
+    window.location.href = "tel:+919010588450";
   };
 
   return (

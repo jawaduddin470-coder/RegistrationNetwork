@@ -88,7 +88,7 @@ export default function ContactPage() {
               {/* Channels */}
               <div className="space-y-4">
                 <a
-                  href="https://wa.me/919876501234"
+                  href="https://wa.me/919010588450"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:border-emerald-500/50 transition-all group"
@@ -101,13 +101,13 @@ export default function ContactPage() {
                       WhatsApp Support Desk
                     </h4>
                     <p className="text-xs text-slate-600 mt-0.5">
-                      Instant response • +91 98765 01234
+                      Instant response • +91 90105 88450
                     </p>
                   </div>
                 </a>
 
                 <a
-                  href="tel:+919876501234"
+                  href="tel:+919010588450"
                   className="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-500/50 transition-all group"
                 >
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600 border border-blue-200 group-hover:scale-105 transition-transform">
@@ -118,13 +118,13 @@ export default function ContactPage() {
                       Direct Phone Call
                     </h4>
                     <p className="text-xs text-slate-600 mt-0.5">
-                      +91 98765 01234 (Mon–Sat, 9:30 AM–7 PM)
+                      +91 90105 88450 (Mon–Sat, 9:30 AM–7 PM)
                     </p>
                   </div>
                 </a>
 
                 <a
-                  href="mailto:support@registrationnetwork.in"
+                  href="mailto:registrationnetwork@gmail.com"
                   className="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:border-purple-500/50 transition-all group"
                 >
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-purple-50 text-purple-600 border border-purple-200 group-hover:scale-105 transition-transform">

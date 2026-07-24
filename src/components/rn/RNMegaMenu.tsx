@@ -144,7 +144,7 @@ export default function RNMegaMenu({ onItemClick }: RNMegaMenuProps) {
           <span>Need custom business filing assistance? Get instant pricing & guidance on WhatsApp.</span>
         </div>
         <a
-          href="https://wa.me/919876501234?text=Hello%20RegistrationNetwork!%20I%20need%20custom%20service%20pricing%20and%20consultation."
+          href="https://wa.me/919010588450?text=Hello%20RegistrationNetwork!%20I%20need%20custom%20service%20pricing%20and%20consultation."
           target="_blank"
           rel="noopener noreferrer"
           className="text-xs font-bold text-emerald-700 hover:text-emerald-800 bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 rounded-xl flex items-center gap-1.5 transition-all flex-shrink-0"

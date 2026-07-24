@@ -82,11 +82,11 @@ export default function ServiceTemplatePage({ params }: ServicePageProps) {
     const text = encodeURIComponent(
       `Hello RegistrationNetwork! I would like to request custom pricing and consultation for: ${service.title}`
     );
-    window.open(`https://wa.me/919876501234?text=${text}`, "_blank");
+    window.open(`https://wa.me/919010588450?text=${text}`, "_blank");
   };
 
-  const handleCall = () => {
-    window.location.href = "tel:+919876501234";
+  const handleCallUs = () => {
+    window.location.href = "tel:+919010588450";
   };
 
   return (

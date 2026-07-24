@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   Menu,
   X,
@@ -15,6 +16,7 @@ import RNGlobalSearchModal from "./RNGlobalSearchModal";
 import { AnimatePresence, motion } from "framer-motion";
 
 export default function RNNavbar() {
+  const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [megaMenuOpen, setMegaMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -43,6 +45,14 @@ export default function RNNavbar() {
     { label: "Contact", href: "/contact" },
   ];
 
+  const isLinkActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    if (href === "/services") return pathname.startsWith("/services");
+    if (href === "/knowledge") return pathname.startsWith("/knowledge");
+    if (href === "/contact") return pathname.startsWith("/contact");
+    return false;
+  };
+
   return (
     <>
       {/* Outer Floating Container detached from browser edges */}
@@ -62,14 +72,14 @@ export default function RNNavbar() {
             {/* ─── LOGO AREA ────────────────────────────────────────────── */}
             <Link
               href="/"
-              className="flex items-center gap-3 cursor-pointer group transition-transform duration-300 hover:scale-[1.03]"
+              className="flex items-center gap-3 cursor-pointer group transition-transform duration-300 hover:scale-[1.02]"
             >
-              {/* Official Logo Image (44px height) */}
+              {/* Official Logo Image */}
               <div className="relative flex items-center justify-center">
                 <img
                   src="/logo.png"
                   alt="RegistrationNetwork Logo"
-                  className="h-[44px] w-auto object-contain transition-all"
+                  className="h-[46px] w-auto object-contain transition-all"
                 />
               </div>
 
@@ -87,6 +97,7 @@ export default function RNNavbar() {
             {/* ─── CENTER NAVIGATION (Desktop) ─────────────────────────── */}
             <nav className="hidden lg:flex items-center gap-8 mx-auto">
               {navLinks.map((link) => {
+                const active = isLinkActive(link.href);
                 const isHovered = hoveredLink === link.label;
 
                 if (link.hasMegaMenu) {
@@ -105,18 +116,20 @@ export default function RNNavbar() {
                     >
                       <button
                         onClick={() => setMegaMenuOpen(!megaMenuOpen)}
-                        className="relative py-1 text-sm font-semibold tracking-wide text-[#0A0F1D] hover:text-[#10B981] flex items-center gap-1.5 cursor-pointer transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] rounded-md px-1"
+                        className={`relative py-1 text-sm tracking-wide flex items-center gap-1.5 cursor-pointer transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] rounded-md px-1 ${
+                          active ? "font-extrabold text-[#10B981]" : "font-semibold text-[#0A0F1D] hover:text-[#10B981]"
+                        }`}
                         aria-expanded={megaMenuOpen}
                       >
                         <span>{link.label}</span>
                         <ChevronDown
                           className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                            megaMenuOpen ? "rotate-180 text-[#10B981]" : "text-slate-500"
+                            megaMenuOpen || active ? "rotate-180 text-[#10B981]" : "text-slate-500"
                           }`}
                         />
 
-                        {/* Underline Animation Growing From Center */}
-                        {isHovered && (
+                        {/* Underline Animation for Active or Hovered */}
+                        {(active || isHovered) && (
                           <motion.div
                             layoutId="navbar-underline"
                             className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#10B981] rounded-full"
@@ -144,12 +157,14 @@ export default function RNNavbar() {
                     href={link.href}
                     onMouseEnter={() => setHoveredLink(link.label)}
                     onMouseLeave={() => setHoveredLink(null)}
-                    className="relative py-1 text-sm font-semibold tracking-wide text-[#0A0F1D] hover:text-[#10B981] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] rounded-md px-1"
+                    className={`relative py-1 text-sm tracking-wide transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] rounded-md px-1 ${
+                      active ? "font-extrabold text-[#10B981]" : "font-semibold text-[#0A0F1D] hover:text-[#10B981]"
+                    }`}
                   >
                     <span>{link.label}</span>
 
-                    {/* Underline Animation Growing From Center */}
-                    {isHovered && (
+                    {/* Underline Animation for Active or Hovered */}
+                    {(active || isHovered) && (
                       <motion.div
                         layoutId="navbar-underline"
                         className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#10B981] rounded-full"
@@ -187,9 +202,9 @@ export default function RNNavbar() {
               {/* Talk To Expert Button */}
               <Link
                 href="/contact"
-                className="px-4 py-2 text-xs font-bold text-white bg-[#10B981] hover:bg-[#059669] rounded-[14px] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer shadow-md shadow-emerald-500/20 flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-[#10B981]"
+                className="px-4 py-2 text-xs font-bold text-slate-950 bg-[#10B981] hover:bg-[#059669] rounded-[14px] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer shadow-md shadow-emerald-500/20 flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-[#10B981]"
               >
-                <PhoneCall className="h-3.5 w-3.5" />
+                <PhoneCall className="h-3.5 w-3.5 text-slate-950" />
                 <span>Talk To Expert</span>
               </Link>
             </div>
@@ -224,16 +239,21 @@ export default function RNNavbar() {
                 className="border-t border-black/[0.06] mt-4 pt-4 lg:hidden space-y-4"
               >
                 <nav className="flex flex-col gap-2.5">
-                  {navLinks.map((link) => (
-                    <Link
-                      key={link.label}
-                      href={link.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="text-sm font-semibold text-[#0A0F1D] hover:text-[#10B981] transition-colors py-1.5 px-2 rounded-lg hover:bg-slate-50"
-                    >
-                      {link.label}
-                    </Link>
-                  ))}
+                  {navLinks.map((link) => {
+                    const active = isLinkActive(link.href);
+                    return (
+                      <Link
+                        key={link.label}
+                        href={link.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={`text-sm font-semibold py-1.5 px-2 rounded-lg transition-colors ${
+                          active ? "text-[#10B981] font-bold bg-emerald-50" : "text-[#0A0F1D] hover:text-[#10B981] hover:bg-slate-50"
+                        }`}
+                      >
+                        {link.label}
+                      </Link>
+                    );
+                  })}
                 </nav>
 
                 <div className="flex flex-col gap-2.5 pt-3 border-t border-black/[0.06]">
@@ -258,7 +278,7 @@ export default function RNNavbar() {
                     <Link
                       href="/contact"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="w-full text-center text-xs font-bold py-2.5 text-white bg-[#10B981] rounded-[14px]"
+                      className="w-full text-center text-xs font-bold py-2.5 text-slate-950 bg-[#10B981] rounded-[14px]"
                     >
                       Talk To Expert
                     </Link>

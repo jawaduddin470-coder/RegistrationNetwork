@@ -15,11 +15,9 @@ import {
   AlertCircle,
   Briefcase,
   ShieldCheck,
+  Mail,
 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
-import RNButton from "@/components/rn/RNButton";
-import RNInput from "@/components/rn/RNInput";
-import RNSelect from "@/components/rn/RNSelect";
 
 const STEPS = [
   {
@@ -88,6 +86,36 @@ const INDIAN_STATES = [
   { value: "ladakh", label: "Ladakh" },
 ];
 
+const INDUSTRY_OPTIONS = [
+  { value: "", label: "Select industry..." },
+  { value: "it_software", label: "IT & Software / SaaS" },
+  { value: "e_commerce", label: "E-Commerce & Retail" },
+  { value: "food_beverage", label: "Food & Beverage / Restaurant" },
+  { value: "healthcare", label: "Healthcare & Biotech" },
+  { value: "fintech", label: "FinTech & Financial Services" },
+  { value: "edtech", label: "EdTech & Education" },
+  { value: "manufacturing", label: "Manufacturing & Industrial" },
+  { value: "logistics", label: "Logistics & Supply Chain" },
+  { value: "consulting", label: "Professional Services & Agency" },
+  { value: "real_estate", label: "Real Estate & Construction" },
+  { value: "other", label: "Other" },
+];
+
+const SERVICE_OPTIONS = [
+  "Private Limited Company",
+  "LLP Registration",
+  "One Person Company (OPC)",
+  "Partnership Firm",
+  "Proprietorship",
+  "GST Registration & Returns",
+  "FSSAI Food License",
+  "Udyam MSME Registration",
+  "Import Export Code (IEC)",
+  "Trademark Registration (™)",
+  "DPIIT Startup India Recognition",
+  "ROC Annual Compliance",
+];
+
 export default function OnboardingPage() {
   const router = useRouter();
   const { user, completeOnboarding, loading } = useAuth();
@@ -102,50 +130,32 @@ export default function OnboardingPage() {
   const [phone, setPhone] = useState("");
   const [businessEmail, setBusinessEmail] = useState("");
 
-  // Form data — Step 2
+  // Step 2
   const [companyName, setCompanyName] = useState("");
   const [businessType, setBusinessType] = useState("");
   const [industry, setIndustry] = useState("");
 
-  // Form data — Step 3
+  // Step 3
   const [state, setState] = useState("");
   const [city, setCity] = useState("");
   const [address, setAddress] = useState("");
   const [pincode, setPincode] = useState("");
 
-  // Form data — Step 4
+  // Step 4
   const [servicesInterested, setServicesInterested] = useState<string[]>([]);
 
-  const SERVICE_OPTIONS = [
-    "Private Limited Company",
-    "Limited Liability Partnership (LLP)",
-    "GST Registration",
-    "Trademark Filing",
-    "MSME / Udyam Registration",
-    "FSSAI License",
-    "ROC Annual Compliance",
-    "Income Tax Filing",
-    "One Person Company (OPC)",
-    "Import Export Code (IEC)",
-  ];
-
-  const INDUSTRY_OPTIONS = [
-    { value: "", label: "Select industry..." },
-    { value: "technology", label: "Technology / SaaS" },
-    { value: "ecommerce", label: "E-Commerce / D2C" },
-    { value: "fintech", label: "FinTech / Payments" },
-    { value: "healthcare", label: "Healthcare / MedTech" },
-    { value: "education", label: "Education / EdTech" },
-    { value: "manufacturing", label: "Manufacturing" },
-    { value: "retail", label: "Retail / FMCG" },
-    { value: "food", label: "Food & Beverage" },
-    { value: "real_estate", label: "Real Estate" },
-    { value: "consulting", label: "Consulting / Services" },
-    { value: "logistics", label: "Logistics / Supply Chain" },
-    { value: "media", label: "Media / Content" },
-    { value: "agriculture", label: "Agriculture / AgriTech" },
-    { value: "other", label: "Other" },
-  ];
+  // Pre-fill user data if available
+  useEffect(() => {
+    if (user) {
+      if (user.displayName) setFounderName(user.displayName);
+      if (user.phone || user.phoneNumber) setPhone(user.phone || user.phoneNumber || "");
+      if (user.email) setBusinessEmail(user.email);
+      if (user.companyName || user.businessName) setCompanyName(user.companyName || user.businessName || "");
+      if (user.businessType) setBusinessType(user.businessType);
+      if (user.state) setState(user.state);
+      if (user.city) setCity(user.city);
+    }
+  }, [user]);
 
   const toggleService = (svc: string) => {
     setServicesInterested((prev) =>
@@ -153,48 +163,15 @@ export default function OnboardingPage() {
     );
   };
 
-  // Pre-populate from auth user
-  useEffect(() => {
-    if (user) {
-      setFounderName(user.displayName || user.founderName || "");
-      setPhone(user.phone || user.phoneNumber || "");
-      setBusinessEmail(user.email || "");
-      setCompanyName(user.companyName || user.businessName || "");
-      setBusinessType(user.businessType || "");
-      setIndustry(user.industry || "");
-      setState(user.state || "");
-      setCity(user.city || "");
-      setAddress(user.address || "");
-      setPincode(user.pincode || "");
-      setServicesInterested(user.servicesInterested || []);
-
-      // If onboarding already completed, go to dashboard
-      if (user.profileCompleted) {
-        router.push("/dashboard");
-      }
-    }
-  }, [user, router]);
-
-  // Protect route
-  useEffect(() => {
-    if (!loading && !user) {
-      router.push("/auth/login");
-    }
-  }, [user, loading, router]);
-
-  const validateStep = (): boolean => {
+  const validateStep = () => {
     setErrorMsg("");
     if (currentStep === 1) {
       if (!founderName.trim()) {
-        setErrorMsg("Please enter your full name.");
+        setErrorMsg("Full name is required.");
         return false;
       }
-      if (!phone.trim()) {
-        setErrorMsg("Mobile number is required.");
-        return false;
-      }
-      if (!businessEmail.trim() || !/\S+@\S+\.\S+/.test(businessEmail)) {
-        setErrorMsg("Please enter a valid business email address.");
+      if (!phone.trim() || phone.replace(/\D/g, "").length < 10) {
+        setErrorMsg("Please enter a valid 10-digit mobile number.");
         return false;
       }
     }
@@ -218,7 +195,6 @@ export default function OnboardingPage() {
         return false;
       }
     }
-    // Step 4 (services) is optional — no required validation
     return true;
   };
 
@@ -255,11 +231,10 @@ export default function OnboardingPage() {
         updatedAt: Date.now(),
       });
       setCompleted(true);
-      // Short delay for celebration screen, then redirect
-      setTimeout(() => router.push("/dashboard"), 2000);
+      setTimeout(() => router.push("/dashboard"), 1800);
     } catch (err: any) {
       console.error(err);
-      setErrorMsg(err.message || "Failed to save your details. Please try again.");
+      setErrorMsg(err.message || "Failed to save details. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -267,10 +242,10 @@ export default function OnboardingPage() {
 
   if (loading || !user) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-950">
+      <div className="flex min-h-screen items-center justify-center bg-slate-50">
         <div className="flex flex-col items-center gap-4">
           <div className="h-10 w-10 rounded-full border-2 border-emerald-500/30 border-t-emerald-500 animate-spin" />
-          <p className="text-xs text-slate-500 tracking-wider uppercase">Loading…</p>
+          <p className="text-xs text-slate-500 tracking-wider uppercase font-semibold">Loading Onboarding…</p>
         </div>
       </div>
     );
@@ -279,27 +254,27 @@ export default function OnboardingPage() {
   // Celebration screen
   if (completed) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-950">
+      <div className="flex min-h-screen items-center justify-center bg-slate-50">
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ type: "spring", stiffness: 260, damping: 20 }}
-          className="text-center space-y-5 px-6"
+          className="text-center space-y-5 px-6 max-w-md"
         >
           <motion.div
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ delay: 0.2, type: "spring" }}
-            className="mx-auto h-20 w-20 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center"
+            className="mx-auto h-20 w-20 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center shadow-xs"
           >
-            <CheckCircle2 className="h-10 w-10 text-emerald-400" />
+            <CheckCircle2 className="h-10 w-10 text-emerald-600" />
           </motion.div>
           <div className="space-y-2">
-            <h2 className="text-2xl font-black text-white font-heading">
+            <h2 className="text-2xl font-black text-slate-900 font-heading">
               Welcome, {founderName.split(" ")[0]}! 🎉
             </h2>
-            <p className="text-sm text-slate-400">
-              {companyName} is now set up. Taking you to your dashboard…
+            <p className="text-sm text-slate-600">
+              {companyName} profile is configured. Launching your dashboard…
             </p>
           </div>
         </motion.div>
@@ -312,31 +287,28 @@ export default function OnboardingPage() {
   const progress = (currentStep / STEPS.length) * 100;
 
   return (
-    <div className="min-h-screen bg-slate-950 flex">
-      {/* Left decorative panel */}
-      <div className="hidden lg:flex lg:w-[420px] flex-shrink-0 relative overflow-hidden bg-navy-950 border-r border-slate-800/60 flex-col justify-between p-10">
-        {/* Ambient glows */}
-        <div className="absolute top-0 left-0 right-0 h-[300px] bg-gradient-to-b from-emerald-500/8 to-transparent pointer-events-none" />
-        <div className="absolute bottom-0 left-0 right-0 h-[200px] bg-gradient-to-t from-emerald-500/5 to-transparent pointer-events-none" />
+    <div className="min-h-screen bg-slate-50 flex font-sans text-slate-900">
+      {/* Left decorative sidebar */}
+      <div className="hidden lg:flex lg:w-[420px] flex-shrink-0 relative overflow-hidden bg-white border-r border-slate-200 flex-col justify-between p-10">
+        {/* Ambient glow */}
+        <div className="absolute top-0 left-0 right-0 h-[300px] bg-gradient-to-b from-emerald-500/5 to-transparent pointer-events-none" />
 
         {/* Logo */}
         <div className="relative z-10">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-emerald-500 flex items-center justify-center shadow-lg shadow-emerald-500/20">
-              <Building2 className="h-5 w-5 text-navy-950" />
-            </div>
+            <img src="/logo.png" alt="RegistrationNetwork Logo" className="h-10 w-auto object-contain" />
             <div>
-              <span className="text-base font-extrabold tracking-tight text-white font-heading">
-                Registration<span className="text-emerald-400">Network</span>
+              <span className="text-base font-extrabold tracking-tight text-slate-900 font-heading">
+                Registration<span className="text-emerald-600">Network</span>
               </span>
-              <p className="text-[10px] text-slate-500 tracking-widest uppercase mt-0.5">Legal-Tech Platform</p>
+              <p className="text-[10px] text-slate-500 tracking-widest uppercase mt-0.5">LegalTech Platform</p>
             </div>
           </div>
         </div>
 
         {/* Progress steps list */}
         <div className="relative z-10 space-y-6">
-          <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Setup Progress</p>
+          <p className="text-xs font-bold text-slate-500 uppercase tracking-widest">Setup Progress</p>
           <div className="space-y-4">
             {STEPS.map((step) => {
               const Icon = step.icon;
@@ -345,16 +317,16 @@ export default function OnboardingPage() {
               return (
                 <div key={step.id} className="flex items-start gap-4">
                   <div
-                    className={`flex-shrink-0 h-8 w-8 rounded-lg flex items-center justify-center transition-all duration-300 ${
+                    className={`flex-shrink-0 h-8 w-8 rounded-xl flex items-center justify-center transition-all duration-300 ${
                       isDone
-                        ? "bg-emerald-500/20 text-emerald-400"
+                        ? "bg-emerald-50 border border-emerald-200 text-emerald-600"
                         : isActive
-                        ? `bg-gradient-to-br ${step.color} text-white shadow-lg`
-                        : "bg-slate-800 text-slate-600"
+                        ? "bg-emerald-500 text-slate-950 shadow-md font-bold"
+                        : "bg-slate-100 border border-slate-200 text-slate-400"
                     }`}
                   >
                     {isDone ? (
-                      <CheckCircle2 className="h-4 w-4" />
+                      <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                     ) : (
                       <Icon className="h-4 w-4" />
                     )}
@@ -362,7 +334,7 @@ export default function OnboardingPage() {
                   <div>
                     <p
                       className={`text-sm font-semibold transition-colors ${
-                        isActive ? "text-white" : isDone ? "text-slate-300" : "text-slate-600"
+                        isActive ? "text-slate-900 font-bold" : isDone ? "text-slate-700" : "text-slate-500"
                       }`}
                     >
                       {step.title}
@@ -376,41 +348,39 @@ export default function OnboardingPage() {
         </div>
 
         {/* Bottom trust signals */}
-        <div className="relative z-10 space-y-3">
+        <div className="relative z-10 space-y-3 pt-6 border-t border-slate-100">
           <div className="flex items-center gap-2 text-[11px] text-slate-500">
-            <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
-            <span>Your data is encrypted and never shared</span>
+            <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+            <span>Encrypted cloud security & privacy guaranteed</span>
           </div>
           <div className="flex items-center gap-2 text-[11px] text-slate-500">
-            <Sparkles className="h-3.5 w-3.5 text-emerald-500" />
-            <span>Takes less than 60 seconds to complete</span>
+            <Sparkles className="h-3.5 w-3.5 text-emerald-600" />
+            <span>Takes less than 60 seconds to launch</span>
           </div>
         </div>
       </div>
 
       {/* Right form panel */}
       <div className="flex-1 flex flex-col justify-center items-center px-6 py-12">
-        <div className="w-full max-w-md space-y-8">
+        <div className="w-full max-w-md space-y-8 bg-white border border-slate-200 p-8 md:p-10 rounded-3xl shadow-sm">
 
           {/* Mobile logo */}
           <div className="flex lg:hidden items-center gap-3 mb-2">
-            <div className="h-8 w-8 rounded-xl bg-emerald-500 flex items-center justify-center">
-              <Building2 className="h-4 w-4 text-navy-950" />
-            </div>
-            <span className="text-sm font-extrabold tracking-tight text-white font-heading">
-              Registration<span className="text-emerald-400">Network</span>
+            <img src="/logo.png" alt="RegistrationNetwork Logo" className="h-9 w-auto object-contain" />
+            <span className="text-sm font-extrabold tracking-tight text-slate-900 font-heading">
+              Registration<span className="text-emerald-600">Network</span>
             </span>
           </div>
 
           {/* Progress bar */}
           <div className="space-y-2">
             <div className="flex justify-between text-[11px] text-slate-500 font-medium">
-              <span className="uppercase tracking-widest">Step {currentStep} of {STEPS.length}</span>
+              <span className="uppercase tracking-widest font-bold text-emerald-700">Step {currentStep} of {STEPS.length}</span>
               <span>{Math.round(progress)}% complete</span>
             </div>
-            <div className="h-1 bg-slate-800 rounded-full overflow-hidden">
+            <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
               <motion.div
-                className="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full"
+                className="h-full bg-emerald-500 rounded-full"
                 initial={{ width: `${((currentStep - 1) / STEPS.length) * 100}%` }}
                 animate={{ width: `${progress}%` }}
                 transition={{ duration: 0.4, ease: "easeOut" }}
@@ -429,15 +399,15 @@ export default function OnboardingPage() {
               className="space-y-3"
             >
               <div
-                className={`inline-flex h-12 w-12 rounded-2xl bg-gradient-to-br ${stepInfo.color} items-center justify-center shadow-xl`}
+                className="inline-flex h-12 w-12 rounded-2xl bg-emerald-50 border border-emerald-200 items-center justify-center shadow-xs text-emerald-600"
               >
-                <StepIcon className="h-6 w-6 text-white" />
+                <StepIcon className="h-6 w-6" />
               </div>
               <div>
-                <h1 className="text-2xl font-black text-white font-heading tracking-tight">
+                <h1 className="text-2xl font-black text-slate-900 font-heading tracking-tight">
                   {stepInfo.title}
                 </h1>
-                <p className="text-sm text-slate-400 mt-1">{stepInfo.subtitle}</p>
+                <p className="text-xs text-slate-600 mt-1">{stepInfo.subtitle}</p>
               </div>
             </motion.div>
           </AnimatePresence>
@@ -449,10 +419,10 @@ export default function OnboardingPage() {
                 initial={{ opacity: 0, y: -5 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -5 }}
-                className="flex items-start gap-3 rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3"
+                className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3"
               >
-                <AlertCircle className="h-4 w-4 flex-shrink-0 text-red-400 mt-0.5" />
-                <p className="text-sm text-red-300">{errorMsg}</p>
+                <AlertCircle className="h-4 w-4 flex-shrink-0 text-red-600 mt-0.5" />
+                <p className="text-xs text-red-700 font-medium">{errorMsg}</p>
               </motion.div>
             )}
           </AnimatePresence>
@@ -470,34 +440,33 @@ export default function OnboardingPage() {
               {currentStep === 1 && (
                 <>
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-300 uppercase tracking-widest">
-                      Your Full Name <span className="text-emerald-400">*</span>
+                    <label className="text-xs font-bold text-slate-700 uppercase tracking-widest">
+                      Your Full Name <span className="text-emerald-600">*</span>
                     </label>
                     <div className="relative">
-                      <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+                      <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
                       <input
                         type="text"
                         placeholder="e.g. Merajuddin Khan"
                         value={founderName}
                         onChange={(e) => setFounderName(e.target.value)}
-                        className="w-full h-12 bg-slate-900 border border-slate-700 rounded-xl pl-10 pr-4 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 transition-all"
+                        className="w-full h-12 bg-white border border-slate-200 rounded-xl pl-10 pr-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all"
                       />
                     </div>
-                    <p className="text-[11px] text-slate-600">This will appear as your founder name in the dashboard</p>
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-300 uppercase tracking-widest">
-                      Mobile Number <span className="text-emerald-400">*</span>
+                    <label className="text-xs font-bold text-slate-700 uppercase tracking-widest">
+                      Mobile Number <span className="text-emerald-600">*</span>
                     </label>
                     <div className="relative">
-                      <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+                      <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
                       <input
                         type="tel"
-                        placeholder="e.g. 9876543210"
+                        placeholder="e.g. 9010588450"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        className="w-full h-12 bg-slate-900 border border-slate-700 rounded-xl pl-10 pr-4 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 transition-all"
+                        className="w-full h-12 bg-white border border-slate-200 rounded-xl pl-10 pr-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all"
                       />
                     </div>
                   </div>
@@ -507,32 +476,31 @@ export default function OnboardingPage() {
               {currentStep === 2 && (
                 <>
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-300 uppercase tracking-widest">
-                      Company / Business Name <span className="text-emerald-400">*</span>
+                    <label className="text-xs font-bold text-slate-700 uppercase tracking-widest">
+                      Company / Business Name <span className="text-emerald-600">*</span>
                     </label>
                     <div className="relative">
-                      <Building2 className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+                      <Building2 className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
                       <input
                         type="text"
                         placeholder="e.g. Acme Technologies Private Limited"
                         value={companyName}
                         onChange={(e) => setCompanyName(e.target.value)}
-                        className="w-full h-12 bg-slate-900 border border-slate-700 rounded-xl pl-10 pr-4 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 transition-all"
+                        className="w-full h-12 bg-white border border-slate-200 rounded-xl pl-10 pr-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all"
                       />
                     </div>
-                    <p className="text-[11px] text-slate-600">Enter the legal name as per MCA / ROC records</p>
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-300 uppercase tracking-widest">
-                      Business Type <span className="text-emerald-400">*</span>
+                    <label className="text-xs font-bold text-slate-700 uppercase tracking-widest">
+                      Business Type <span className="text-emerald-600">*</span>
                     </label>
                     <div className="relative">
-                      <Briefcase className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 pointer-events-none z-10" />
+                      <Briefcase className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none z-10" />
                       <select
                         value={businessType}
                         onChange={(e) => setBusinessType(e.target.value)}
-                        className="w-full h-12 bg-slate-900 border border-slate-700 rounded-xl pl-10 pr-4 text-sm text-white appearance-none focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 transition-all"
+                        className="w-full h-12 bg-white border border-slate-200 rounded-xl pl-10 pr-4 text-sm text-slate-900 appearance-none focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all"
                       >
                         <option value="">Select business type…</option>
                         <option value="private_limited">Private Limited Company</option>
@@ -540,30 +508,28 @@ export default function OnboardingPage() {
                         <option value="one_person">One Person Company (OPC)</option>
                         <option value="partnership">Partnership Firm</option>
                         <option value="sole_proprietorship">Sole Proprietorship</option>
-                        <option value="public_limited">Public Limited Company</option>
-                        <option value="ngo">NGO / Section 8 Company</option>
                         <option value="startup">Startup (DPIIT Recognised)</option>
                       </select>
-                      <ChevronRight className="absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 pointer-events-none rotate-90" />
+                      <ChevronRight className="absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none rotate-90" />
                     </div>
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-300 uppercase tracking-widest">
-                      Industry <span className="text-slate-500 font-normal normal-case">(optional)</span>
+                    <label className="text-xs font-bold text-slate-700 uppercase tracking-widest">
+                      Industry <span className="text-slate-400 font-normal normal-case">(optional)</span>
                     </label>
                     <div className="relative">
-                      <Briefcase className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 pointer-events-none z-10" />
+                      <Briefcase className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none z-10" />
                       <select
                         value={industry}
                         onChange={(e) => setIndustry(e.target.value)}
-                        className="w-full h-12 bg-slate-900 border border-slate-700 rounded-xl pl-10 pr-4 text-sm text-white appearance-none focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 transition-all"
+                        className="w-full h-12 bg-white border border-slate-200 rounded-xl pl-10 pr-4 text-sm text-slate-900 appearance-none focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all"
                       >
                         {INDUSTRY_OPTIONS.map((opt) => (
                           <option key={opt.value} value={opt.value}>{opt.label}</option>
                         ))}
                       </select>
-                      <ChevronRight className="absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 pointer-events-none rotate-90" />
+                      <ChevronRight className="absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none rotate-90" />
                     </div>
                   </div>
                 </>
@@ -572,15 +538,15 @@ export default function OnboardingPage() {
               {currentStep === 3 && (
                 <>
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-300 uppercase tracking-widest">
-                      State <span className="text-emerald-400">*</span>
+                    <label className="text-xs font-bold text-slate-700 uppercase tracking-widest">
+                      State <span className="text-emerald-600">*</span>
                     </label>
                     <div className="relative">
-                      <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 pointer-events-none z-10" />
+                      <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none z-10" />
                       <select
                         value={state}
                         onChange={(e) => setState(e.target.value)}
-                        className="w-full h-12 bg-slate-900 border border-slate-700 rounded-xl pl-10 pr-4 text-sm text-white appearance-none focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 transition-all"
+                        className="w-full h-12 bg-white border border-slate-200 rounded-xl pl-10 pr-4 text-sm text-slate-900 appearance-none focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all"
                       >
                         {INDIAN_STATES.map((s) => (
                           <option key={s.value} value={s.value}>
@@ -588,51 +554,36 @@ export default function OnboardingPage() {
                           </option>
                         ))}
                       </select>
-                      <ChevronRight className="absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 pointer-events-none rotate-90" />
+                      <ChevronRight className="absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none rotate-90" />
                     </div>
-                    <p className="text-[11px] text-slate-600">Used to identify applicable state taxes and regulations</p>
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-300 uppercase tracking-widest">
-                      City <span className="text-emerald-400">*</span>
+                    <label className="text-xs font-bold text-slate-700 uppercase tracking-widest">
+                      City <span className="text-emerald-600">*</span>
                     </label>
                     <div className="relative">
-                      <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+                      <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
                       <input
                         type="text"
                         placeholder="e.g. Bengaluru"
                         value={city}
                         onChange={(e) => setCity(e.target.value)}
-                        className="w-full h-12 bg-slate-900 border border-slate-700 rounded-xl pl-10 pr-4 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 transition-all"
+                        className="w-full h-12 bg-white border border-slate-200 rounded-xl pl-10 pr-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-300 uppercase tracking-widest">
-                      Address <span className="text-slate-500">(optional)</span>
+                    <label className="text-xs font-bold text-slate-700 uppercase tracking-widest">
+                      Address <span className="text-slate-400 font-normal normal-case">(optional)</span>
                     </label>
                     <input
                       type="text"
                       placeholder="Office / Registered address"
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
-                      className="w-full h-12 bg-slate-900 border border-slate-700 rounded-xl px-4 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 transition-all"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-300 uppercase tracking-widest">
-                      Pincode <span className="text-slate-500">(optional)</span>
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="e.g. 560001"
-                      maxLength={6}
-                      value={pincode}
-                      onChange={(e) => setPincode(e.target.value.replace(/\D/g, ""))}
-                      className="w-full h-12 bg-slate-900 border border-slate-700 rounded-xl px-4 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 transition-all"
+                      className="w-full h-12 bg-white border border-slate-200 rounded-xl px-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all"
                     />
                   </div>
                 </>
@@ -640,8 +591,8 @@ export default function OnboardingPage() {
 
               {currentStep === 4 && (
                 <>
-                  <p className="text-xs text-slate-400 leading-relaxed">
-                    Select all services you are interested in. We&apos;ll use this to personalise your dashboard and service recommendations.
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    Select all services you are interested in. We&apos;ll use this to personalize your dashboard recommendations.
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {SERVICE_OPTIONS.map((svc) => {
@@ -653,17 +604,17 @@ export default function OnboardingPage() {
                           onClick={() => toggleService(svc)}
                           className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-medium text-left border transition-all cursor-pointer ${
                             isSelected
-                              ? "bg-emerald-500/10 border-emerald-500/40 text-emerald-400"
-                              : "bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-600"
+                              ? "bg-emerald-50 border-emerald-300 text-emerald-800 font-bold"
+                              : "bg-white border-slate-200 text-slate-700 hover:border-slate-300"
                           }`}
                         >
                           <div
                             className={`flex-shrink-0 h-4 w-4 rounded border flex items-center justify-center transition-all ${
-                              isSelected ? "border-emerald-500 bg-emerald-500" : "border-slate-600"
+                              isSelected ? "border-emerald-600 bg-emerald-600" : "border-slate-300"
                             }`}
                           >
                             {isSelected && (
-                              <svg className="h-2.5 w-2.5 text-navy-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3}>
+                              <svg className="h-2.5 w-2.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3}>
                                 <polyline points="20 6 9 17 4 12" />
                               </svg>
                             )}
@@ -673,11 +624,6 @@ export default function OnboardingPage() {
                       );
                     })}
                   </div>
-                  {servicesInterested.length > 0 && (
-                    <p className="text-[11px] text-emerald-400">
-                      ✓ {servicesInterested.length} service{servicesInterested.length > 1 ? "s" : ""} selected
-                    </p>
-                  )}
                 </>
               )}
             </motion.div>
@@ -688,7 +634,7 @@ export default function OnboardingPage() {
             {currentStep > 1 && (
               <button
                 onClick={() => { setErrorMsg(""); setCurrentStep((s) => s - 1); }}
-                className="h-12 px-5 rounded-xl border border-slate-700 text-slate-300 text-sm font-medium hover:bg-slate-800 transition-colors"
+                className="h-12 px-5 rounded-xl border border-slate-200 text-slate-700 text-sm font-bold hover:bg-slate-50 transition-colors cursor-pointer"
               >
                 Back
               </button>
@@ -696,11 +642,11 @@ export default function OnboardingPage() {
             <button
               onClick={handleNext}
               disabled={isSubmitting}
-              className="flex-1 h-12 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-navy-950 font-bold text-sm tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+              className="flex-1 h-12 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm tracking-wide flex items-center justify-center gap-2 shadow-md shadow-emerald-500/15 transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {isSubmitting ? (
                 <>
-                  <div className="h-4 w-4 rounded-full border-2 border-navy-950/30 border-t-navy-950 animate-spin" />
+                  <div className="h-4 w-4 rounded-full border-2 border-slate-950/30 border-t-slate-950 animate-spin" />
                   Saving…
                 </>
               ) : currentStep < STEPS.length ? (
@@ -716,19 +662,6 @@ export default function OnboardingPage() {
               )}
             </button>
           </div>
-
-          {/* Skip link — only shown on last step */}
-          {currentStep === STEPS.length && (
-            <p className="text-center text-[11px] text-slate-600">
-              You can update these details anytime from your{" "}
-              <button
-                onClick={() => router.push("/dashboard")}
-                className="text-emerald-500 hover:text-emerald-400 underline underline-offset-2 transition-colors"
-              >
-                Profile Settings
-              </button>
-            </p>
-          )}
         </div>
       </div>
     </div>

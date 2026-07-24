@@ -84,7 +84,6 @@ export default function RegisterPage() {
     setIsSubmitting(true);
     try {
       await registerWithEmail(fullName, email, phone, password);
-      // Immediately navigate to onboarding upon account creation
       router.push("/onboarding");
     } catch (err: any) {
       console.error("Registration error:", err);
@@ -136,23 +135,23 @@ export default function RegisterPage() {
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       className="max-w-lg mx-auto w-full"
     >
-      <RNCard hoverEffect={false} className="p-6 sm:p-8 shadow-2xl rounded-2xl" style={{ background: "#111827", border: "1px solid rgba(255,255,255,0.08)" }}>
+      <RNCard hoverEffect={false} className="p-6 sm:p-8 shadow-sm rounded-3xl bg-white border border-slate-200">
         <div className="space-y-2 text-center mb-6">
-          <div className="inline-flex h-12 w-12 rounded-2xl items-center justify-center mx-auto mb-2" style={{ background: "rgba(16,185,129,0.12)", border: "1px solid rgba(16,185,129,0.25)" }}>
-            <UserPlus className="h-6 w-6 text-emerald-500" />
+          <div className="inline-flex h-12 w-12 rounded-2xl items-center justify-center mx-auto mb-2 bg-emerald-50 border border-emerald-200 text-emerald-600">
+            <UserPlus className="h-6 w-6" />
           </div>
-          <h2 className="text-xl md:text-2xl font-extrabold tracking-tight text-white font-heading">
+          <h2 className="text-xl md:text-2xl font-black tracking-tight text-slate-900 font-heading">
             Create Customer Account
           </h2>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-600">
             Form your business entity and secure compliance tracking.
           </p>
         </div>
 
         {errorMsg && (
-          <div className="mb-5 rounded-xl p-3 text-xs text-red-300 flex items-start gap-2.5" style={{ background: "rgba(239,68,68,0.12)", border: "1px solid rgba(239,68,68,0.25)" }}>
-            <AlertCircle className="h-4.5 w-4.5 flex-shrink-0 mt-0.5 text-red-500" />
-            <span className="leading-relaxed">{errorMsg}</span>
+          <div className="mb-5 rounded-xl p-3 text-xs text-red-700 bg-red-50 border border-red-200 flex items-start gap-2.5">
+            <AlertCircle className="h-4.5 w-4.5 flex-shrink-0 mt-0.5 text-red-600" />
+            <span className="leading-relaxed font-medium">{errorMsg}</span>
           </div>
         )}
 
@@ -178,7 +177,7 @@ export default function RegisterPage() {
             label="Phone Number"
             required
             type="tel"
-            placeholder="e.g. 9876501234"
+            placeholder="e.g. 9010588450"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
           />
@@ -196,7 +195,7 @@ export default function RegisterPage() {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-9 text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer"
+                className="absolute right-3 top-9 text-slate-400 hover:text-slate-600 cursor-pointer"
               >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
@@ -212,20 +211,20 @@ export default function RegisterPage() {
             />
           </div>
 
-          <label className="flex items-start gap-2.5 text-xs text-slate-600 dark:text-slate-400 font-medium cursor-pointer pt-1">
+          <label className="flex items-start gap-2.5 text-xs text-slate-600 font-medium cursor-pointer pt-1">
             <input
               type="checkbox"
               checked={termsAccepted}
               onChange={(e) => setTermsAccepted(e.target.checked)}
-            className="h-4 w-4 rounded border-slate-700 text-emerald-500 focus:ring-emerald-500/20 cursor-pointer mt-0.5"
+              className="h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500/20 cursor-pointer mt-0.5"
             />
             <span>
               I accept the{" "}
-              <a href="#" className="font-bold text-emerald-600 dark:text-emerald-400 hover:underline">
+              <a href="#" className="font-bold text-emerald-600 hover:underline">
                 Terms of Service
               </a>{" "}
               and{" "}
-              <a href="#" className="font-bold text-emerald-600 dark:text-emerald-400 hover:underline">
+              <a href="#" className="font-bold text-emerald-600 hover:underline">
                 Privacy Policy
               </a>.
             </span>
@@ -243,10 +242,10 @@ export default function RegisterPage() {
 
         <div className="relative my-6">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t" style={{ borderColor: 'rgba(255,255,255,0.08)' }} />
+            <div className="w-full border-t border-slate-200" />
           </div>
           <div className="relative flex justify-center text-xs uppercase">
-            <span className="px-3 text-slate-600 font-bold tracking-wider text-[10px]" style={{ background: '#111827' }}>
+            <span className="px-3 text-slate-500 bg-white font-bold tracking-wider text-[10px]">
               Or Sign Up With
             </span>
           </div>
@@ -255,7 +254,7 @@ export default function RegisterPage() {
         <button
           onClick={handleGoogleSignIn}
           type="button"
-          className="w-full rounded-xl text-xs font-bold text-white flex items-center justify-center gap-2.5 py-3 cursor-pointer transition-all shadow-sm" style={{ background: '#1a2035', border: '1px solid rgba(255,255,255,0.1)' }}
+          className="w-full rounded-xl text-xs font-bold text-slate-700 bg-slate-50 border border-slate-200 hover:bg-slate-100 flex items-center justify-center gap-2.5 py-3 cursor-pointer transition-all shadow-xs"
         >
           <svg className="h-4 w-4 flex-shrink-0" viewBox="0 0 24 24">
             <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
@@ -266,17 +265,17 @@ export default function RegisterPage() {
           Continue with Google
         </button>
 
-        <div className="mt-6 pt-5 border-t flex items-center justify-between text-xs" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
+        <div className="mt-6 pt-5 border-t border-slate-200 flex items-center justify-between text-xs">
           <Link
-            href="/auth/select-role"
-            className="flex items-center gap-1.5 text-slate-500 hover:text-white transition-colors text-[11px] font-semibold"
+            href="/auth/login"
+            className="flex items-center gap-1.5 text-slate-500 hover:text-slate-900 transition-colors text-[11px] font-semibold"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Change Role
+            Back to Sign In
           </Link>
-          <span className="text-slate-500 dark:text-slate-400">
+          <span className="text-slate-600">
             Already have an account?{" "}
-            <Link href="/auth/login" className="font-bold text-emerald-600 dark:text-emerald-400 hover:underline">
+            <Link href="/auth/login" className="font-bold text-emerald-600 hover:underline">
               Sign In
             </Link>
           </span>

@@ -102,13 +102,13 @@ export default function RNCROManager() {
 
                   <div className="space-y-2 pt-2 border-t dark:border-navy-900">
                     <a 
-                      href="tel:+919876501234"
-                      className="w-full flex items-center justify-center gap-2 rounded-xl bg-emerald-500 text-navy-950 text-xs font-bold py-2.5 hover:bg-emerald-400 cursor-pointer transition-premium"
+                      href="tel:+919010588450"
+                      className="rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 px-4 py-2.5 text-xs font-bold text-slate-700 transition-all flex items-center justify-center gap-1.5"
                     >
-                      <Phone className="h-4 w-4" /> Call Now (+91 98765 01234)
+                      <Phone className="h-4 w-4 text-slate-600" /> Direct Call
                     </a>
                     <a 
-                      href="https://wa.me/919876501234"
+                      href="https://wa.me/919010588450"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-full flex items-center justify-center gap-2 rounded-xl border border-navy-200 dark:border-navy-800 text-xs font-bold text-slate-500 py-2.5 hover:bg-slate-50 dark:hover:bg-navy-900 cursor-pointer transition-premium"

@@ -23,7 +23,7 @@ export default function RNPricingCard({
   description,
   features,
   ctaLabel = "Request Pricing on WhatsApp",
-  ctaLink = "https://wa.me/919876501234",
+  ctaLink = "https://wa.me/919010588450",
   popular = false,
   className,
 }: RNPricingCardProps) {
@@ -31,7 +31,7 @@ export default function RNPricingCard({
     const text = encodeURIComponent(
       `Hello RegistrationNetwork! I need custom pricing for package: ${name}`
     );
-    window.open(`https://wa.me/919876501234?text=${text}`, "_blank");
+    window.open(`https://wa.me/919010588450?text=${text}`, "_blank");
   };
 
   return (

@@ -40,7 +40,7 @@ function FailureContent() {
               <RefreshCw className="h-4 w-4" /> Retry Payment
             </RNButton>
           </Link>
-          <a href="tel:+919876501234">
+          <a href="tel:+919010588450">
             <RNButton variant="outline" className="w-full gap-2 text-xs font-bold uppercase py-3">
               <PhoneCall className="h-4 w-4" /> Contact Support Desk
             </RNButton>

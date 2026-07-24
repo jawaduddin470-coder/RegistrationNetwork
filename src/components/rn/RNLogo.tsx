@@ -16,13 +16,13 @@ export default function RNLogo({
   link = true,
 }: RNLogoProps) {
   const logoMarkup = (
-    <div className={cn("inline-flex items-center justify-start", className)}>
+    <div className={cn("inline-flex items-center justify-start gap-2.5", className)}>
       <img
         src="/logo.png"
-        alt="RegistrationNetwork.com"
+        alt="RegistrationNetwork Logo"
         className={cn(
-          "object-contain w-auto",
-          size === "sm" ? "h-6" : size === "md" ? "h-8" : "h-12"
+          "object-contain w-auto transition-all",
+          size === "sm" ? "h-8 sm:h-9" : size === "md" ? "h-10 sm:h-11" : "h-14 sm:h-16"
         )}
       />
     </div>
@@ -30,7 +30,7 @@ export default function RNLogo({
 
   if (link) {
     return (
-      <Link href="/" className="hover:opacity-90 transition-opacity">
+      <Link href="/" className="hover:opacity-95 transition-all flex items-center">
         {logoMarkup}
       </Link>
     );
