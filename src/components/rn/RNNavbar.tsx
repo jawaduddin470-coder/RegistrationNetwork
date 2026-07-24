@@ -41,15 +41,17 @@ export default function RNNavbar() {
     { label: "Services", href: "/services", hasMegaMenu: true },
     { label: "Business Types", href: "/services#selector" },
     { label: "Resources", href: "/knowledge" },
-    { label: "About", href: "/#about" },
+    { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ];
 
   const isLinkActive = (href: string) => {
     if (href === "/") return pathname === "/";
     if (href === "/services") return pathname.startsWith("/services");
+    if (href === "/services#selector") return pathname.startsWith("/services");
     if (href === "/knowledge") return pathname.startsWith("/knowledge");
-    if (href === "/contact") return pathname.startsWith("/contact");
+    if (href === "/about") return pathname.startsWith("/about");
+    if (href === "/contact") return pathname.startsWith("/contact") || pathname.startsWith("/book-consultation");
     return false;
   };
 
@@ -276,7 +278,7 @@ export default function RNNavbar() {
                       Login
                     </Link>
                     <Link
-                      href="/contact"
+                      href="/book-consultation"
                       onClick={() => setMobileMenuOpen(false)}
                       className="w-full text-center text-xs font-bold py-2.5 text-slate-950 bg-[#10B981] rounded-[14px]"
                     >

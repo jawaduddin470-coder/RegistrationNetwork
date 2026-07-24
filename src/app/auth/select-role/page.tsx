@@ -166,7 +166,7 @@ export default function SelectRolePage() {
       <p className="text-center text-xs text-slate-500 font-sans">
         Need assistance with role permissions?{" "}
         <a
-          href="mailto:support@registrationnetwork.in"
+          href="mailto:registrationnetwork@gmail.com"
           className="font-bold text-emerald-600 hover:underline"
         >
           Contact Support Desk

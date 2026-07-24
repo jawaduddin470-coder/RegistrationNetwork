@@ -15,12 +15,15 @@ import {
   Building2,
   ShieldCheck,
   HelpCircle,
+  Navigation,
+  Calendar,
 } from "lucide-react";
 import RNNavbar from "@/components/rn/RNNavbar";
 import RNFooter from "@/components/rn/RNFooter";
 import RNFloatingQuickMenu from "@/components/rn/RNFloatingQuickMenu";
 import RNGlobalSearchModal from "@/components/rn/RNGlobalSearchModal";
 import RNAccordion from "@/components/rn/RNAccordion";
+import RNButton from "@/components/rn/RNButton";
 
 export default function ContactPage() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -40,21 +43,37 @@ export default function ContactPage() {
     setTimeout(() => {
       setIsSubmitting(false);
       setSubmitted(true);
-    }, 1000);
+
+      // Open email notification send
+      const emailSubject = encodeURIComponent(`[Contact Inquiry] ${fullName} - ${serviceType}`);
+      const emailBody = encodeURIComponent(
+        `NEW CONTACT FORM INQUIRY\n` +
+        `=========================\n` +
+        `• Name: ${fullName}\n` +
+        `• Phone: ${phone}\n` +
+        `• Email: ${email}\n` +
+        `• Service: ${serviceType}\n` +
+        `• Message: ${message}\n` +
+        `=========================\n` +
+        `RegistrationNetwork Contact Desk`
+      );
+      window.open(`https://wa.me/919010588450?text=${encodeURIComponent(`Hello RegistrationNetwork! New contact form message from ${fullName} (${phone}): ${message}`)}`, "_blank");
+      window.location.href = `mailto:registrationnetwork@gmail.com?subject=${emailSubject}&body=${emailBody}`;
+    }, 800);
   };
 
   const contactFAQs = [
     {
       question: "How quickly will an expert contact me after submitting the form?",
-      answer: "Our team of Chartered Accountants and filing experts responds within 15–30 minutes during business hours (9:30 AM to 7:00 PM IST, Mon–Sat).",
+      answer: "Our team of Chartered Accountants and legal experts responds within 15–30 minutes during operating hours (10:00 AM to 9:00 PM IST, Monday – Sunday).",
     },
     {
       question: "Can I get a personalized quote for multiple business filings?",
-      answer: "Yes! If you need a bundle (e.g. Pvt Ltd + GST + Trademark + MSME), mention it in your query or talk to us directly on WhatsApp for discounted founder packages.",
+      answer: "Yes! If you need a bundle (e.g. Pvt Ltd + GST + Trademark + MSME), mention it in your query or talk to us directly on WhatsApp (+91 9010588450) for discounted founder packages.",
     },
     {
-      question: "Where is your registered office located?",
-      answer: "Our corporate headquarters is in Hyderabad, Telangana, with associate branches across Bengaluru, Mumbai, and Delhi NCR.",
+      question: "Where is the official RegistrationNetwork headquarters?",
+      answer: "Our headquarters is located at Beside NMDC – Vijaya Nagar Colony Road, NMDC Colony, Venkatadri Colony, Masab Tank, Hyderabad, Telangana – 500006.",
     },
   ];
 
@@ -63,122 +82,132 @@ export default function ContactPage() {
       <RNNavbar />
 
       <main className="flex-1 py-12 md:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full space-y-16">
+        
         {/* Header */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3.5 py-1 text-xs font-bold text-emerald-700 uppercase tracking-widest">
-            <Sparkles className="h-3.5 w-3.5 text-emerald-600" /> 24/7 Founder Desk
+            <Sparkles className="h-3.5 w-3.5 text-emerald-600" /> Official Contact Hub
           </span>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black font-heading tracking-tight text-slate-900 leading-tight">
-            Talk to Our Legal & <span className="text-emerald-600">Compliance Experts</span>
+            Talk to Our Legal & <span className="text-emerald-600">Compliance Team</span>
           </h1>
           <p className="text-sm md:text-base text-slate-600 leading-relaxed font-medium">
-            Have questions about company incorporation, trademark registration, or GST return filings? We&apos;re here to help.
+            Reach out directly to RegistrationNetwork — Founded by Mohammed Bilal Ahmed. We are here to support your startup incorporation and legal filings.
           </p>
         </div>
 
-        {/* Contact Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column — Contact Info Cards */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-3xl bg-white border border-slate-200 p-6 md:p-8 space-y-6 shadow-sm">
-              <h3 className="text-xl font-extrabold text-slate-900 font-heading border-b border-slate-100 pb-4">
-                Direct Contact Channels
-              </h3>
-
-              {/* Channels */}
-              <div className="space-y-4">
-                <a
-                  href="https://wa.me/919010588450"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:border-emerald-500/50 transition-all group"
-                >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200 group-hover:scale-105 transition-transform">
-                    <MessageSquare className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-slate-900 font-heading">
-                      WhatsApp Support Desk
-                    </h4>
-                    <p className="text-xs text-slate-600 mt-0.5">
-                      Instant response • +91 90105 88450
-                    </p>
-                  </div>
-                </a>
-
-                <a
-                  href="tel:+919010588450"
-                  className="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-500/50 transition-all group"
-                >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600 border border-blue-200 group-hover:scale-105 transition-transform">
-                    <Phone className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-slate-900 font-heading">
-                      Direct Phone Call
-                    </h4>
-                    <p className="text-xs text-slate-600 mt-0.5">
-                      +91 90105 88450 (Mon–Sat, 9:30 AM–7 PM)
-                    </p>
-                  </div>
-                </a>
-
-                <a
-                  href="mailto:registrationnetwork@gmail.com"
-                  className="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:border-purple-500/50 transition-all group"
-                >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-purple-50 text-purple-600 border border-purple-200 group-hover:scale-105 transition-transform">
-                    <Mail className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-slate-900 font-heading">
-                      Official Email Inquiries
-                    </h4>
-                    <p className="text-xs text-slate-600 mt-0.5">
-                      support@registrationnetwork.in
-                    </p>
-                  </div>
-                </a>
+        {/* Primary Contact Channels Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          {/* Visit Our Office */}
+          <div className="bg-white border border-slate-200 rounded-3xl p-6 space-y-4 shadow-sm flex flex-col justify-between">
+            <div className="space-y-3">
+              <div className="h-12 w-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center">
+                <MapPin className="h-6 w-6" />
               </div>
-
-              {/* Office Details */}
-              <div className="border-t border-slate-100 pt-6 space-y-4">
-                <div className="flex items-start gap-3">
-                  <MapPin className="h-5 w-5 text-emerald-600 flex-shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
-                      Corporate Head Office
-                    </h4>
-                    <p className="text-xs text-slate-600 mt-0.5 leading-relaxed font-sans">
-                      RegistrationNetwork Legal-Tech Hub, Cyber Towers, HITECH City, Hyderabad, Telangana 500081
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <Clock className="h-5 w-5 text-amber-600 flex-shrink-0" />
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
-                      Operating Hours
-                    </h4>
-                    <p className="text-xs text-slate-600 mt-0.5">
-                      Monday to Saturday • 9:30 AM to 7:00 PM IST
-                    </p>
-                  </div>
-                </div>
-              </div>
+              <h3 className="text-base font-black text-slate-900 font-heading">Visit Our Office</h3>
+              <p className="text-xs text-slate-600 leading-relaxed font-sans">
+                <strong className="text-slate-900">RegistrationNetwork</strong><br />
+                Beside NMDC – Vijaya Nagar Colony Road, NMDC Colony, Venkatadri Colony, Masab Tank, Hyderabad, Telangana – 500006
+              </p>
             </div>
+            <a
+              href="https://maps.google.com/?q=Vijaya+Nagar+Colony+Road+Masab+Tank+Hyderabad+Telangana+500006"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100 text-xs font-bold text-slate-700 transition-colors"
+            >
+              <Navigation className="h-3.5 w-3.5 text-emerald-600" /> Get Directions
+            </a>
           </div>
 
-          {/* Right Column — Interactive Contact & Callback Request Form */}
+          {/* Call Us */}
+          <div className="bg-white border border-slate-200 rounded-3xl p-6 space-y-4 shadow-sm flex flex-col justify-between">
+            <div className="space-y-3">
+              <div className="h-12 w-12 rounded-2xl bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center">
+                <Phone className="h-6 w-6" />
+              </div>
+              <h3 className="text-base font-black text-slate-900 font-heading">Call Us</h3>
+              <p className="text-xs text-slate-600 leading-relaxed font-sans">
+                Speak directly with an onboarding manager or corporate advocate.
+              </p>
+              <p className="text-sm font-extrabold text-slate-900 font-heading">
+                +91 9010588450
+              </p>
+            </div>
+            <a
+              href="tel:+919010588450"
+              className="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-blue-50 border border-blue-200 hover:bg-blue-100 text-xs font-bold text-blue-700 transition-colors"
+            >
+              <Phone className="h-3.5 w-3.5" /> Call Now
+            </a>
+          </div>
+
+          {/* WhatsApp Support */}
+          <div className="bg-white border border-slate-200 rounded-3xl p-6 space-y-4 shadow-sm flex flex-col justify-between">
+            <div className="space-y-3">
+              <div className="h-12 w-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center">
+                <MessageSquare className="h-6 w-6" />
+              </div>
+              <h3 className="text-base font-black text-slate-900 font-heading">WhatsApp Support</h3>
+              <p className="text-xs text-slate-600 leading-relaxed font-sans">
+                Get instant quote estimates and document checklists on WhatsApp.
+              </p>
+              <p className="text-sm font-extrabold text-emerald-700 font-heading">
+                +91 9010588450
+              </p>
+            </div>
+            <a
+              href="https://wa.me/919010588450"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-xs font-bold text-emerald-800 transition-colors"
+            >
+              <MessageSquare className="h-3.5 w-3.5 text-emerald-600" /> Open WhatsApp
+            </a>
+          </div>
+
+          {/* Email & Working Hours */}
+          <div className="bg-white border border-slate-200 rounded-3xl p-6 space-y-4 shadow-sm flex flex-col justify-between">
+            <div className="space-y-3">
+              <div className="h-12 w-12 rounded-2xl bg-purple-50 border border-purple-200 text-purple-600 flex items-center justify-center">
+                <Mail className="h-6 w-6" />
+              </div>
+              <h3 className="text-base font-black text-slate-900 font-heading">Official Email</h3>
+              <p className="text-xs font-bold text-slate-900 truncate">
+                registrationnetwork@gmail.com
+              </p>
+              <div className="pt-2 border-t border-slate-100 space-y-1">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
+                  <Clock className="h-3.5 w-3.5 text-amber-600" /> Working Hours
+                </div>
+                <p className="text-[11px] text-slate-600">
+                  Mon – Sun: 10:00 AM – 9:00 PM (IST)
+                </p>
+              </div>
+            </div>
+            <Link
+              href="/book-consultation"
+              className="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold uppercase tracking-wider transition-colors shadow-xs"
+            >
+              <Calendar className="h-3.5 w-3.5" /> Book Appointment
+            </Link>
+          </div>
+
+        </div>
+
+        {/* Contact Form & Embedded Google Map Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          {/* Left Column — Contact Form */}
           <div className="lg:col-span-7">
             <div className="rounded-3xl bg-white border border-slate-200 p-6 md:p-10 shadow-sm space-y-6">
               <div>
                 <h3 className="text-2xl font-extrabold text-slate-900 font-heading">
-                  Book Free Consultation Call
+                  Send Us a Message
                 </h3>
                 <p className="text-xs text-slate-600 mt-1 font-sans">
-                  Fill out your business requirements and a senior CA will call you back within 30 minutes.
+                  Submit your query details below. A copy will be logged to registrationnetwork@gmail.com.
                 </p>
               </div>
 
@@ -188,10 +217,10 @@ export default function ContactPage() {
                     <CheckCircle2 className="h-8 w-8" />
                   </div>
                   <h4 className="text-xl font-extrabold text-slate-900 font-heading">
-                    Consultation Request Received!
+                    Message Dispatched!
                   </h4>
                   <p className="text-xs text-slate-600 max-w-sm mx-auto leading-relaxed">
-                    Thank you, <span className="font-bold text-emerald-700">{fullName}</span>. Our Chartered Accountant will call you shortly at <span className="font-bold text-slate-900">{phone}</span>.
+                    Thank you, <span className="font-bold text-emerald-700">{fullName}</span>. Your message has been sent to registrationnetwork@gmail.com and our team will reply to <span className="font-bold text-slate-900">{phone}</span>.
                   </p>
                   <button
                     onClick={() => {
@@ -203,7 +232,7 @@ export default function ContactPage() {
                     }}
                     className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-colors cursor-pointer"
                   >
-                    Submit Another Request
+                    Submit Another Inquiry
                   </button>
                 </div>
               ) : (
@@ -230,7 +259,7 @@ export default function ContactPage() {
                       <input
                         type="tel"
                         required
-                        placeholder="e.g. 9876501234"
+                        placeholder="e.g. 9010588450"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         className="w-full h-11 rounded-xl bg-white border border-slate-200 px-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 shadow-xs"
@@ -255,7 +284,7 @@ export default function ContactPage() {
 
                     <div className="space-y-1.5">
                       <label className="text-[11px] font-bold text-slate-600 uppercase tracking-widest">
-                        Service Interested In
+                        Service Required
                       </label>
                       <select
                         value={serviceType}
@@ -276,11 +305,11 @@ export default function ContactPage() {
 
                   <div className="space-y-1.5">
                     <label className="text-[11px] font-bold text-slate-600 uppercase tracking-widest">
-                      How can we help your business?
+                      Your Message / Query Details
                     </label>
                     <textarea
                       rows={3}
-                      placeholder="Briefly describe your company goals, entity type, or legal questions..."
+                      placeholder="Describe your legal requirements or startup registration queries..."
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       className="w-full rounded-xl bg-white border border-slate-200 p-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 resize-none shadow-xs"
@@ -293,10 +322,10 @@ export default function ContactPage() {
                     className="w-full py-3.5 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60 shadow-md shadow-emerald-500/10"
                   >
                     {isSubmitting ? (
-                      <span>Submitting Request...</span>
+                      <span>Sending Message...</span>
                     ) : (
                       <>
-                        <Send className="h-4 w-4" /> Request Callback Now
+                        <Send className="h-4 w-4" /> Send Inquiry to Desk
                       </>
                     )}
                   </button>
@@ -304,6 +333,56 @@ export default function ContactPage() {
               )}
             </div>
           </div>
+
+          {/* Right Column — Embedded Google Map & Office Card */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h4 className="text-base font-black text-slate-900 font-heading">
+                    Office Map Location
+                  </h4>
+                  <p className="text-xs text-slate-500">
+                    Masab Tank, Hyderabad, Telangana
+                  </p>
+                </div>
+                <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full uppercase">
+                  Headquarters
+                </span>
+              </div>
+
+              {/* Embedded Google Map iframe */}
+              <div className="w-full h-[280px] rounded-2xl overflow-hidden border border-slate-200 shadow-xs relative bg-slate-100">
+                <iframe
+                  title="RegistrationNetwork Office Location Map"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3807.135245876356!2d78.4485641!3d17.3995229!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb97120612f0ad%3A0x6b3a0f7d5c9e420!2sVijaya%20Nagar%20Colony%20Rd%2C%20Masab%20Tank%2C%20Hyderabad%2C%20Telangana%20500006!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen={false}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+
+              <div className="flex gap-3">
+                <a
+                  href="https://maps.google.com/?q=Vijaya+Nagar+Colony+Road+Masab+Tank+Hyderabad+Telangana+500006"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors shadow-xs"
+                >
+                  <Navigation className="h-4 w-4 text-emerald-400" /> Get Directions
+                </a>
+                <Link href="/book-consultation" className="flex-1">
+                  <button className="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors shadow-xs">
+                    <Calendar className="h-4 w-4" /> Book Call
+                  </button>
+                </Link>
+              </div>
+            </div>
+          </div>
+
         </div>
 
         {/* Contact FAQ Section */}
@@ -333,8 +412,7 @@ export default function ContactPage() {
       <RNFloatingQuickMenu
         onOpenSearch={() => setIsSearchOpen(true)}
         onOpenConsultation={() => {
-          const formEl = document.getElementById("consultation-form");
-          if (formEl) formEl.scrollIntoView({ behavior: "smooth" });
+          window.location.href = "/book-consultation";
         }}
       />
 

@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Mail, Send, ArrowRight, Phone } from "lucide-react";
+import { Mail, Send, ArrowRight, Phone, MapPin, Clock } from "lucide-react";
 import RNLogo from "./RNLogo";
 import RNButton from "./RNButton";
 
@@ -29,6 +29,8 @@ export default function RNFooter() {
     ],
     company: [
       { label: "All Services", href: "/services" },
+      { label: "About Us", href: "/about" },
+      { label: "Book Consultation", href: "/book-consultation" },
       { label: "Contact Us", href: "/contact" },
       { label: "FAQs Desk", href: "/#faq" },
       { label: "Sign In", href: "/auth/login" },
@@ -37,27 +39,46 @@ export default function RNFooter() {
       { label: "Privacy Policy", href: "#privacy" },
       { label: "Terms of Service", href: "#terms" },
       { label: "Legal Disclaimer", href: "#disclaimer" },
-      { label: "Support", href: "/contact" },
+      { label: "Support Desk", href: "/contact" },
     ],
   };
 
   return (
-    <footer
-      className="mt-auto bg-slate-50 border-t border-slate-200"
-    >
+    <footer className="mt-auto bg-slate-50 border-t border-slate-200 font-sans text-slate-900">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
 
-          {/* Brand & Newsletter */}
+          {/* Brand & Office Address Info */}
           <div className="lg:col-span-2 space-y-6">
-            <RNLogo size="sm" link={true} />
+            <div>
+              <RNLogo size="sm" link={true} />
+              <p className="text-xs font-semibold text-emerald-700 mt-2">
+                RegistrationNetwork — Founded by Mohammed Bilal Ahmed
+              </p>
+            </div>
+            
             <p className="text-xs text-slate-600 leading-relaxed max-w-sm">
-              India&apos;s premier AI-powered LegalTech platform. We automate the complexities of corporate law, tax setups, and compliance filings — so founders can focus on building.
+              India&apos;s premier LegalTech platform simplifying corporate registrations, GST, trademark filings, and statutory compliance for startups & entrepreneurs.
             </p>
 
+            {/* Office Address & Timings */}
+            <div className="space-y-2.5 pt-1 text-xs text-slate-600 border-t border-slate-200">
+              <div className="flex items-start gap-2.5">
+                <MapPin className="h-4 w-4 text-emerald-600 flex-shrink-0 mt-0.5" />
+                <span>
+                  <strong className="text-slate-900 font-bold">RegistrationNetwork</strong><br />
+                  Beside NMDC – Vijaya Nagar Colony Road, NMDC Colony, Venkatadri Colony, Masab Tank, Hyderabad, Telangana – 500006
+                </span>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <Clock className="h-4 w-4 text-emerald-600 flex-shrink-0" />
+                <span>Mon – Sun: 10:00 AM – 9:00 PM (IST)</span>
+              </div>
+            </div>
+
             {/* Newsletter form */}
-            <div className="space-y-3">
+            <div className="space-y-3 pt-2">
               <h5 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                 Subscribe to Legal Updates
               </h5>
@@ -73,25 +94,13 @@ export default function RNFooter() {
                     placeholder="Enter your email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="flex-grow rounded-xl px-3.5 py-2 text-xs text-slate-900 bg-white border border-slate-200 placeholder-slate-400 focus:outline-none focus:border-emerald-500 shadow-sm transition-colors"
+                    className="flex-grow rounded-xl px-3.5 py-2 text-xs text-slate-900 bg-white border border-slate-200 placeholder-slate-400 focus:outline-none focus:border-emerald-500 shadow-xs transition-colors"
                   />
                   <RNButton type="submit" variant="emerald" className="px-3.5 py-2 flex-shrink-0">
                     <Send className="h-3.5 w-3.5" />
                   </RNButton>
                 </form>
               )}
-            </div>
-
-            {/* Trust badges */}
-            <div className="flex flex-wrap gap-2 pt-1">
-              {["MCA Registered", "GSTIN Verified", "ISO 27001"].map((badge) => (
-                <span
-                  key={badge}
-                  className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/60 px-2.5 py-1 rounded-full uppercase tracking-wide"
-                >
-                  {badge}
-                </span>
-              ))}
             </div>
           </div>
 
@@ -138,7 +147,7 @@ export default function RNFooter() {
           {/* Legal column */}
           <div>
             <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-5">
-              Legal
+              Legal Desk
             </h4>
             <ul className="space-y-2.5 text-xs">
               {links.legal.map((link) => (
@@ -156,10 +165,8 @@ export default function RNFooter() {
           </div>
         </div>
 
-        {/* Footer Bottom */}
-        <div
-          className="pt-8 flex flex-col md:flex-row md:items-center justify-between gap-6 border-t border-slate-200"
-        >
+        {/* Footer Bottom Contact Strip */}
+        <div className="pt-8 flex flex-col md:flex-row md:items-center justify-between gap-6 border-t border-slate-200">
           <div className="flex flex-wrap gap-6 items-center">
             <a
               href="mailto:registrationnetwork@gmail.com"
@@ -177,7 +184,7 @@ export default function RNFooter() {
             </a>
           </div>
 
-          {/* Social Icons — Only Instagram and LinkedIn */}
+          {/* Social Icons — Strictly Instagram and LinkedIn only */}
           <div className="flex gap-3 items-center">
             {/* Instagram */}
             <a
@@ -206,15 +213,13 @@ export default function RNFooter() {
           </div>
         </div>
 
-        {/* Disclaimer */}
-        <div
-          className="text-center text-[10px] text-slate-500 mt-8 space-y-2 leading-relaxed border-t border-slate-200 pt-6"
-        >
+        {/* Disclaimer & Branding Line */}
+        <div className="text-center text-[10px] text-slate-500 mt-8 space-y-2 leading-relaxed border-t border-slate-200 pt-6">
           <p>
-            <strong className="text-slate-700">Disclaimer:</strong> RegistrationNetwork is a technology platform and does not directly constitute a law firm or Chartered Accountant agency. Legal services, audits, or structural reviews are coordinated through our certified affiliates network of licensed professionals.
+            <strong className="text-slate-700">Disclaimer:</strong> RegistrationNetwork is an AI legal-tech platform founded by Mohammed Bilal Ahmed. Services are coordinated with our network of certified legal & accounting professionals.
           </p>
           <p>
-            © {currentYear} RegistrationNetwork. All rights reserved. Made with ❤️ for Indian Startups.
+            © {currentYear} RegistrationNetwork — Founded by Mohammed Bilal Ahmed. All rights reserved.
           </p>
         </div>
       </div>
