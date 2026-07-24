@@ -33,7 +33,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             <Building2 className="h-5 w-5" />
           </div>
           <span className="text-lg font-extrabold tracking-tight font-heading text-white">
-            Registration<span style={{ color: COLORS.emerald[400] }}>Network</span>
+            Registration<span style={{ color: "#34d399" }}>Network</span>
           </span>
         </Link>
 
@@ -45,12 +45,12 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             className="space-y-4"
           >
-            <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: "rgba(16,185,129,0.12)", border: "1px solid rgba(16,185,129,0.25)", color: COLORS.emerald[400] }}>
+            <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: "rgba(16,185,129,0.12)", border: "1px solid rgba(16,185,129,0.25)", color: "#34d399" }}>
               <Sparkles className="h-3.5 w-3.5" /> India&apos;s Legal-Tech Platform
             </span>
             <h1 className="text-3xl xl:text-4xl font-extrabold tracking-tight font-heading leading-tight text-white">
               Company incorporation,<br />
-              <span style={{ color: COLORS.emerald[400] }}>simplified.</span>
+              <span style={{ color: "#34d399" }}>simplified.</span>
             </h1>
             <p className="text-sm text-slate-400 leading-relaxed font-sans max-w-sm">
               Manage Private Limited filings, GST registrations, state taxes,
@@ -84,7 +84,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
               </div>
               <div className="flex-1 min-w-0 space-y-0.5">
                 <p className="text-sm font-black text-white font-heading">Mohammed Bilal Ahmed</p>
-                <p className="text-[11px] font-semibold" style={{ color: COLORS.emerald[400] }}>
+                <p className="text-[11px] font-semibold" style={{ color: "#34d399" }}>
                   Founder, RegistrationNetwork
                 </p>
                 <a
