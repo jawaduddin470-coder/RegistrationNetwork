@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { MessageSquare, Phone, Calendar, Sparkles, ShieldCheck } from "lucide-react";
 
 interface RNConsultationSectionProps {
@@ -53,18 +54,13 @@ export default function RNConsultationSection({
 
             {/* Right Action Buttons */}
             <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3.5 relative z-10">
-              <button
-                onClick={() => {
-                  if (onOpenConsultation) onOpenConsultation();
-                  else {
-                    const formEl = document.getElementById("consultation-form");
-                    if (formEl) formEl.scrollIntoView({ behavior: "smooth" });
-                  }
-                }}
-                className="w-full py-4 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-md shadow-emerald-500/15 transition-all cursor-pointer"
-              >
-                <Calendar className="h-5 w-5" /> Book Free Consultation
-              </button>
+              <Link href="/book-consultation" className="w-full">
+                <button
+                  className="w-full py-4 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-md shadow-emerald-500/15 transition-all cursor-pointer"
+                >
+                  <Calendar className="h-5 w-5" /> Book Free Consultation
+                </button>
+              </Link>
 
               <button
                 onClick={handleWhatsApp}
@@ -77,7 +73,7 @@ export default function RNConsultationSection({
                 onClick={handleCall}
                 className="w-full py-3.5 px-6 rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 hover:text-slate-900 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs"
               >
-                <Phone className="h-4 w-4 text-blue-600" /> Direct Call: +91 98765 01234
+                <Phone className="h-4 w-4 text-blue-600" /> Direct Call: +91 90105 88450
               </button>
             </div>
           </div>

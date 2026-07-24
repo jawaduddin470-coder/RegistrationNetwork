@@ -201,7 +201,7 @@ export default function RNNavbar() {
 
               {/* Talk To Expert Button */}
               <Link
-                href="/contact"
+                href="/book-consultation"
                 className="px-4 py-2 text-xs font-bold text-slate-950 bg-[#10B981] hover:bg-[#059669] rounded-[14px] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer shadow-md shadow-emerald-500/20 flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-[#10B981]"
               >
                 <PhoneCall className="h-3.5 w-3.5 text-slate-950" />

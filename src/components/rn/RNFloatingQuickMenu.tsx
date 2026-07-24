@@ -46,7 +46,7 @@ export default function RNFloatingQuickMenu({
       color: "bg-blue-600 hover:bg-blue-500 text-white",
       onClick: () => {
         setIsOpen(false);
-        onOpenConsultation();
+        window.location.href = "/book-consultation";
       },
     },
     {
