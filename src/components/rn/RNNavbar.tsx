@@ -2,9 +2,14 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X, PhoneCall, Search, ChevronDown, Sparkles } from "lucide-react";
-import RNButton from "./RNButton";
-import RNLogo from "./RNLogo";
+import {
+  Menu,
+  X,
+  PhoneCall,
+  Search,
+  ChevronDown,
+  Sparkles,
+} from "lucide-react";
 import RNMegaMenu from "./RNMegaMenu";
 import RNGlobalSearchModal from "./RNGlobalSearchModal";
 import { AnimatePresence, motion } from "framer-motion";
@@ -14,7 +19,9 @@ export default function RNNavbar() {
   const [megaMenuOpen, setMegaMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hoveredLink, setHoveredLink] = useState<string | null>(null);
 
+  // Monitor scroll position to apply compact floating card transformation
   useEffect(() => {
     const handleScroll = () => {
       if (window.scrollY > 20) {
@@ -38,163 +45,229 @@ export default function RNNavbar() {
 
   return (
     <>
-      <header
-        className={`sticky top-0 z-40 w-full transition-all ${
-          scrolled
-            ? "border-b border-slate-800/80 bg-navy-950/90 backdrop-blur-md shadow-2xl"
-            : "bg-navy-950/60 border-b border-slate-800/40 backdrop-blur-sm"
-        }`}
-      >
-        <div className="mx-auto flex max-w-7xl h-16 items-center justify-between px-4 sm:px-6 lg:px-8 relative">
-          {/* Logo */}
-          <RNLogo size="sm" link={true} />
-
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-6">
-            {navLinks.map((link) => {
-              if (link.hasMegaMenu) {
-                return (
-                  <div
-                    key={link.label}
-                    className="relative"
-                    onMouseEnter={() => setMegaMenuOpen(true)}
-                    onMouseLeave={() => setMegaMenuOpen(false)}
-                  >
-                    <button
-                      onClick={() => setMegaMenuOpen(!megaMenuOpen)}
-                      className="text-xs font-semibold uppercase tracking-wider text-slate-300 hover:text-emerald-400 flex items-center gap-1 py-2 cursor-pointer transition-colors"
-                    >
-                      {link.label}
-                      <ChevronDown className={`h-3.5 w-3.5 transition-transform ${megaMenuOpen ? "rotate-180 text-emerald-400" : ""}`} />
-                    </button>
-
-                    {/* Mega Menu Dropdown */}
-                    <AnimatePresence>
-                      {megaMenuOpen && (
-                        <RNMegaMenu onItemClick={() => setMegaMenuOpen(false)} />
-                      )}
-                    </AnimatePresence>
-                  </div>
-                );
-              }
-
-              return (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  className="text-xs font-semibold uppercase tracking-wider text-slate-300 hover:text-emerald-400 transition-colors"
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* Desktop Right CTA Bar */}
-          <div className="hidden lg:flex items-center gap-3">
-            {/* Global AI Search Trigger Button */}
-            <button
-              onClick={() => setIsSearchOpen(true)}
-              className="flex items-center gap-2 rounded-xl bg-slate-900/90 border border-slate-800 px-3 py-1.5 text-xs text-slate-400 hover:border-emerald-500/50 hover:text-white transition-all cursor-pointer shadow-inner"
-            >
-              <Search className="h-3.5 w-3.5 text-emerald-400" />
-              <span className="font-medium">AI Search...</span>
-              <kbd className="rounded bg-slate-800 px-1.5 py-0.5 text-[9px] font-bold text-slate-500 border border-slate-700">
-                ⌘K
-              </kbd>
-            </button>
-
+      {/* Outer Floating Container detached from browser edges */}
+      <header className="sticky top-0 z-40 w-full flex justify-center px-3 sm:px-6 lg:px-8 pt-4 pb-2 transition-all duration-300 pointer-events-none">
+        {/* Inner Floating Card — 92-94% width, max 1500px, 24px rounded corners */}
+        <motion.div
+          initial={{ y: -20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className={`pointer-events-auto w-[94%] max-w-[1500px] rounded-[24px] transition-all duration-300 backdrop-blur-[10px] relative ${
+            scrolled
+              ? "py-3 px-5 sm:px-8 bg-white/95 border border-black/[0.06] shadow-[0_16px_48px_rgba(0,0,0,0.12)]"
+              : "py-[18px] px-6 sm:px-8 bg-white border border-black/[0.06] shadow-[0_10px_40px_rgba(0,0,0,0.08)]"
+          }`}
+        >
+          <div className="flex items-center justify-between gap-4 relative">
+            {/* ─── LOGO AREA ────────────────────────────────────────────── */}
             <Link
-              href="/auth/select-role"
-              className="text-xs font-bold text-slate-200 hover:text-emerald-400 transition-colors px-2 py-1"
+              href="/"
+              className="flex items-center gap-3 cursor-pointer group transition-transform duration-300 hover:scale-[1.03]"
             >
-              Login
+              {/* Official Logo Image (44px height) */}
+              <div className="relative flex items-center justify-center">
+                <img
+                  src="/logo.png"
+                  alt="RegistrationNetwork Logo"
+                  className="h-[44px] w-auto object-contain transition-all"
+                />
+              </div>
+
+              {/* Typography Brand Name */}
+              <span className="text-lg font-extrabold tracking-tight font-heading flex items-center">
+                <span className="text-[#0A0F1D] group-hover:text-black transition-colors">
+                  Registration
+                </span>
+                <span className="text-[#10B981] group-hover:text-emerald-500 transition-colors">
+                  Network
+                </span>
+              </span>
             </Link>
 
-            <Link href="/contact">
-              <RNButton
-                variant="emerald"
-                size="sm"
-                className="gap-2 font-bold uppercase tracking-wider text-[10px] py-2"
-              >
-                <PhoneCall className="h-3.5 w-3.5" /> Talk to an Expert
-              </RNButton>
-            </Link>
-          </div>
+            {/* ─── CENTER NAVIGATION (Desktop) ─────────────────────────── */}
+            <nav className="hidden lg:flex items-center gap-8 mx-auto">
+              {navLinks.map((link) => {
+                const isHovered = hoveredLink === link.label;
 
-          {/* Mobile Right Bar: Search Trigger + Menu Button */}
-          <div className="flex items-center gap-2 lg:hidden">
-            <button
-              onClick={() => setIsSearchOpen(true)}
-              className="rounded-xl p-2 bg-slate-900 text-emerald-400 border border-slate-800"
-              aria-label="Search"
-            >
-              <Search className="h-4 w-4" />
-            </button>
+                if (link.hasMegaMenu) {
+                  return (
+                    <div
+                      key={link.label}
+                      className="relative"
+                      onMouseEnter={() => {
+                        setHoveredLink(link.label);
+                        setMegaMenuOpen(true);
+                      }}
+                      onMouseLeave={() => {
+                        setHoveredLink(null);
+                        setMegaMenuOpen(false);
+                      }}
+                    >
+                      <button
+                        onClick={() => setMegaMenuOpen(!megaMenuOpen)}
+                        className="relative py-1 text-sm font-semibold tracking-wide text-[#0A0F1D] hover:text-[#10B981] flex items-center gap-1.5 cursor-pointer transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] rounded-md px-1"
+                        aria-expanded={megaMenuOpen}
+                      >
+                        <span>{link.label}</span>
+                        <ChevronDown
+                          className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                            megaMenuOpen ? "rotate-180 text-[#10B981]" : "text-slate-500"
+                          }`}
+                        />
 
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="rounded-xl p-2 text-slate-300 hover:bg-slate-900 hover:text-white cursor-pointer"
-              aria-label="Toggle menu"
-            >
-              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
-          </div>
-        </div>
+                        {/* Underline Animation Growing From Center */}
+                        {isHovered && (
+                          <motion.div
+                            layoutId="navbar-underline"
+                            className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#10B981] rounded-full"
+                            initial={{ scaleX: 0 }}
+                            animate={{ scaleX: 1 }}
+                            exit={{ scaleX: 0 }}
+                            transition={{ duration: 0.2 }}
+                          />
+                        )}
+                      </button>
 
-        {/* Mobile Drawer Menu */}
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              className="border-b border-slate-800 bg-navy-950 px-4 pb-6 pt-3 lg:hidden shadow-2xl"
-            >
-              <nav className="flex flex-col gap-3 mb-6">
-                {navLinks.map((link) => (
+                      {/* Mega Menu Dropdown */}
+                      <AnimatePresence>
+                        {megaMenuOpen && (
+                          <RNMegaMenu onItemClick={() => setMegaMenuOpen(false)} />
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                }
+
+                return (
                   <Link
                     key={link.label}
                     href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="text-sm font-semibold text-slate-200 hover:text-emerald-400 transition-colors"
+                    onMouseEnter={() => setHoveredLink(link.label)}
+                    onMouseLeave={() => setHoveredLink(null)}
+                    className="relative py-1 text-sm font-semibold tracking-wide text-[#0A0F1D] hover:text-[#10B981] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] rounded-md px-1"
                   >
-                    {link.label}
+                    <span>{link.label}</span>
+
+                    {/* Underline Animation Growing From Center */}
+                    {isHovered && (
+                      <motion.div
+                        layoutId="navbar-underline"
+                        className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#10B981] rounded-full"
+                        initial={{ scaleX: 0 }}
+                        animate={{ scaleX: 1 }}
+                        exit={{ scaleX: 0 }}
+                        transition={{ duration: 0.2 }}
+                      />
+                    )}
                   </Link>
-                ))}
-              </nav>
+                );
+              })}
+            </nav>
 
-              <div className="flex flex-col gap-3 border-t border-slate-800 pt-4">
-                <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    setIsSearchOpen(true);
-                  }}
-                  className="w-full rounded-xl bg-slate-900 border border-slate-800 py-2.5 px-4 text-xs font-bold text-slate-300 flex items-center justify-center gap-2"
-                >
-                  <Sparkles className="h-4 w-4 text-emerald-400" /> Open AI Search Assistant
-                </button>
+            {/* ─── RIGHT SIDE ACTIONS (Desktop) ────────────────────────── */}
+            <div className="hidden lg:flex items-center gap-3">
+              {/* Search Icon Button */}
+              <button
+                onClick={() => setIsSearchOpen(true)}
+                className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-slate-50 border border-black/[0.08] text-slate-600 hover:bg-slate-100 hover:text-[#10B981] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer shadow-sm focus-visible:ring-2 focus-visible:ring-[#10B981]"
+                aria-label="Open AI Search"
+                title="Search (⌘K)"
+              >
+                <Search className="h-4 w-4 transition-transform group-hover:rotate-12" />
+              </button>
 
-                <Link
-                  href="/auth/select-role"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="w-full text-center text-sm font-semibold py-2 text-white"
-                >
-                  Login
-                </Link>
+              {/* Login Button */}
+              <Link
+                href="/auth/select-role"
+                className="px-4 py-2 text-xs font-bold text-[#0A0F1D] bg-white border border-black/[0.08] rounded-[14px] hover:bg-slate-100 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer shadow-sm flex items-center justify-center focus-visible:ring-2 focus-visible:ring-[#10B981]"
+              >
+                Login
+              </Link>
 
-                <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>
-                  <RNButton
-                    variant="emerald"
-                    className="w-full gap-2 font-bold uppercase tracking-wider text-xs py-3"
+              {/* Talk To Expert Button */}
+              <Link
+                href="/contact"
+                className="px-4 py-2 text-xs font-bold text-white bg-[#10B981] hover:bg-[#059669] rounded-[14px] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer shadow-md shadow-emerald-500/20 flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-[#10B981]"
+              >
+                <PhoneCall className="h-3.5 w-3.5" />
+                <span>Talk To Expert</span>
+              </Link>
+            </div>
+
+            {/* ─── MOBILE RIGHT TRIGGER BAR ───────────────────────────── */}
+            <div className="flex items-center gap-2 lg:hidden">
+              <button
+                onClick={() => setIsSearchOpen(true)}
+                className="rounded-xl p-2 bg-slate-100 text-[#10B981] border border-black/[0.06]"
+                aria-label="Search"
+              >
+                <Search className="h-4.5 w-4.5" />
+              </button>
+
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="rounded-xl p-2 text-[#0A0F1D] hover:bg-slate-100 cursor-pointer transition-colors"
+                aria-label="Toggle menu"
+              >
+                {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              </button>
+            </div>
+          </div>
+
+          {/* ─── MOBILE DRAWER MENU ───────────────────────────────────── */}
+          <AnimatePresence>
+            {mobileMenuOpen && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
+                className="border-t border-black/[0.06] mt-4 pt-4 lg:hidden space-y-4"
+              >
+                <nav className="flex flex-col gap-2.5">
+                  {navLinks.map((link) => (
+                    <Link
+                      key={link.label}
+                      href={link.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="text-sm font-semibold text-[#0A0F1D] hover:text-[#10B981] transition-colors py-1.5 px-2 rounded-lg hover:bg-slate-50"
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </nav>
+
+                <div className="flex flex-col gap-2.5 pt-3 border-t border-black/[0.06]">
+                  <button
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      setIsSearchOpen(true);
+                    }}
+                    className="w-full rounded-[14px] bg-slate-100 border border-black/[0.06] py-2.5 px-4 text-xs font-bold text-[#0A0F1D] flex items-center justify-center gap-2"
                   >
-                    <PhoneCall className="h-4 w-4" /> Talk to an Expert
-                  </RNButton>
-                </Link>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+                    <Sparkles className="h-4 w-4 text-[#10B981]" /> Open AI Search Assistant
+                  </button>
+
+                  <div className="grid grid-cols-2 gap-2 pt-1">
+                    <Link
+                      href="/auth/select-role"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="w-full text-center text-xs font-bold py-2.5 text-[#0A0F1D] bg-white border border-black/[0.08] rounded-[14px]"
+                    >
+                      Login
+                    </Link>
+                    <Link
+                      href="/contact"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="w-full text-center text-xs font-bold py-2.5 text-white bg-[#10B981] rounded-[14px]"
+                    >
+                      Talk To Expert
+                    </Link>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.div>
       </header>
 
       {/* Global AI Search Modal */}
