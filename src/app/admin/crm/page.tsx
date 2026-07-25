@@ -24,6 +24,8 @@ import RNBadge from "@/components/rn/RNBadge";
 import RNInput from "@/components/rn/RNInput";
 import RNSelect from "@/components/rn/RNSelect";
 
+import { useAdminDataStore } from "@/lib/adminStore";
+
 type CRMStage = 
   | "new-lead"
   | "contacted"

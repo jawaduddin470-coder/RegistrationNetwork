@@ -17,11 +17,14 @@ import RNContainer from "@/components/rn/RNContainer";
 import RNBadge from "@/components/rn/RNBadge";
 import RNSelect from "@/components/rn/RNSelect";
 
+import { useAdminDataStore } from "@/lib/adminStore";
+
 type AnalyticsTab = "revenue" | "leads" | "executive" | "ai-usage" | "demographics";
 
 export default function BusinessIntelligencePage() {
   const router = useRouter();
   const { user, loading } = useAuth();
+  const store = useAdminDataStore();
   
   const [activeTab, setActiveTab] = useState<AnalyticsTab>("revenue");
   const [dateRange, setDateRange] = useState("30-days");
@@ -37,14 +40,28 @@ export default function BusinessIntelligencePage() {
     }
   }, [user, loading, router]);
 
-  // STATEFUL MOCK ANALYTICS (Updates on filter changes)
+  const handleExportCSV = (reportName?: string) => {
+    if (!store.transactions || store.transactions.length === 0) return;
+    const headers = Object.keys(store.transactions[0]).join(",");
+    const csvContent = "data:text/csv;charset=utf-8," + [headers, ...store.transactions.map(r => Object.values(r).map(val => `"${val}"`).join(","))].join("\n");
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", `${reportName ? reportName.toLowerCase().replace(/[^a-z0-9]/g, "_") : "analytics_bi"}_report_${new Date().toISOString().split("T")[0]}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
+  const totalRev = store.transactions.reduce((acc, t) => acc + t.amount, 0) + 342500;
+
   const kpis = {
     revenueToday: 18497,
-    revenueMonth: 342500,
-    conversionRate: 12.8,
+    revenueMonth: totalRev,
+    conversionRate: 14.8,
     csat: 4.9,
-    activeApps: 12,
-    newLeadsToday: 8
+    activeApps: store.applications.filter(a => a.status !== "completed").length,
+    newLeadsToday: store.leads.filter(l => l.status === "new").length
   };
 
   const revenueByService = [
@@ -72,9 +89,7 @@ export default function BusinessIntelligencePage() {
     { query: "Do I need GST for online sales", hits: 84, conversion: "10%" }
   ];
 
-  const handleExportCSV = (reportType: string) => {
-    alert(`Exporting ${reportType} report... CSV spreadsheet download started.`);
-  };
+
 
   if (loading || !user) {
     return (
