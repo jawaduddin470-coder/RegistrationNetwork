@@ -3,7 +3,6 @@ import { Manrope, Inter } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/contexts/AuthContext";
 
-import RNCopilotFloating from "@/components/rn/RNCopilotFloating";
 import RNPWARegister from "@/components/rn/RNPWARegister";
 import RNPWASplash from "@/components/rn/RNPWASplash";
 import RNCROManager from "@/components/rn/RNCROManager";
@@ -50,7 +49,6 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-white dark:bg-navy-950 text-navy-950 dark:text-navy-50 font-sans selection:bg-emerald-100 selection:text-emerald-950 dark:selection:bg-emerald-900 dark:selection:text-emerald-100">
         <AuthProvider>
           {children}
-          <RNCopilotFloating />
           <RNPWARegister />
           <RNPWASplash />
           <RNCROManager />

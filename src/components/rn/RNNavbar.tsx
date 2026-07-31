@@ -224,11 +224,11 @@ export default function RNNavbar() {
             </div>
           </div>
 
-          {/* ─── DESKTOP MEGA MENU (centered relative to full navbar) ─── */}
+          {/* ─── DESKTOP MEGA MENU (floats below navbar, centered) ─── */}
           <AnimatePresence>
             {megaMenuOpen && (
               <div
-                className="hidden lg:block"
+                className="hidden lg:block absolute left-0 right-0 top-full z-50"
                 onMouseEnter={() => setMegaMenuOpen(true)}
                 onMouseLeave={() => setMegaMenuOpen(false)}
               >
