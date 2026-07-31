@@ -74,7 +74,7 @@ export default function ArticleTemplatePage({ params }: ArticlePageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-navy-950 flex flex-col">
+    <div className="min-h-screen bg-slate-50 flex flex-col">
       <RNNavbar />
 
       {/* SEO Schema.org JSON-LD Script */}
@@ -84,7 +84,7 @@ export default function ArticleTemplatePage({ params }: ArticlePageProps) {
       />
 
       {/* Breadcrumbs */}
-      <div className="bg-white dark:bg-navy-950/20 py-4 px-4 border-b border-navy-100/30 dark:border-navy-900/30">
+      <div className="bg-white py-4 px-4 border-b border-slate-200">
         <RNContainer>
           <RNBreadcrumb 
             items={[
@@ -97,13 +97,13 @@ export default function ArticleTemplatePage({ params }: ArticlePageProps) {
       </div>
 
       {/* Article Hero */}
-      <section className="py-12 md:py-16 bg-white dark:bg-navy-950/20 px-4 border-b border-navy-100/50 dark:border-navy-900/30">
+      <section className="py-12 md:py-16 bg-white px-4 border-b border-slate-200">
         <RNContainer className="max-w-4xl space-y-6">
           <Link href="/knowledge" className="inline-flex items-center gap-1 text-xs text-emerald-500 hover:underline">
             <ArrowLeft className="h-4.5 w-4.5" /> Back to Knowledge Center
           </Link>
           
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-navy-950 dark:text-white font-heading leading-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 font-heading leading-tight">
             {article.title}
           </h1>
 
@@ -127,7 +127,7 @@ export default function ArticleTemplatePage({ params }: ArticlePageProps) {
                 <a 
                   key={idx} 
                   href={`#${item.id}`}
-                  className="block text-xs text-slate-400 hover:text-emerald-500 transition-premium"
+                  className="block text-xs text-slate-400 hover:text-emerald-500 transition-all"
                 >
                   {item.text}
                 </a>
@@ -138,41 +138,41 @@ export default function ArticleTemplatePage({ params }: ArticlePageProps) {
           {/* Center Column: Formatted Article Content */}
           <div className="lg:col-span-6 space-y-8">
             <article 
-              className="prose prose-slate dark:prose-invert max-w-none text-xs md:text-sm text-slate-400 leading-relaxed space-y-6 font-sans"
+              className="prose prose-slate max-w-none text-xs md:text-sm text-slate-500 leading-relaxed space-y-6 font-sans"
               dangerouslySetInnerHTML={{ __html: article.content }}
             />
 
             {/* Author Profile Bio card */}
             {author && (
-              <div className="border-t border-slate-100 dark:border-navy-900 pt-8 mt-12 flex gap-4 items-start">
+              <div className="border-t border-slate-100 pt-8 mt-12 flex gap-4 items-start">
                 <img 
                   src={author.photo} 
                   alt={author.name}
-                  className="h-12 w-12 rounded-full object-cover border border-navy-100 dark:border-navy-800"
+                  className="h-12 w-12 rounded-full object-cover border border-slate-200"
                 />
                 <div>
-                  <h4 className="text-xs font-bold text-navy-950 dark:text-white font-heading">Written by {author.name}</h4>
+                  <h4 className="text-xs font-bold text-slate-900 font-heading">Written by {author.name}</h4>
                   <p className="text-[10px] text-slate-400 mt-1 leading-relaxed">{author.bio}</p>
                 </div>
               </div>
             )}
 
             {/* Structured FAQ accordion */}
-            <div className="border-t border-slate-100 dark:border-navy-900 pt-12 mt-12 space-y-6">
-              <h3 className="text-sm font-bold text-navy-950 dark:text-white font-heading">Filing FAQ Reference</h3>
+            <div className="border-t border-slate-100 pt-12 mt-12 space-y-6">
+              <h3 className="text-sm font-bold text-slate-900 font-heading">Filing FAQ Reference</h3>
               <div className="space-y-4">
                 {mockFaqs.map((faq, idx) => (
                   <div key={idx} className="space-y-2">
-                    <h4 className="text-xs font-bold text-navy-950 dark:text-white font-heading">Q: {faq.question}</h4>
-                    <p className="text-xs text-slate-400 leading-relaxed font-sans">{faq.answer}</p>
+                    <h4 className="text-xs font-bold text-slate-900 font-heading">Q: {faq.question}</h4>
+                    <p className="text-xs text-slate-500 leading-relaxed font-sans">{faq.answer}</p>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Comments Form placeholder */}
-            <div className="border-t border-slate-100 dark:border-navy-900 pt-12 mt-12 space-y-6">
-              <h3 className="text-sm font-bold text-navy-950 dark:text-white font-heading">Discussion</h3>
+            {/* Comments Form */}
+            <div className="border-t border-slate-100 pt-12 mt-12 space-y-6">
+              <h3 className="text-sm font-bold text-slate-900 font-heading">Discussion</h3>
               
               <form onSubmit={handleAddComment} className="space-y-3">
                 <textarea
@@ -181,7 +181,7 @@ export default function ArticleTemplatePage({ params }: ArticlePageProps) {
                   placeholder="Share your thoughts or questions about this guide..."
                   value={commentText}
                   onChange={(e) => setCommentText(e.target.value)}
-                  className="w-full rounded-xl border border-navy-200 bg-white px-4 py-2.5 text-xs text-navy-950 focus:outline-none focus:border-emerald-500 dark:border-navy-800 dark:bg-navy-950 dark:text-white"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-emerald-500"
                 />
                 <RNButton type="submit" variant="emerald" className="text-xs font-bold uppercase tracking-wider">
                   Post Comment
@@ -191,9 +191,9 @@ export default function ArticleTemplatePage({ params }: ArticlePageProps) {
               {commentsList.length > 0 && (
                 <div className="space-y-3 pt-4">
                   {commentsList.map((c, idx) => (
-                    <div key={idx} className="p-3 bg-white border border-navy-100 dark:bg-navy-950/20 dark:border-navy-900 rounded-xl text-xs">
+                    <div key={idx} className="p-3 bg-white border border-slate-100 rounded-xl text-xs">
                       <span className="block text-[8px] text-slate-400 font-bold uppercase mb-1">Anonymous Founder</span>
-                      <p className="text-slate-400">{c}</p>
+                      <p className="text-slate-500">{c}</p>
                     </div>
                   ))}
                 </div>
@@ -206,25 +206,25 @@ export default function ArticleTemplatePage({ params }: ArticlePageProps) {
             
             {/* Download checklist card */}
             <RNCard hoverEffect={false} className="p-5 space-y-4">
-              <h4 className="font-bold text-xs text-navy-950 dark:text-white uppercase tracking-wider">Filing Templates</h4>
-              <p className="text-[10px] text-slate-400 leading-relaxed">
+              <h4 className="font-bold text-xs text-slate-900 uppercase tracking-wider">Filing Templates</h4>
+              <p className="text-[10px] text-slate-500 leading-relaxed">
                 Download verified Excel and PDF checklist logs.
               </p>
               <button 
                 onClick={() => alert("Downloading checklist...")}
-                className="w-full flex items-center justify-center gap-1.5 rounded-lg bg-emerald-500 text-navy-950 text-[10px] font-bold py-2 cursor-pointer transition-premium"
+                className="w-full flex items-center justify-center gap-1.5 rounded-lg bg-emerald-500 text-slate-950 text-[10px] font-bold py-2 cursor-pointer transition-all hover:bg-emerald-600"
               >
                 <Download className="h-3.5 w-3.5" /> Download Checklist
               </button>
             </RNCard>
 
             {/* Call to action */}
-            <RNCard hoverEffect={false} className="p-5 bg-navy-950 text-white border border-slate-800 space-y-4">
+            <RNCard hoverEffect={false} className="p-5 bg-slate-900 text-white border border-slate-800 space-y-4">
               <h4 className="font-bold text-xs uppercase tracking-wider">Need filing help?</h4>
               <p className="text-[10px] text-slate-400 leading-relaxed">
                 Connect with our Legal Officers to incorporate companies or file GST returns.
               </p>
-              <Link href="/auth/login" className="block text-center rounded-lg bg-emerald-500 text-navy-950 text-[10px] font-bold py-2 transition-premium">
+              <Link href="/book-consultation" className="block text-center rounded-lg bg-emerald-500 text-slate-950 text-[10px] font-bold py-2 transition-all hover:bg-emerald-600">
                 Book Consultation
               </Link>
             </RNCard>
@@ -234,7 +234,7 @@ export default function ArticleTemplatePage({ params }: ArticlePageProps) {
 
       {/* Related Articles segment */}
       {relatedArticles.length > 0 && (
-        <section className="py-16 px-4 bg-slate-50 dark:bg-navy-950 border-t border-navy-100/50 dark:border-navy-900/30">
+        <section className="py-16 px-4 bg-slate-50 border-t border-slate-200">
           <RNContainer>
             <div className="mb-8">
               <h3 className="text-xs font-bold uppercase tracking-widest text-slate-400">Related Articles</h3>
@@ -243,10 +243,10 @@ export default function ArticleTemplatePage({ params }: ArticlePageProps) {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {relatedArticles.map((rel) => (
                 <RNCard key={rel.id} className="p-5 flex flex-col justify-between min-h-[140px]">
-                  <h4 className="text-xs font-bold text-navy-950 dark:text-white font-heading hover:text-emerald-500 transition-premium">
+                  <h4 className="text-xs font-bold text-slate-900 font-heading hover:text-emerald-500 transition-all">
                     <Link href={`/knowledge/${rel.slug}`}>{rel.title}</Link>
                   </h4>
-                  <div className="border-t border-slate-50 dark:border-navy-900/50 pt-3 mt-4 flex justify-end">
+                  <div className="border-t border-slate-100 pt-3 mt-4 flex justify-end">
                     <Link href={`/knowledge/${rel.slug}`} className="text-xs font-bold text-emerald-500 flex items-center gap-1">
                       Read Guide <ArrowRight className="h-3.5 w-3.5" />
                     </Link>

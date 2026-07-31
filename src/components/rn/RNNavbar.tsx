@@ -142,13 +142,6 @@ export default function RNNavbar() {
                           />
                         )}
                       </button>
-
-                      {/* Mega Menu Dropdown */}
-                      <AnimatePresence>
-                        {megaMenuOpen && (
-                          <RNMegaMenu onItemClick={() => setMegaMenuOpen(false)} />
-                        )}
-                      </AnimatePresence>
                     </div>
                   );
                 }
@@ -230,6 +223,19 @@ export default function RNNavbar() {
               </button>
             </div>
           </div>
+
+          {/* ─── DESKTOP MEGA MENU (centered relative to full navbar) ─── */}
+          <AnimatePresence>
+            {megaMenuOpen && (
+              <div
+                className="hidden lg:block"
+                onMouseEnter={() => setMegaMenuOpen(true)}
+                onMouseLeave={() => setMegaMenuOpen(false)}
+              >
+                <RNMegaMenu onItemClick={() => setMegaMenuOpen(false)} />
+              </div>
+            )}
+          </AnimatePresence>
 
           {/* ─── MOBILE DRAWER MENU ───────────────────────────────────── */}
           <AnimatePresence>

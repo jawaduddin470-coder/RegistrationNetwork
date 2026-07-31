@@ -40,19 +40,19 @@ export default function KnowledgeCenterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-navy-950 flex flex-col">
+    <div className="min-h-screen bg-slate-50 flex flex-col">
       <RNNavbar />
 
       {/* Hero Header */}
-      <section className="py-16 md:py-24 bg-gradient-to-b from-white to-slate-50 dark:from-navy-950 dark:to-navy-950/60 px-4 border-b border-navy-100/50 dark:border-navy-900/30">
+      <section className="py-16 md:py-24 bg-gradient-to-b from-white to-slate-50 px-4 border-b border-slate-200">
         <RNContainer className="text-center space-y-6 max-w-3xl">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900/30 px-4 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-            <Sparkles className="h-3.5 w-3.5" /> India's Business Learning Hub
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-100 px-4 py-1 text-xs font-semibold text-emerald-600">
+            <Sparkles className="h-3.5 w-3.5" /> India&apos;s Business Learning Hub
           </span>
-          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl lg:text-6xl text-navy-950 dark:text-white font-heading">
+          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl lg:text-6xl text-slate-900 font-heading">
             Knowledge to grow <span className="text-emerald-500">your startup.</span>
           </h1>
-          <p className="text-xs md:text-sm text-slate-400 max-w-xl mx-auto leading-relaxed">
+          <p className="text-xs md:text-sm text-slate-500 max-w-xl mx-auto leading-relaxed">
             Search our collection of legal compliance SOPs, GST monthly audit checklists, and corporate trademark classification templates.
           </p>
 
@@ -64,7 +64,7 @@ export default function KnowledgeCenterPage() {
               placeholder="Search compliance guides (e.g. SPICe+, GSTR-2B)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-2xl border border-navy-200 bg-white pl-12 pr-4 py-3.5 text-xs md:text-sm text-navy-950 focus:border-emerald-500 focus:outline-none dark:border-navy-800 dark:bg-navy-950 dark:text-white shadow-lg shadow-navy-100/10"
+              className="w-full rounded-2xl border border-slate-200 bg-white pl-12 pr-4 py-3.5 text-xs md:text-sm text-slate-900 focus:border-emerald-500 focus:outline-none shadow-lg shadow-slate-100/50"
             />
           </div>
         </RNContainer>
@@ -78,17 +78,17 @@ export default function KnowledgeCenterPage() {
               <h3 className="text-xs font-bold uppercase tracking-widest text-slate-400">Featured Article</h3>
             </div>
             
-            <RNCard hoverEffect={false} className="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white border border-navy-100 dark:border-navy-900 dark:bg-navy-950/40 glass-effect">
+            <RNCard hoverEffect={false} className="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white border border-slate-200">
               <div className="lg:col-span-7 space-y-4">
-                <span className="inline-flex rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider">
+                <span className="inline-flex rounded-lg bg-emerald-50 text-emerald-600 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider">
                   Featured
                 </span>
                 
-                <h2 className="text-lg md:text-2xl font-black text-navy-950 dark:text-white font-heading hover:text-emerald-500 transition-premium">
+                <h2 className="text-lg md:text-2xl font-black text-slate-900 font-heading hover:text-emerald-500 transition-all">
                   <Link href={`/knowledge/${featuredArticle.slug}`}>{featuredArticle.title}</Link>
                 </h2>
                 
-                <p className="text-xs text-slate-400 leading-relaxed font-sans max-w-xl">
+                <p className="text-xs text-slate-500 leading-relaxed font-sans max-w-xl">
                   {featuredArticle.summary}
                 </p>
 
@@ -111,17 +111,17 @@ export default function KnowledgeCenterPage() {
       )}
 
       {/* Latest Articles Index Grid */}
-      <section className="py-16 px-4 bg-slate-50 dark:bg-navy-950">
+      <section className="py-16 px-4 bg-slate-50">
         <RNContainer>
           
           {/* Category tabs */}
-          <div className="flex flex-wrap gap-2 mb-12 border-b border-navy-100 dark:border-navy-900 pb-8">
+          <div className="flex flex-wrap gap-2 mb-12 border-b border-slate-200 pb-8">
             <button
               onClick={() => setActiveCategory("all")}
-              className={`rounded-xl px-4 py-2 text-xs font-bold transition-premium cursor-pointer ${
+              className={`rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
                 activeCategory === "all"
-                  ? "bg-emerald-500 text-navy-950"
-                  : "bg-white border border-navy-100 text-slate-500 hover:border-emerald-500/30"
+                  ? "bg-emerald-500 text-slate-950"
+                  : "bg-white border border-slate-200 text-slate-500 hover:border-emerald-500/30"
               }`}
             >
               All Topics
@@ -130,10 +130,10 @@ export default function KnowledgeCenterPage() {
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`rounded-xl px-4 py-2 text-xs font-bold transition-premium cursor-pointer ${
+                className={`rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
                   activeCategory === cat.id
-                    ? "bg-emerald-500 text-navy-950"
-                    : "bg-white border border-navy-100 text-slate-500 hover:border-emerald-500/30"
+                    ? "bg-emerald-500 text-slate-950"
+                    : "bg-white border border-slate-200 text-slate-500 hover:border-emerald-500/30"
                 }`}
               >
                 {cat.name}
@@ -153,18 +153,18 @@ export default function KnowledgeCenterPage() {
                     </div>
 
                     <div>
-                      <h3 className="text-sm font-black text-navy-950 dark:text-white font-heading hover:text-emerald-500 transition-premium">
+                      <h3 className="text-sm font-black text-slate-900 font-heading hover:text-emerald-500 transition-all">
                         <Link href={`/knowledge/${post.slug}`}>{post.title}</Link>
                       </h3>
-                      <p className="mt-2 text-[11px] text-slate-400 leading-relaxed line-clamp-3 font-sans">
+                      <p className="mt-2 text-[11px] text-slate-500 leading-relaxed line-clamp-3 font-sans">
                         {post.summary}
                       </p>
                     </div>
                   </div>
 
-                  <div className="border-t border-slate-50 dark:border-navy-900/50 pt-4 mt-6 flex justify-end">
+                  <div className="border-t border-slate-100 pt-4 mt-6 flex justify-end">
                     <Link href={`/knowledge/${post.slug}`} className="group text-xs font-bold text-emerald-500 hover:text-emerald-600 flex items-center gap-1">
-                      Read Guide <ArrowRight className="h-3.5 w-3.5 transition-premium group-hover:translate-x-0.5" />
+                      Read Guide <ArrowRight className="h-3.5 w-3.5 transition-all group-hover:translate-x-0.5" />
                     </Link>
                   </div>
                 </RNCard>
@@ -180,7 +180,7 @@ export default function KnowledgeCenterPage() {
       </section>
 
       {/* Downloads Corner */}
-      <section className="py-24 px-4 bg-white dark:bg-navy-950/20 border-y border-navy-100/50 dark:border-navy-900/30">
+      <section className="py-24 px-4 bg-white border-y border-slate-200">
         <RNContainer>
           <RNSectionTitle
             subtitle="Download Center"
@@ -197,13 +197,13 @@ export default function KnowledgeCenterPage() {
                     <span className="font-bold uppercase">{dl.fileType}</span>
                     <span>{dl.fileSize}</span>
                   </div>
-                  <h4 className="text-xs font-bold text-navy-950 dark:text-white font-heading">{dl.title}</h4>
-                  <p className="text-[10px] text-slate-400 leading-relaxed font-sans">{dl.description}</p>
+                  <h4 className="text-xs font-bold text-slate-900 font-heading">{dl.title}</h4>
+                  <p className="text-[10px] text-slate-500 leading-relaxed font-sans">{dl.description}</p>
                 </div>
-                <div className="border-t border-slate-50 dark:border-navy-900/50 pt-3 mt-4">
+                <div className="border-t border-slate-100 pt-3 mt-4">
                   <button 
                     onClick={() => alert(`Starting download of ${dl.title}...`)}
-                    className="w-full flex items-center justify-center gap-1.5 rounded-lg border border-navy-200 hover:bg-slate-50 dark:border-navy-800 dark:hover:bg-navy-900/50 text-[10px] font-bold text-navy-950 dark:text-white py-2 cursor-pointer transition-premium"
+                    className="w-full flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-[10px] font-bold text-slate-900 py-2 cursor-pointer transition-all"
                   >
                     <Download className="h-3.5 w-3.5" /> Download Resource
                   </button>
@@ -215,7 +215,7 @@ export default function KnowledgeCenterPage() {
       </section>
 
       {/* FAQ desk accordion */}
-      <section className="py-24 px-4 bg-slate-50 dark:bg-navy-950">
+      <section className="py-24 px-4 bg-slate-50">
         <RNContainer className="max-w-2xl space-y-8">
           <RNSectionTitle
             subtitle="FAQ Helpdesk"
@@ -229,11 +229,11 @@ export default function KnowledgeCenterPage() {
       </section>
 
       {/* Newsletter signup */}
-      <section className="py-20 px-4 bg-white dark:bg-navy-950/20 border-t border-navy-100/50 dark:border-navy-900/30">
+      <section className="py-20 px-4 bg-white border-t border-slate-200">
         <RNContainer className="max-w-md text-center space-y-6">
           <div className="space-y-2">
-            <h3 className="text-xl font-bold font-heading text-navy-950 dark:text-white">Subscribe to Regulatory Briefs</h3>
-            <p className="text-xs text-slate-400 max-w-sm mx-auto leading-relaxed">
+            <h3 className="text-xl font-bold font-heading text-slate-900">Subscribe to Regulatory Briefs</h3>
+            <p className="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
               Acquire weekly reports on MCA ROC statutory amendments and new GST policy notifications.
             </p>
           </div>
@@ -248,7 +248,7 @@ export default function KnowledgeCenterPage() {
                 placeholder="founder@spacex-india.co"
                 value={newsletterEmail}
                 onChange={(e) => setNewsletterEmail(e.target.value)}
-                className="flex-grow rounded-xl border border-navy-200 bg-white px-4 py-2.5 text-xs text-navy-950 focus:outline-none focus:border-emerald-500 dark:border-navy-800 dark:bg-navy-950 dark:text-white"
+                className="flex-grow rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-emerald-500"
               />
               <RNButton type="submit" variant="emerald" className="text-xs font-bold uppercase tracking-wider">
                 Subscribe
