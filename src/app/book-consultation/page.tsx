@@ -21,6 +21,7 @@ import {
 import RNNavbar from "@/components/rn/RNNavbar";
 import RNFooter from "@/components/rn/RNFooter";
 import RNButton from "@/components/rn/RNButton";
+import { submitConsultationToFirestore } from "@/lib/firebaseServices";
 
 const SERVICE_OPTIONS = [
   "General CA & Legal Consultation",
@@ -65,7 +66,7 @@ export default function BookConsultationPage() {
   // Get today's date formatted as YYYY-MM-DD for min date attribute
   const todayStr = new Date().toISOString().split("T")[0];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg("");
 
@@ -83,6 +84,21 @@ export default function BookConsultationPage() {
     }
 
     setIsSubmitting(true);
+
+    try {
+      await submitConsultationToFirestore({
+        fullName,
+        phone,
+        email,
+        companyName,
+        service,
+        date,
+        timeSlot,
+        notes
+      });
+    } catch (err) {
+      console.warn("Firestore consultation submission fallback:", err);
+    }
 
     setTimeout(() => {
       setIsSubmitting(false);

@@ -74,8 +74,6 @@ export default function AdminDashboardPage() {
     slug: "",
     categoryId: "business-registration",
     description: "",
-    price: 4999,
-    govtFees: 1500,
     processingTime: "5-7 Business Days"
   });
 
@@ -720,7 +718,7 @@ export default function AdminDashboardPage() {
               <div className="flex justify-between items-center">
                 <div>
                   <h2 className="text-lg font-black text-navy-950 dark:text-white font-heading">Services Directory CMS</h2>
-                  <p className="text-xs text-slate-400 mt-0.5">Add, edit pricing, or remove statutory filing services dynamically in real-time.</p>
+                  <p className="text-xs text-slate-400 mt-0.5">Manage statutory filing services, timeline specifications, and service categories in real-time.</p>
                 </div>
                 <button
                   onClick={() => setShowAddServiceModal(true)}
@@ -738,19 +736,14 @@ export default function AdminDashboardPage() {
                       <p className="text-[10px] text-slate-500">Slug: {service.slug} | Timeline: {service.processingTime}</p>
                     </div>
 
-                    <div className="flex items-center gap-6">
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-xs text-slate-500 font-bold">Price (₹):</span>
-                        <input
-                          type="number"
-                          value={service.pricingPlans?.[0]?.price || 4999}
-                          onChange={(e) => store.updateServicePrice(service.id, Number(e.target.value))}
-                          className="w-24 rounded-lg border border-slate-300 px-2 py-1 text-xs font-black text-slate-900"
-                        />
-                      </div>
+                    <div className="flex items-center gap-4">
+                      <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full uppercase">
+                        {service.categoryId || "Active"}
+                      </span>
                       <button
                         onClick={() => store.deleteService(service.id)}
                         className="text-red-500 hover:text-red-700 transition-all cursor-pointer p-1"
+                        title="Delete Service"
                       >
                         <Trash className="h-4 w-4" />
                       </button>
@@ -956,6 +949,146 @@ export default function AdminDashboardPage() {
             </div>
           )}
 
+          {/* TAB: CATEGORIES CMS */}
+          {activeTab === "categories-cms" && (
+            <div className="space-y-6">
+              <div className="flex justify-between items-center">
+                <div>
+                  <h2 className="text-lg font-black text-navy-950 dark:text-white font-heading">Service Categories CMS</h2>
+                  <p className="text-xs text-slate-400 mt-0.5">Manage service categories, descriptions, and icon mappings synced with Firebase.</p>
+                </div>
+                <button
+                  onClick={() => {
+                    const name = prompt("Enter Category Name:");
+                    const slug = name ? name.toLowerCase().replace(/\s+/g, "-") : "";
+                    if (name) store.addCategory({ name, slug, description: "Category for startup filing services" });
+                  }}
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 text-navy-950 text-xs font-black uppercase hover:bg-emerald-400 transition-all cursor-pointer"
+                >
+                  <Plus className="h-4 w-4" /> Add Category
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {store.categories.map((cat) => (
+                  <RNCard key={cat.id || cat.slug} hoverEffect={false} className="p-5 flex justify-between items-center border border-slate-200">
+                    <div>
+                      <h4 className="text-xs font-bold text-slate-900 font-heading">{cat.name}</h4>
+                      <p className="text-[10px] text-slate-500">Slug: {cat.slug}</p>
+                    </div>
+                    <button
+                      onClick={() => store.deleteCategory(cat.id || cat.slug)}
+                      className="text-red-500 hover:text-red-700 p-1 cursor-pointer"
+                      title="Delete Category"
+                    >
+                      <Trash className="h-4 w-4" />
+                    </button>
+                  </RNCard>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* TAB: TESTIMONIALS CMS */}
+          {activeTab === "testimonials-cms" && (
+            <div className="space-y-6">
+              <div className="flex justify-between items-center">
+                <div>
+                  <h2 className="text-lg font-black text-navy-950 dark:text-white font-heading">Customer Testimonials CMS</h2>
+                  <p className="text-xs text-slate-400 mt-0.5">Review, approve, or reject customer feedback displayed on the public landing page.</p>
+                </div>
+                <button
+                  onClick={() => {
+                    const name = prompt("Customer Name:");
+                    const company = name ? prompt("Company Name:") : null;
+                    const quote = company ? prompt("Review Quote:") : null;
+                    if (name && company && quote) {
+                      store.addTestimonial({
+                        name,
+                        company,
+                        rating: 5,
+                        quote,
+                        service: "Private Limited Company",
+                        featured: true,
+                        status: "approved"
+                      });
+                    }
+                  }}
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 text-navy-950 text-xs font-black uppercase hover:bg-emerald-400 transition-all cursor-pointer"
+                >
+                  <Plus className="h-4 w-4" /> Add Testimonial
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {store.testimonials.map((item) => (
+                  <RNCard key={item.id} className="p-6 space-y-3 border border-slate-200">
+                    <div className="flex justify-between items-center">
+                      <RNBadge variant={item.status === "approved" ? "emerald" : "warning"}>{item.status}</RNBadge>
+                      <div className="flex gap-2">
+                        {item.status !== "approved" && (
+                          <button onClick={() => store.updateTestimonialStatus(item.id, "approved")} className="text-[10px] font-bold text-emerald-600">Approve</button>
+                        )}
+                        <button onClick={() => store.deleteTestimonial(item.id)} className="text-red-500 p-1"><Trash className="h-3.5 w-3.5" /></button>
+                      </div>
+                    </div>
+                    <p className="text-xs text-slate-700 italic">&ldquo;{item.quote}&rdquo;</p>
+                    <div className="pt-2 border-t border-slate-100 flex justify-between items-center text-[10px] text-slate-500 font-bold">
+                      <span>{item.name} • {item.company}</span>
+                      <span className="text-amber-500">⭐ {item.rating}/5</span>
+                    </div>
+                  </RNCard>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* TAB: FAQS CMS */}
+          {activeTab === "faqs-cms" && (
+            <div className="space-y-6">
+              <div className="flex justify-between items-center">
+                <div>
+                  <h2 className="text-lg font-black text-navy-950 dark:text-white font-heading">Knowledge Base FAQs CMS</h2>
+                  <p className="text-xs text-slate-400 mt-0.5">Manage frequently asked questions, answers, and tags synced with Firebase in real-time.</p>
+                </div>
+                <button
+                  onClick={() => {
+                    const q = prompt("Question:");
+                    const a = q ? prompt("Answer:") : null;
+                    if (q && a) {
+                      store.addFAQ({
+                        question: q,
+                        answer: a,
+                        category: "General",
+                        priority: 1,
+                        visible: true,
+                        tags: ["faq", "help"]
+                      });
+                    }
+                  }}
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 text-navy-950 text-xs font-black uppercase hover:bg-emerald-400 transition-all cursor-pointer"
+                >
+                  <Plus className="h-4 w-4" /> Add FAQ
+                </button>
+              </div>
+
+              <div className="space-y-4">
+                {store.faqs.map((faq) => (
+                  <RNCard key={faq.id} hoverEffect={false} className="p-5 space-y-2 border border-slate-200">
+                    <div className="flex justify-between items-start">
+                      <h4 className="text-xs font-bold text-slate-900 font-heading">Q: {faq.question}</h4>
+                      <button onClick={() => store.deleteFAQ(faq.id)} className="text-red-500 hover:text-red-700 p-1"><Trash className="h-4 w-4" /></button>
+                    </div>
+                    <p className="text-xs text-slate-600 font-sans">A: {faq.answer}</p>
+                    <div className="pt-2 flex items-center gap-2 text-[9px] font-bold text-slate-400 uppercase">
+                      <span>Category: {faq.category}</span>
+                    </div>
+                  </RNCard>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* TAB 14: ROLES */}
           {activeTab === "roles" && (
             <div className="space-y-6">
@@ -1001,19 +1134,27 @@ export default function AdminDashboardPage() {
             <div className="max-w-3xl space-y-6">
               <div>
                 <h2 className="text-lg font-black text-navy-950 dark:text-white font-heading">Official Business & Integration Settings</h2>
-                <p className="text-xs text-slate-400 mt-0.5">Official company credentials, Masab Tank Hyderabad address, and SMTP configurations.</p>
+                <p className="text-xs text-slate-400 mt-0.5">Manage official company credentials, support contacts, address details, and system toggles.</p>
               </div>
 
               <RNCard hoverEffect={false} className="p-8 space-y-6 border border-slate-200">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <RNInput label="Company Name" value={store.settings.companyName} disabled />
-                  <RNInput label="Founder & CEO" value={store.settings.founderName} disabled />
-                  <RNInput label="Official Email" value={store.settings.officialEmail} disabled />
-                  <RNInput label="Official Phone / WhatsApp" value={store.settings.officialPhone} disabled />
+                  <RNInput label="Company Name" value={store.settings.companyName} onChange={(e) => store.updateSettings({ ...store.settings, companyName: e.target.value })} />
+                  <RNInput label="Founder & CEO" value={store.settings.founderName} onChange={(e) => store.updateSettings({ ...store.settings, founderName: e.target.value })} />
+                  <RNInput label="Official Email" value={store.settings.officialEmail} onChange={(e) => store.updateSettings({ ...store.settings, officialEmail: e.target.value })} />
+                  <RNInput label="Official Phone / WhatsApp" value={store.settings.officialPhone} onChange={(e) => store.updateSettings({ ...store.settings, officialPhone: e.target.value, whatsappPhone: e.target.value })} />
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">Official Address</label>
-                  <textarea rows={2} value={store.settings.address} disabled className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-900" />
+                  <textarea rows={2} value={store.settings.address} onChange={(e) => store.updateSettings({ ...store.settings, address: e.target.value })} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:outline-none focus:border-emerald-500" />
+                </div>
+                <div className="flex justify-end pt-2">
+                  <button 
+                    onClick={() => alert("Settings saved and synced to Firebase in real-time!")}
+                    className="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs uppercase cursor-pointer transition-all"
+                  >
+                    Save Platform Settings
+                  </button>
                 </div>
               </RNCard>
             </div>
@@ -1154,14 +1295,13 @@ export default function AdminDashboardPage() {
                 categoryId: newServiceForm.categoryId,
                 description: newServiceForm.description,
                 processingTime: newServiceForm.processingTime,
-                pricingPlans: [{ name: "Standard Pack", price: Number(newServiceForm.price), features: ["Portal filing", "DSC issuance"] }],
                 active: true
               });
               setShowAddServiceModal(false);
             }} className="space-y-4">
               <RNInput label="Service Title" required placeholder="e.g. ONDC Seller Registration" value={newServiceForm.title} onChange={(e) => setNewServiceForm({ ...newServiceForm, title: e.target.value })} />
               <RNInput label="URL Slug" required placeholder="e.g. ondc-setup" value={newServiceForm.slug} onChange={(e) => setNewServiceForm({ ...newServiceForm, slug: e.target.value })} />
-              <RNInput label="Price (₹)" required type="number" value={newServiceForm.price} onChange={(e) => setNewServiceForm({ ...newServiceForm, price: Number(e.target.value) })} />
+              <RNInput label="Processing Timeline" required placeholder="e.g. 3-5 Business Days" value={newServiceForm.processingTime} onChange={(e) => setNewServiceForm({ ...newServiceForm, processingTime: e.target.value })} />
               <button type="submit" className="w-full py-2.5 rounded-xl bg-emerald-500 text-navy-950 font-black text-xs uppercase cursor-pointer">
                 Publish Service
               </button>
@@ -1170,7 +1310,40 @@ export default function AdminDashboardPage() {
         </div>
       )}
 
-      {/* ─── MODAL: AI Business Assistant Drawer ─────────────────────────── */}
+      {/* ─── MODAL: Add Blog Article ──────────────────────────────────────── */}
+      {showAddBlogModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/60 backdrop-blur-sm p-4">
+          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl border border-slate-200 space-y-4">
+            <div className="flex justify-between items-center border-b pb-4">
+              <h3 className="text-base font-black text-slate-900 font-heading">Publish Editorial Guide</h3>
+              <button onClick={() => setShowAddBlogModal(false)} className="text-slate-400 hover:text-slate-700"><X className="h-5 w-5" /></button>
+            </div>
+            <form onSubmit={(e) => {
+              e.preventDefault();
+              store.addBlog({
+                title: newBlogForm.title,
+                slug: newBlogForm.slug || newBlogForm.title.toLowerCase().replace(/\s+/g, "-"),
+                author: newBlogForm.author,
+                category: newBlogForm.category,
+                summary: newBlogForm.summary,
+                status: newBlogForm.status,
+                readTime: "5 min read"
+              });
+              setShowAddBlogModal(false);
+            }} className="space-y-4">
+              <RNInput label="Article Title" required placeholder="e.g. MCA Annual ROC Filing SOP 2026" value={newBlogForm.title} onChange={(e) => setNewBlogForm({ ...newBlogForm, title: e.target.value })} />
+              <RNInput label="Author" required value={newBlogForm.author} onChange={(e) => setNewBlogForm({ ...newBlogForm, author: e.target.value })} />
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Executive Summary</label>
+                <textarea rows={3} required placeholder="Brief summary for legal guidelines..." value={newBlogForm.summary} onChange={(e) => setNewBlogForm({ ...newBlogForm, summary: e.target.value })} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-500" />
+              </div>
+              <button type="submit" className="w-full py-2.5 rounded-xl bg-emerald-500 text-navy-950 font-black text-xs uppercase cursor-pointer">
+                Publish to Live Site
+              </button>
+            </form>
+          </motion.div>
+        </div>
+      )}
       <AnimatePresence>
         {showAiDrawer && (
           <div className="fixed inset-0 z-50 flex justify-end">

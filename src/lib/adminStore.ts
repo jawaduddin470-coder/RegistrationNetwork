@@ -1,6 +1,19 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { 
+  collection, 
+  doc, 
+  setDoc, 
+  addDoc, 
+  updateDoc, 
+  deleteDoc, 
+  onSnapshot, 
+  query, 
+  orderBy, 
+  getDocs 
+} from "firebase/firestore";
+import { db } from "@/firebase/config";
 import { STATIC_SERVICES, STATIC_CATEGORIES } from "@/config/services";
 
 // Data Interfaces
@@ -49,8 +62,8 @@ export interface Application {
   currentStage: string;
   progress: number;
   assignedExecutive: string;
-  govtFees: number;
-  serviceFees: number;
+  govtFees?: number;
+  serviceFees?: number;
   submittedDate: string;
   lastUpdated: string;
   remarks?: string;
@@ -193,7 +206,7 @@ export interface SystemSettings {
   twoFactorAuth: boolean;
 }
 
-// Initial Seed Data
+// Initial Seed Data for Firebase
 const INITIAL_LEADS: Lead[] = [
   {
     id: "lead-101",
@@ -236,20 +249,6 @@ const INITIAL_LEADS: Lead[] = [
     assignedExecutive: "Rahul Verma",
     status: "qualified",
     notes: ["Draft Partnership Deed pending customer review."]
-  },
-  {
-    id: "lead-104",
-    name: "Priya Reddy",
-    phone: "+91 9988776655",
-    email: "priya@reddycreatives.com",
-    businessName: "Reddy Creative Studio",
-    service: "Trademark Registration",
-    source: "WhatsApp",
-    createdDate: "Yesterday, 02:10 PM",
-    priority: "Low",
-    assignedExecutive: "Unassigned",
-    status: "new",
-    notes: ["Inquired about Class 35 Trademark filing."]
   }
 ];
 
@@ -298,48 +297,43 @@ const INITIAL_APPLICATIONS: Application[] = [
     serviceName: "Private Limited Company Incorporation",
     serviceSlug: "private-limited-company",
     status: "mca_filing",
-    currentStage: "SPICe+ Part B Submitted to MCA",
+    currentStage: "SPICe+ Part B MCA Submission",
     progress: 75,
     assignedExecutive: "Rohan Das",
-    govtFees: 2500,
-    serviceFees: 4999,
     submittedDate: "2026-07-18",
-    lastUpdated: "Today, 11:00 AM",
-    remarks: "Name SPICe+ Part A approved. Resubmitted Part B with Director DSCs.",
+    lastUpdated: "Today, 11:30 AM",
+    remarks: "MCA Name approval granted (RUN SRN: N881203). Final SPICe+ Part B uploaded.",
     documents: [
-      { id: "doc-1", name: "PAN Card - Director 1", url: "#", status: "verified" },
-      { id: "doc-2", name: "Aadhaar Card - Director 1", url: "#", status: "verified" },
-      { id: "doc-3", name: "Registered Office NOC & Utility Bill", url: "#", status: "verified" }
+      { id: "doc-1", name: "PAN Card of Director 1", url: "#", status: "verified" },
+      { id: "doc-2", name: "Aadhaar Card of Director 2", url: "#", status: "verified" },
+      { id: "doc-3", name: "Registered Address Utility Bill", url: "#", status: "verified" }
     ]
   },
   {
     id: "app-302",
-    applicationNumber: "RN-2026-8819",
+    applicationNumber: "RN-2026-8815",
     customerName: "Meera Nair",
     customerEmail: "meera@nairdesigns.in",
     customerPhone: "+91 9797979797",
     serviceName: "GST Registration",
     serviceSlug: "gst-registration",
-    status: "approved",
-    currentStage: "GSTIN Certificate Issued by Tax Portal",
+    status: "completed",
+    currentStage: "GSTIN Allotment & Certificate Download",
     progress: 100,
     assignedExecutive: "Anjali Sharma",
-    govtFees: 0,
-    serviceFees: 1499,
-    submittedDate: "2026-07-10",
-    lastUpdated: "2026-07-15",
-    remarks: "GSTIN 36BBBBB1111B1Z2 generated successfully.",
+    submittedDate: "2026-07-12",
+    lastUpdated: "2026-07-14",
+    remarks: "GSTIN Issued: 36BBBBB1111B1Z2. Registration Certificate uploaded to portal.",
     documents: [
-      { id: "doc-4", name: "Proprietor PAN & Photo", url: "#", status: "verified" },
-      { id: "doc-5", name: "Rental Agreement & Electricity Bill", url: "#", status: "verified" }
+      { id: "doc-4", name: "Rental Agreement & NOC", url: "#", status: "verified" }
     ]
   }
 ];
 
 const INITIAL_DOCUMENTS: DocumentItem[] = [
   {
-    id: "doc-item-1",
-    docName: "Director_PAN_Aarav.pdf",
+    id: "doc-101",
+    docName: "Director 1 PAN Card.pdf",
     docType: "PDF",
     customerName: "Aarav Patel",
     customerEmail: "aarav@patelenterprises.com",
@@ -350,15 +344,15 @@ const INITIAL_DOCUMENTS: DocumentItem[] = [
     version: "v1.0"
   },
   {
-    id: "doc-item-2",
-    docName: "Office_Utility_Bill.png",
-    docType: "PNG",
-    customerName: "Aarav Patel",
-    customerEmail: "aarav@patelenterprises.com",
-    serviceName: "Private Limited Company",
-    uploadedDate: "2026-07-19",
-    status: "pending",
-    fileSize: "840 KB",
+    id: "doc-102",
+    docName: "Registered Office Rental Agreement.pdf",
+    docType: "PDF",
+    customerName: "Meera Nair",
+    customerEmail: "meera@nairdesigns.in",
+    serviceName: "GST Registration",
+    uploadedDate: "2026-07-12",
+    status: "verified",
+    fileSize: "2.4 MB",
     version: "v1.1"
   }
 ];
@@ -366,27 +360,27 @@ const INITIAL_DOCUMENTS: DocumentItem[] = [
 const INITIAL_TRANSACTIONS: Transaction[] = [
   {
     id: "tx-401",
-    invoiceNumber: "INV-2026-0941",
+    invoiceNumber: "INV-RN-2026-091",
     customerName: "Aarav Patel",
     customerEmail: "aarav@patelenterprises.com",
-    serviceName: "Private Limited Company Setup",
-    amount: 7499,
-    gstAmount: 1350,
+    serviceName: "Private Limited Company Incorporation",
+    amount: 14999,
+    gstAmount: 2288,
     paymentMethod: "Razorpay",
     status: "successful",
     date: "2026-07-18"
   },
   {
     id: "tx-402",
-    invoiceNumber: "INV-2026-0932",
+    invoiceNumber: "INV-RN-2026-092",
     customerName: "Meera Nair",
     customerEmail: "meera@nairdesigns.in",
-    serviceName: "GST Registration Standard",
-    amount: 1499,
-    gstAmount: 270,
+    serviceName: "GST Registration",
+    amount: 4999,
+    gstAmount: 762,
     paymentMethod: "UPI",
     status: "successful",
-    date: "2026-07-10"
+    date: "2026-07-12"
   }
 ];
 
@@ -522,20 +516,6 @@ const INITIAL_APPOINTMENTS: Appointment[] = [
     status: "confirmed",
     meetingLink: "https://meet.google.com/rn-consult-tech",
     createdDate: "Today, 10:35 AM"
-  },
-  {
-    id: "apt-902",
-    appointmentId: "RN-APT-3013",
-    customerName: "Sanjay Kumar",
-    customerEmail: "sanjay@sktrading.in",
-    customerPhone: "+91 9822334455",
-    serviceName: "Import Export Code (IEC) Advisory",
-    date: "2026-07-26",
-    timeSlot: "02:00 PM – 03:00 PM",
-    assignedExpert: "Rahul Verma",
-    status: "pending",
-    meetingLink: "https://meet.google.com/rn-consult-iec",
-    createdDate: "Today, 08:20 AM"
   }
 ];
 
@@ -553,7 +533,7 @@ const INITIAL_TICKETS: SupportTicket[] = [
     createdDate: "Today, 09:00 AM",
     messages: [
       { sender: "Aarav Patel", message: "Hi, has our DIN allotment been approved by MCA?", timestamp: "09:00 AM", isStaff: false },
-      { sender: "Rohan Das", message: "Hello Aarav! Yes, DIN allotment is attached to SPICe+ Part B. It will be issued along with the Certificate of Incorporation.", timestamp: "09:30 AM", isStaff: true }
+      { sender: "Rohan Das", message: "Hello Aarav! Yes, DIN allotment is attached to SPICe+ Part B.", timestamp: "09:30 AM", isStaff: true }
     ]
   }
 ];
@@ -567,15 +547,6 @@ const INITIAL_AUDIT_LOGS: AuditLog[] = [
     ip: "103.15.22.4",
     date: "Today, 08:00 AM",
     category: "System"
-  },
-  {
-    id: "log-2",
-    user: "Rohan Das (Legal Officer)",
-    action: "Updated Application Stage to MCA Filing (RN-2026-8812)",
-    target: "Applications Logs",
-    ip: "103.15.22.18",
-    date: "Today, 11:00 AM",
-    category: "Applications"
   }
 ];
 
@@ -585,7 +556,7 @@ const INITIAL_SETTINGS: SystemSettings = {
   officialEmail: "registrationnetwork@gmail.com",
   officialPhone: "+91 9010588450",
   whatsappPhone: "+91 9010588450",
-  address: "Beside NMDC - Vijaya Nagar Colony Road, NMDC Colony, Venkatadri Colony, Masab Tank, Hyderabad, Telangana – 500006",
+  address: "Beside NMDC - Vijaya Nagar Colony Road, Masab Tank, Hyderabad, Telangana – 500006",
   businessHours: "10:00 AM – 9:00 PM (Monday to Saturday)",
   instagramUrl: "https://www.instagram.com/registrationnetwork.com_/",
   linkedinUrl: "https://www.linkedin.com/in/mohammed-bilal-ahmed-057bab37a",
@@ -617,148 +588,169 @@ export function useAdminDataStore() {
   const [categories, setCategories] = useState<any[]>(STATIC_CATEGORIES);
   const [isLoaded, setIsLoaded] = useState(false);
 
-  // Initialize from LocalStorage or Seed Data
+  // Firestore Realtime Synchronization via onSnapshot
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    try {
-      const savedStore = localStorage.getItem("rn_enterprise_admin_store");
-      if (savedStore) {
-        const parsed = JSON.parse(savedStore);
-        setLeads(parsed.leads || INITIAL_LEADS);
-        setCustomers(parsed.customers || INITIAL_CUSTOMERS);
-        setApplications(parsed.applications || INITIAL_APPLICATIONS);
-        setDocuments(parsed.documents || INITIAL_DOCUMENTS);
-        setTransactions(parsed.transactions || INITIAL_TRANSACTIONS);
-        setExecutives(parsed.executives || INITIAL_EXECUTIVES);
-        setBlogs(parsed.blogs || INITIAL_BLOGS);
-        setTestimonials(parsed.testimonials || INITIAL_TESTIMONIALS);
-        setFaqs(parsed.faqs || INITIAL_FAQS);
-        setAppointments(parsed.appointments || INITIAL_APPOINTMENTS);
-        setTickets(parsed.tickets || INITIAL_TICKETS);
-        setAuditLogs(parsed.auditLogs || INITIAL_AUDIT_LOGS);
-        setSettings(parsed.settings || INITIAL_SETTINGS);
-        setServices(parsed.services || STATIC_SERVICES);
-        setCategories(parsed.categories || STATIC_CATEGORIES);
-      } else {
-        setLeads(INITIAL_LEADS);
-        setCustomers(INITIAL_CUSTOMERS);
-        setApplications(INITIAL_APPLICATIONS);
-        setDocuments(INITIAL_DOCUMENTS);
-        setTransactions(INITIAL_TRANSACTIONS);
-        setExecutives(INITIAL_EXECUTIVES);
-        setBlogs(INITIAL_BLOGS);
-        setTestimonials(INITIAL_TESTIMONIALS);
-        setFaqs(INITIAL_FAQS);
-        setAppointments(INITIAL_APPOINTMENTS);
-        setTickets(INITIAL_TICKETS);
-        setAuditLogs(INITIAL_AUDIT_LOGS);
-        setSettings(INITIAL_SETTINGS);
-        setServices(STATIC_SERVICES);
-        setCategories(STATIC_CATEGORIES);
-      }
-    } catch (e) {
-      console.warn("Failed to read admin store from localStorage:", e);
-    } finally {
-      setIsLoaded(true);
-    }
+    // Helper for syncing Firestore collection
+    const syncCollection = (
+      collName: string, 
+      setter: (items: any[]) => void, 
+      initialSeed: any[]
+    ) => {
+      const collRef = collection(db, collName);
+      return onSnapshot(
+        collRef, 
+        (snapshot) => {
+          if (snapshot.empty && initialSeed && initialSeed.length > 0) {
+            // Seed initial data to Firestore if collection is empty
+            initialSeed.forEach((item) => {
+              const docId = item.id || `doc-${Date.now()}-${Math.random().toString(36).substr(2, 5)}`;
+              setDoc(doc(db, collName, docId), item).catch(console.warn);
+            });
+            setter(initialSeed);
+          } else {
+            const list: any[] = [];
+            snapshot.forEach((docSnap) => {
+              list.push({ ...docSnap.data(), id: docSnap.id });
+            });
+            setter(list);
+          }
+        }, 
+        (error) => {
+          console.warn(`Firestore onSnapshot fallback for '${collName}':`, error);
+          // Fallback to local storage or initial seed
+          try {
+            const saved = localStorage.getItem(`rn_${collName}`);
+            if (saved) setter(JSON.parse(saved));
+            else setter(initialSeed);
+          } catch (e) {
+            setter(initialSeed);
+          }
+        }
+      );
+    };
+
+    const unsubLeads = syncCollection("leads", setLeads, INITIAL_LEADS);
+    const unsubCustomers = syncCollection("customers", setCustomers, INITIAL_CUSTOMERS);
+    const unsubApplications = syncCollection("applications", setApplications, INITIAL_APPLICATIONS);
+    const unsubDocuments = syncCollection("documents", setDocuments, INITIAL_DOCUMENTS);
+    const unsubTransactions = syncCollection("transactions", setTransactions, INITIAL_TRANSACTIONS);
+    const unsubExecutives = syncCollection("executives", setExecutives, INITIAL_EXECUTIVES);
+    const unsubBlogs = syncCollection("blogs", setBlogs, INITIAL_BLOGS);
+    const unsubTestimonials = syncCollection("testimonials", setTestimonials, INITIAL_TESTIMONIALS);
+    const unsubFaqs = syncCollection("faqs", setFaqs, INITIAL_FAQS);
+    const unsubAppointments = syncCollection("appointments", setAppointments, INITIAL_APPOINTMENTS);
+    const unsubTickets = syncCollection("tickets", setTickets, INITIAL_TICKETS);
+    const unsubAuditLogs = syncCollection("audit_logs", setAuditLogs, INITIAL_AUDIT_LOGS);
+    const unsubServices = syncCollection("services", setServices, STATIC_SERVICES);
+    const unsubCategories = syncCollection("categories", setCategories, STATIC_CATEGORIES);
+
+    // Sync settings document
+    const unsubSettings = onSnapshot(
+      doc(db, "settings", "system"),
+      (docSnap) => {
+        if (docSnap.exists()) {
+          setSettings(docSnap.data() as SystemSettings);
+        } else {
+          setDoc(doc(db, "settings", "system"), INITIAL_SETTINGS).catch(console.warn);
+          setSettings(INITIAL_SETTINGS);
+        }
+      },
+      () => setSettings(INITIAL_SETTINGS)
+    );
+
+    setIsLoaded(true);
+
+    return () => {
+      unsubLeads();
+      unsubCustomers();
+      unsubApplications();
+      unsubDocuments();
+      unsubTransactions();
+      unsubExecutives();
+      unsubBlogs();
+      unsubTestimonials();
+      unsubFaqs();
+      unsubAppointments();
+      unsubTickets();
+      unsubAuditLogs();
+      unsubServices();
+      unsubCategories();
+      unsubSettings();
+    };
   }, []);
 
-  // Save to LocalStorage & Sync to Customer Dashboard Whenever State Changes
+  // Sync to local storage & customer portal key for offline responsiveness
   useEffect(() => {
     if (!isLoaded || typeof window === "undefined") return;
 
-    const dataToSave = {
-      leads,
-      customers,
-      applications,
-      documents,
-      transactions,
-      executives,
-      blogs,
-      testimonials,
-      faqs,
-      appointments,
-      tickets,
-      auditLogs,
-      settings,
-      services,
-      categories
-    };
-
-    localStorage.setItem("rn_enterprise_admin_store", JSON.stringify(dataToSave));
-
-    // Also sync applications to customer dashboard key `rn_user_applications`
     try {
       localStorage.setItem("rn_user_applications", JSON.stringify(applications));
+      localStorage.setItem("rn_leads", JSON.stringify(leads));
+      localStorage.setItem("rn_customers", JSON.stringify(customers));
+      localStorage.setItem("rn_services", JSON.stringify(services));
+      localStorage.setItem("rn_categories", JSON.stringify(categories));
     } catch (err) {
-      console.warn("Error syncing applications to customer dashboard key:", err);
+      console.warn("Error caching state to localStorage:", err);
     }
-  }, [
-    isLoaded,
-    leads,
-    customers,
-    applications,
-    documents,
-    transactions,
-    executives,
-    blogs,
-    testimonials,
-    faqs,
-    appointments,
-    tickets,
-    auditLogs,
-    settings,
-    services,
-    categories
-  ]);
+  }, [isLoaded, applications, leads, customers, services, categories]);
 
-  // Helper log generator
-  const logAuditAction = (action: string, target: string, category: AuditLog["category"]) => {
+  // Firestore Audit Logger
+  const logAuditAction = async (action: string, target: string, category: AuditLog["category"]) => {
+    const logId = `log-${Date.now()}`;
     const newLog: AuditLog = {
-      id: `log-${Date.now()}`,
+      id: logId,
       user: "Mohammed Bilal Ahmed (Founder)",
       action,
       target,
       ip: "103.15.22.4",
-      date: "Just Now",
+      date: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }),
       category
     };
-    setAuditLogs((prev) => [newLog, ...prev]);
+    try {
+      await setDoc(doc(db, "audit_logs", logId), newLog);
+    } catch (err) {
+      setAuditLogs((prev) => [newLog, ...prev]);
+    }
   };
 
-  // Mutative Operations
-  const addLead = (newLead: Omit<Lead, "id" | "createdDate">) => {
+  // Firestore CRUD Operations
+  const addLead = async (newLead: Omit<Lead, "id" | "createdDate">) => {
+    const leadId = `lead-${Date.now()}`;
     const leadObj: Lead = {
       ...newLead,
-      id: `lead-${Date.now()}`,
-      createdDate: "Just Now"
+      id: leadId,
+      createdDate: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })
     };
-    setLeads((prev) => [leadObj, ...prev]);
+    try {
+      await setDoc(doc(db, "leads", leadId), leadObj);
+    } catch (e) {
+      setLeads((prev) => [leadObj, ...prev]);
+    }
     logAuditAction(`Added new lead: ${leadObj.name}`, "Leads Desk", "Leads");
   };
 
-  const updateLeadStatus = (id: string, status: Lead["status"], assignedExecutive?: string) => {
-    setLeads((prev) =>
-      prev.map((l) =>
-        l.id === id
-          ? {
-              ...l,
-              status,
-              ...(assignedExecutive ? { assignedExecutive } : {})
-            }
-          : l
-      )
-    );
-    logAuditAction(`Updated lead status to '${status}'`, "Leads Desk", "Leads");
+  const updateLeadStatus = async (id: string, status: Lead["status"], assignedExecutive?: string) => {
+    try {
+      const updateData: any = { status };
+      if (assignedExecutive) updateData.assignedExecutive = assignedExecutive;
+      await updateDoc(doc(db, "leads", id), updateData);
+    } catch (e) {
+      setLeads((prev) =>
+        prev.map((l) => (l.id === id ? { ...l, status, ...(assignedExecutive ? { assignedExecutive } : {}) } : l))
+      );
+    }
+    logAuditAction(`Updated lead '${id}' status to '${status}'`, "Leads Desk", "Leads");
   };
 
-  const convertLeadToCustomer = (leadId: string) => {
+  const convertLeadToCustomer = async (leadId: string) => {
     const lead = leads.find((l) => l.id === leadId);
     if (!lead) return;
 
+    const customerId = `cust-${Date.now()}`;
     const newCustomer: Customer = {
-      id: `cust-${Date.now()}`,
+      id: customerId,
       name: lead.name,
       email: lead.email,
       phone: lead.phone,
@@ -772,83 +764,236 @@ export function useAdminDataStore() {
       totalSpent: 0
     };
 
-    setCustomers((prev) => [newCustomer, ...prev]);
-    updateLeadStatus(leadId, "converted");
+    try {
+      await setDoc(doc(db, "customers", customerId), newCustomer);
+      await updateDoc(doc(db, "leads", leadId), { status: "converted" });
+    } catch (e) {
+      setCustomers((prev) => [newCustomer, ...prev]);
+      updateLeadStatus(leadId, "converted");
+    }
     logAuditAction(`Converted lead '${lead.name}' to active customer record`, "Customers CRM", "Customers");
   };
 
-  const updateApplicationStage = (
+  const addCustomer = async (custData: Omit<Customer, "id">) => {
+    const custId = `cust-${Date.now()}`;
+    const custObj: Customer = { ...custData, id: custId };
+    try {
+      await setDoc(doc(db, "customers", custId), custObj);
+    } catch (e) {
+      setCustomers((prev) => [custObj, ...prev]);
+    }
+    logAuditAction(`Created new customer profile: ${custObj.name}`, "Customers CRM", "Customers");
+  };
+
+  const updateCustomer = async (id: string, updateData: Partial<Customer>) => {
+    try {
+      await updateDoc(doc(db, "customers", id), updateData);
+    } catch (e) {
+      setCustomers((prev) => prev.map((c) => (c.id === id ? { ...c, ...updateData } : c)));
+    }
+    logAuditAction(`Updated customer profile '${id}'`, "Customers CRM", "Customers");
+  };
+
+  const deleteCustomer = async (id: string) => {
+    try {
+      await deleteDoc(doc(db, "customers", id));
+    } catch (e) {
+      setCustomers((prev) => prev.filter((c) => c.id !== id));
+    }
+    logAuditAction(`Deleted customer record '${id}'`, "Customers CRM", "Customers");
+  };
+
+  const updateApplicationStage = async (
     id: string,
     status: Application["status"],
     stage: string,
     progress: number,
     remarks?: string
   ) => {
-    setApplications((prev) =>
-      prev.map((a) =>
-        a.id === id
-          ? {
-              ...a,
-              status,
-              currentStage: stage,
-              progress,
-              lastUpdated: "Just Now",
-              ...(remarks ? { remarks } : {})
-            }
-          : a
-      )
-    );
+    try {
+      const updateObj: any = {
+        status,
+        currentStage: stage,
+        progress,
+        lastUpdated: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })
+      };
+      if (remarks) updateObj.remarks = remarks;
+      await updateDoc(doc(db, "applications", id), updateObj);
+    } catch (e) {
+      setApplications((prev) =>
+        prev.map((a) => (a.id === id ? { ...a, status, currentStage: stage, progress, ...(remarks ? { remarks } : {}) } : a))
+      );
+    }
     logAuditAction(`Updated application '${id}' stage to '${stage}' (${progress}%)`, "Application Logs", "Applications");
   };
 
-  const verifyDocument = (id: string, status: "verified" | "rejected") => {
-    setDocuments((prev) => prev.map((d) => (d.id === id ? { ...d, status } : d)));
+  const verifyDocument = async (id: string, status: "verified" | "rejected") => {
+    try {
+      await updateDoc(doc(db, "documents", id), { status });
+    } catch (e) {
+      setDocuments((prev) => prev.map((d) => (d.id === id ? { ...d, status } : d)));
+    }
     logAuditAction(`Document '${id}' set to ${status}`, "Document Vault", "CMS");
   };
 
-  const addService = (serviceObj: any) => {
-    setServices((prev) => [serviceObj, ...prev]);
-    logAuditAction(`Created new service: ${serviceObj.title}`, "Services CMS", "CMS");
+  const addService = async (serviceObj: any) => {
+    const srvId = serviceObj.id || `srv-${Date.now()}`;
+    const cleanService = { ...serviceObj, id: srvId };
+    delete cleanService.price; // Remove price attribute if present
+    delete cleanService.pricingPlans;
+
+    try {
+      await setDoc(doc(db, "services", srvId), cleanService);
+    } catch (e) {
+      setServices((prev) => [cleanService, ...prev]);
+    }
+    logAuditAction(`Created service '${cleanService.title}' in Services CMS`, "Services CMS", "CMS");
   };
 
-  const updateServicePrice = (serviceId: string, newPrice: number) => {
-    setServices((prev) =>
-      prev.map((s) => {
-        if (s.id === serviceId && s.pricingPlans && s.pricingPlans.length > 0) {
-          const updatedPlans = [...s.pricingPlans];
-          updatedPlans[0].price = newPrice;
-          return { ...s, pricingPlans: updatedPlans };
-        }
-        return s;
-      })
-    );
-    logAuditAction(`Updated price for service '${serviceId}' to ₹${newPrice}`, "Services CMS", "CMS");
+  const deleteService = async (serviceId: string) => {
+    try {
+      await deleteDoc(doc(db, "services", serviceId));
+    } catch (e) {
+      setServices((prev) => prev.filter((s) => s.id !== serviceId));
+    }
+    logAuditAction(`Deleted service '${serviceId}' from Services CMS`, "Services CMS", "CMS");
   };
 
-  const deleteService = (serviceId: string) => {
-    setServices((prev) => prev.filter((s) => s.id !== serviceId));
-    logAuditAction(`Deleted service '${serviceId}'`, "Services CMS", "CMS");
+  const addCategory = async (catObj: any) => {
+    const catId = catObj.id || `cat-${Date.now()}`;
+    const categoryItem = { ...catObj, id: catId };
+    try {
+      await setDoc(doc(db, "categories", catId), categoryItem);
+    } catch (e) {
+      setCategories((prev) => [categoryItem, ...prev]);
+    }
+    logAuditAction(`Created category '${categoryItem.name}' in Categories CMS`, "CMS", "CMS");
   };
 
-  const updateAppointmentStatus = (id: string, status: Appointment["status"]) => {
-    setAppointments((prev) => prev.map((a) => (a.id === id ? { ...a, status } : a)));
+  const deleteCategory = async (catId: string) => {
+    try {
+      await deleteDoc(doc(db, "categories", catId));
+    } catch (e) {
+      setCategories((prev) => prev.filter((c) => c.id !== catId));
+    }
+    logAuditAction(`Deleted category '${catId}'`, "CMS", "CMS");
+  };
+
+  const updateAppointmentStatus = async (id: string, status: Appointment["status"]) => {
+    try {
+      await updateDoc(doc(db, "appointments", id), { status });
+    } catch (e) {
+      setAppointments((prev) => prev.map((a) => (a.id === id ? { ...a, status } : a)));
+    }
     logAuditAction(`Appointment '${id}' marked as ${status}`, "Appointments Desk", "System");
   };
 
-  const addBlog = (blogObj: Omit<BlogItem, "id" | "date" | "views">) => {
+  const addBlog = async (blogObj: Omit<BlogItem, "id" | "date" | "views">) => {
+    const blogId = `blog-${Date.now()}`;
     const post: BlogItem = {
       ...blogObj,
-      id: `blog-${Date.now()}`,
+      id: blogId,
       date: new Date().toISOString().split("T")[0],
       views: 1
     };
-    setBlogs((prev) => [post, ...prev]);
-    logAuditAction(`Published new blog: ${post.title}`, "Blog CMS", "CMS");
+    try {
+      await setDoc(doc(db, "blogs", blogId), post);
+    } catch (e) {
+      setBlogs((prev) => [post, ...prev]);
+    }
+    logAuditAction(`Published blog: ${post.title}`, "Blog CMS", "CMS");
   };
 
-  const updateTicketStatus = (id: string, status: SupportTicket["status"]) => {
-    setTickets((prev) => prev.map((t) => (t.id === id ? { ...t, status } : t)));
-    logAuditAction(`Ticket '${id}' set to ${status}`, "Support Desk", "System");
+  const deleteBlog = async (blogId: string) => {
+    try {
+      await deleteDoc(doc(db, "blogs", blogId));
+    } catch (e) {
+      setBlogs((prev) => prev.filter((b) => b.id !== blogId));
+    }
+    logAuditAction(`Deleted blog '${blogId}'`, "Blog CMS", "CMS");
+  };
+
+  const addFAQ = async (faqObj: Omit<FAQItem, "id">) => {
+    const faqId = `faq-${Date.now()}`;
+    const faqItem: FAQItem = { ...faqObj, id: faqId };
+    try {
+      await setDoc(doc(db, "faqs", faqId), faqItem);
+    } catch (e) {
+      setFaqs((prev) => [faqItem, ...prev]);
+    }
+    logAuditAction(`Added new FAQ: ${faqItem.question}`, "FAQ CMS", "CMS");
+  };
+
+  const deleteFAQ = async (faqId: string) => {
+    try {
+      await deleteDoc(doc(db, "faqs", faqId));
+    } catch (e) {
+      setFaqs((prev) => prev.filter((f) => f.id !== faqId));
+    }
+    logAuditAction(`Deleted FAQ '${faqId}'`, "FAQ CMS", "CMS");
+  };
+
+  const addTestimonial = async (testObj: Omit<TestimonialItem, "id" | "date">) => {
+    const testId = `test-${Date.now()}`;
+    const item: TestimonialItem = {
+      ...testObj,
+      id: testId,
+      date: new Date().toISOString().split("T")[0]
+    };
+    try {
+      await setDoc(doc(db, "testimonials", testId), item);
+    } catch (e) {
+      setTestimonials((prev) => [item, ...prev]);
+    }
+    logAuditAction(`Added testimonial from '${item.name}'`, "Testimonials CMS", "CMS");
+  };
+
+  const updateTestimonialStatus = async (id: string, status: TestimonialItem["status"]) => {
+    try {
+      await updateDoc(doc(db, "testimonials", id), { status });
+    } catch (e) {
+      setTestimonials((prev) => prev.map((t) => (t.id === id ? { ...t, status } : t)));
+    }
+    logAuditAction(`Testimonial '${id}' set to ${status}`, "Testimonials CMS", "CMS");
+  };
+
+  const deleteTestimonial = async (id: string) => {
+    try {
+      await deleteDoc(doc(db, "testimonials", id));
+    } catch (e) {
+      setTestimonials((prev) => prev.filter((t) => t.id !== id));
+    }
+    logAuditAction(`Deleted testimonial '${id}'`, "Testimonials CMS", "CMS");
+  };
+
+  const addExecutive = async (execData: Omit<Executive, "id">) => {
+    const execId = `exec-${Date.now()}`;
+    const execObj: Executive = { ...execData, id: execId };
+    try {
+      await setDoc(doc(db, "executives", execId), execObj);
+    } catch (e) {
+      setExecutives((prev) => [execObj, ...prev]);
+    }
+    logAuditAction(`Added executive: ${execObj.name}`, "Executives Registry", "System");
+  };
+
+  const updateExecutive = async (id: string, updateData: Partial<Executive>) => {
+    try {
+      await updateDoc(doc(db, "executives", id), updateData);
+    } catch (e) {
+      setExecutives((prev) => prev.map((ex) => (ex.id === id ? { ...ex, ...updateData } : ex)));
+    }
+    logAuditAction(`Updated executive details '${id}'`, "Executives Registry", "System");
+  };
+
+  const updateSettingsInFirestore = async (newSettings: SystemSettings) => {
+    try {
+      await setDoc(doc(db, "settings", "system"), newSettings);
+      setSettings(newSettings);
+    } catch (e) {
+      setSettings(newSettings);
+    }
+    logAuditAction("Updated platform system settings", "System Settings", "System");
   };
 
   return {
@@ -868,19 +1013,30 @@ export function useAdminDataStore() {
     settings,
     services,
     categories,
-    // Operations
+    // Operations connected to Firebase
     addLead,
     updateLeadStatus,
     convertLeadToCustomer,
+    addCustomer,
+    updateCustomer,
+    deleteCustomer,
     updateApplicationStage,
     verifyDocument,
     addService,
-    updateServicePrice,
     deleteService,
+    addCategory,
+    deleteCategory,
     updateAppointmentStatus,
     addBlog,
-    updateTicketStatus,
-    setSettings,
+    deleteBlog,
+    addFAQ,
+    deleteFAQ,
+    addTestimonial,
+    updateTestimonialStatus,
+    deleteTestimonial,
+    addExecutive,
+    updateExecutive,
+    updateSettings: updateSettingsInFirestore,
     logAuditAction
   };
 }

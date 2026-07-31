@@ -18,6 +18,7 @@ import {
   Navigation,
   Calendar,
 } from "lucide-react";
+import { submitLeadToFirestore } from "@/lib/firebaseServices";
 import RNNavbar from "@/components/rn/RNNavbar";
 import RNFooter from "@/components/rn/RNFooter";
 import RNFloatingQuickMenu from "@/components/rn/RNFloatingQuickMenu";
@@ -37,9 +38,23 @@ export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+
+    try {
+      await submitLeadToFirestore({
+        name: fullName,
+        phone: phone,
+        email: email,
+        service: serviceType,
+        source: "Contact Page",
+        notes: message
+      });
+    } catch (err) {
+      console.warn("Firestore lead submission fallback:", err);
+    }
+
     setTimeout(() => {
       setIsSubmitting(false);
       setSubmitted(true);
@@ -59,7 +74,7 @@ export default function ContactPage() {
       );
       window.open(`https://wa.me/919010588450?text=${encodeURIComponent(`Hello RegistrationNetwork! New contact form message from ${fullName} (${phone}): ${message}`)}`, "_blank");
       window.location.href = `mailto:registrationnetwork@gmail.com?subject=${emailSubject}&body=${emailBody}`;
-    }, 800);
+    }, 600);
   };
 
   const contactFAQs = [
